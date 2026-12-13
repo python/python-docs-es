@@ -2,7 +2,7 @@ name: Agrega comentario a PR
 
 on:
   workflow_run:
-    workflows: ["TODO"]
+    workflows: ["generate_pr_comment"]
     types: [completed]
 
 permissions: {}
@@ -24,24 +24,24 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
-      - name: TODO
+      - name: Buscar la solicitud de extracción asociada
         id: pr
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           if [[ ! -f pr-number ]]; then
-            echo 'TODO'
+            echo "No se encontró el número de la solicitud de extracción; se omite este paso."
             exit 0
           fi
           pr="$(head -n1 pr-number)"
           if [[ ! "$pr" =~ ^[0-9]+$ ]]; then
-            echo 'TODO'
+            echo "El número de la solicitud de extracción no es válido; se detiene el proceso."
             exit 1
           fi
           actual_sha="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq .head.sha)"
-          if [[ "actual_sha" != "$HEAD_SHA" ]]; then
-            echo 'TODO'
+          if [[ "$actual_sha" != "$HEAD_SHA" ]]; then
+            echo "El SHA de la rama de la solicitud de extracción no coincide con el de la ejecución; se omite este paso."
             exit 0
           fi
           echo "pr=$pr" >> "$GITHUB_OUTPUT"
