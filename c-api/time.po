@@ -22,34 +22,43 @@ msgstr ""
 
 #: ../Doc/c-api/time.rst:6
 msgid "PyTime C API"
-msgstr ""
+msgstr "API de C de PyTime"
 
 #: ../Doc/c-api/time.rst:10
 msgid ""
 "The clock C API provides access to system clocks. It is similar to the "
 "Python :mod:`time` module."
 msgstr ""
+"La API de C de relojes proporciona acceso a los relojes del sistema. Es "
+"similar al módulo :mod:`time` de Python."
 
 #: ../Doc/c-api/time.rst:13
 msgid ""
 "For C API related to the :mod:`datetime` module, see :ref:`datetimeobjects`."
 msgstr ""
+"Para la API de C relacionada con el módulo :mod:`datetime`, "
+"consulta :ref:`datetimeobjects`."
 
 #: ../Doc/c-api/time.rst:17
 msgid "Types"
-msgstr ""
+msgstr "Tipos"
 
 #: ../Doc/c-api/time.rst:21
 msgid ""
 "A timestamp or duration in nanoseconds, represented as a signed 64-bit "
 "integer."
 msgstr ""
+"Una marca de tiempo o duración en nanosegundos, representada como un entero "
+"con signo de 64 bits."
 
 #: ../Doc/c-api/time.rst:24
 msgid ""
-"The reference point for timestamps depends on the clock used. For example, :"
-"c:func:`PyTime_Time` returns timestamps relative to the UNIX epoch."
+"The reference point for timestamps depends on the clock used. For "
+"example, :c:func:`PyTime_Time` returns timestamps relative to the UNIX epoch."
 msgstr ""
+"El punto de referencia para las marcas de tiempo depende del reloj "
+"utilizado. Por ejemplo, :c:func:`PyTime_Time` retorna marcas de tiempo "
+"relativas a la época de UNIX."
 
 #: ../Doc/c-api/time.rst:27
 msgid ""
@@ -57,18 +66,22 @@ msgid ""
 "epoch (January 1st, 1970) as reference, the supported date range is around "
 "[1677-09-21; 2262-04-11]. The exact limits are exposed as constants:"
 msgstr ""
+"El rango admitido es de alrededor de [-292,3 años; +292,3 años]. Usando la "
+"época de Unix (1 de enero de 1970) como referencia, el rango de fechas "
+"admitido es de alrededor de [1677-09-21; 2262-04-11]. Los límites exactos se "
+"exponen como constantes:"
 
 #: ../Doc/c-api/time.rst:34
 msgid "Minimum value of :c:type:`PyTime_t`."
-msgstr ""
+msgstr "Valor mínimo de :c:type:`PyTime_t`."
 
 #: ../Doc/c-api/time.rst:38
 msgid "Maximum value of :c:type:`PyTime_t`."
-msgstr ""
+msgstr "Valor máximo de :c:type:`PyTime_t`."
 
 #: ../Doc/c-api/time.rst:42
 msgid "Clock Functions"
-msgstr ""
+msgstr "Funciones de reloj"
 
 #: ../Doc/c-api/time.rst:44
 msgid ""
@@ -76,12 +89,17 @@ msgid ""
 "to the value of a particular clock. Details of each clock are given in the "
 "documentation of the corresponding Python function."
 msgstr ""
+"Las siguientes funciones toman un puntero a un :c:expr:`PyTime_t` al que "
+"asignan el valor de un reloj en particular. Los detalles de cada reloj se "
+"dan en la documentación de la función de Python correspondiente."
 
 #: ../Doc/c-api/time.rst:49
 msgid ""
 "The functions return ``0`` on success, or ``-1`` (with an exception set) on "
 "failure."
 msgstr ""
+"Las funciones retornan ``0`` en caso de éxito, o ``-1`` (con una excepción "
+"establecida) en caso de fallo."
 
 #: ../Doc/c-api/time.rst:52
 msgid ""
@@ -90,44 +108,61 @@ msgid ""
 "range. (On current systems, integer overflows are likely caused by "
 "misconfigured system time.)"
 msgstr ""
+"En caso de desbordamiento de enteros, establecen la "
+"excepción :c:data:`PyExc_OverflowError` y asignan a ``*result`` el valor "
+"limitado al rango ``[PyTime_MIN; PyTime_MAX]``. (En los sistemas actuales, "
+"los desbordamientos de enteros probablemente se deban a una hora del sistema "
+"mal configurada.)"
 
 #: ../Doc/c-api/time.rst:58
 msgid ""
 "As any other C API (unless otherwise specified), the functions must be "
 "called with an :term:`attached thread state`."
 msgstr ""
+"Como cualquier otra API de C (a menos que se especifique lo contrario), las "
+"funciones deben llamarse con un :term:`estado de hilo adjunto <attached "
+"thread state>`."
 
 #: ../Doc/c-api/time.rst:63
 msgid ""
 "Read the monotonic clock. See :func:`time.monotonic` for important details "
 "on this clock."
 msgstr ""
+"Lee el reloj monotónico. Consulta :func:`time.monotonic` para detalles "
+"importantes sobre este reloj."
 
 #: ../Doc/c-api/time.rst:68
 msgid ""
 "Read the performance counter. See :func:`time.perf_counter` for important "
 "details on this clock."
 msgstr ""
+"Lee el contador de rendimiento. Consulta :func:`time.perf_counter` para "
+"detalles importantes sobre este reloj."
 
 #: ../Doc/c-api/time.rst:73
 msgid ""
 "Read the “wall clock” time. See :func:`time.time` for details important on "
 "this clock."
 msgstr ""
+"Lee la hora del \"reloj de pared\". Consulta :func:`time.time` para detalles "
+"importantes sobre este reloj."
 
 #: ../Doc/c-api/time.rst:78
 msgid "Raw Clock Functions"
-msgstr ""
+msgstr "Funciones de reloj sin procesar (*Raw*)"
 
 #: ../Doc/c-api/time.rst:80
 msgid ""
 "Similar to clock functions, but don't set an exception on error and don't "
 "require the caller to have an :term:`attached thread state`."
 msgstr ""
+"Similares a las funciones de reloj, pero no establecen una excepción en caso "
+"de error y no requieren que quien llama tenga un :term:`estado de hilo "
+"adjunto <attached thread state>`."
 
 #: ../Doc/c-api/time.rst:83
 msgid "On success, the functions return ``0``."
-msgstr ""
+msgstr "En caso de éxito, las funciones retornan ``0``."
 
 #: ../Doc/c-api/time.rst:85
 msgid ""
@@ -137,35 +172,53 @@ msgid ""
 "function. Note that the regular function may succeed after the ``Raw`` one "
 "failed."
 msgstr ""
+"En caso de fallo, asignan ``0`` a ``*result`` y retornan ``-1``, *sin* "
+"establecer una excepción. Para obtener la causa del error, :term:`adjunta "
+"<attached thread state>` un :term:`estado de hilo <thread state>` y llama a "
+"la función normal (sin ``Raw``). Ten en cuenta que la función normal puede "
+"tener éxito después de que la ``Raw`` haya fallado."
 
 #: ../Doc/c-api/time.rst:92
 msgid ""
 "Similar to :c:func:`PyTime_Monotonic`, but don't set an exception on error "
 "and don't require an :term:`attached thread state`."
 msgstr ""
+"Similar a :c:func:`PyTime_Monotonic`, pero no establece una excepción en "
+"caso de error y no requiere un :term:`estado de hilo adjunto <attached "
+"thread state>`."
 
 #: ../Doc/c-api/time.rst:97
 msgid ""
 "Similar to :c:func:`PyTime_PerfCounter`, but don't set an exception on error "
 "and don't require an :term:`attached thread state`."
 msgstr ""
+"Similar a :c:func:`PyTime_PerfCounter`, pero no establece una excepción en "
+"caso de error y no requiere un :term:`estado de hilo adjunto <attached "
+"thread state>`."
 
 #: ../Doc/c-api/time.rst:102
 msgid ""
 "Similar to :c:func:`PyTime_Time`, but don't set an exception on error and "
 "don't require an :term:`attached thread state`."
 msgstr ""
+"Similar a :c:func:`PyTime_Time`, pero no establece una excepción en caso de "
+"error y no requiere un :term:`estado de hilo adjunto <attached thread "
+"state>`."
 
 #: ../Doc/c-api/time.rst:107
 msgid "Conversion functions"
-msgstr ""
+msgstr "Funciones de conversión"
 
 #: ../Doc/c-api/time.rst:111
 msgid "Convert a timestamp to a number of seconds as a C :c:expr:`double`."
 msgstr ""
+"Convierte una marca de tiempo en un número de segundos como "
+"un :c:expr:`double` de C."
 
 #: ../Doc/c-api/time.rst:113
 msgid ""
 "The function cannot fail, but note that :c:expr:`double` has limited "
 "accuracy for large values."
 msgstr ""
+"La función no puede fallar, pero ten en cuenta que :c:expr:`double` tiene "
+"una precisión limitada para valores grandes."
