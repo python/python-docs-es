@@ -22,9 +22,8 @@ msgstr ""
 "Generated-By: Babel 2.16.0\n"
 
 #: ../Doc/library/zipapp.rst:2
-#, fuzzy
 msgid ":mod:`!zipapp` --- Manage executable Python zip archives"
-msgstr ":mod:`zipapp` ---  Gestiona archivadores zip ejecutables de Python"
+msgstr ":mod:`!zipapp` --- Gestiona archivadores zip ejecutables de Python"
 
 #: ../Doc/library/zipapp.rst:9
 msgid "**Source code:** :source:`Lib/zipapp.py`"
@@ -40,8 +39,8 @@ msgstr ""
 "Este módulo provee herramientas para administrar la creación de archivos zip "
 "que contengan código Python, los que pueden ser :ref:`ejecutados "
 "directamente por el intérprete de Python <using-on-interface-options>`. El "
-"módulo provee tanto una :ref:`zipapp-command-line-interface` y una :ref:"
-"`zipapp-python-api`."
+"módulo provee tanto una :ref:`zipapp-command-line-interface` y "
+"una :ref:`zipapp-python-api`."
 
 #: ../Doc/library/zipapp.rst:23
 msgid "Basic Example"
@@ -65,6 +64,9 @@ msgid ""
 "$ python myapp.pyz\n"
 "<output from myapp>"
 msgstr ""
+"$ python -m zipapp myapp -m \"myapp:main\"\n"
+"$ python myapp.pyz\n"
+"<output from myapp>"
 
 #: ../Doc/library/zipapp.rst:40
 msgid "Command-Line Interface"
@@ -79,7 +81,7 @@ msgstr ""
 
 #: ../Doc/library/zipapp.rst:44
 msgid "$ python -m zipapp source [options]"
-msgstr ""
+msgstr "$ python -m zipapp source [options]"
 
 #: ../Doc/library/zipapp.rst:48
 msgid ""
@@ -137,8 +139,8 @@ msgid ""
 "module. The ``__main__.py`` file will execute that callable."
 msgstr ""
 "Escribe un archivo ``__main__.py`` en el archivador que ejecuta *mainfn*.  "
-"El argumento *mainfn* debería tener la forma \"pkg.mod:fn\", donde \"pkg."
-"mod\" is un paquete/módulo en el archivador, y \"fn\" es un invocable "
+"El argumento *mainfn* debería tener la forma \"pkg.mod:fn\", donde "
+"\"pkg.mod\" is un paquete/módulo en el archivador, y \"fn\" es un invocable "
 "(*callable*) en ese módulo. El archivo ``__main__.py`` ejecutará ese "
 "invocable."
 
@@ -287,11 +289,11 @@ msgstr ""
 "El argumento *main* especifica el nombre de un invocable (*callable*) que se "
 "utilizará como programa principal para el archivador. Solamente se puede "
 "especificar si el origen (*source*) es un directorio que no contiene un "
-"archivo ``__main__.py``. El argumento *main* debería tener la forma \"pkg."
-"module:callable\", y el archivador será ejecutado importando \"pkg.module\" "
-"y ejecutando el *callable* sin argumentos. Es un error omitir *main* si el "
-"origen es un directorio que no contiene un archivo ``__main__.py``, ya que "
-"esto resultaría en un archivador no ejecutable."
+"archivo ``__main__.py``. El argumento *main* debería tener la forma "
+"\"pkg.module:callable\", y el archivador será ejecutado importando "
+"\"pkg.module\" y ejecutando el *callable* sin argumentos. Es un error omitir "
+"*main* si el origen es un directorio que no contiene un archivo "
+"``__main__.py``, ya que esto resultaría en un archivador no ejecutable."
 
 #: ../Doc/library/zipapp.rst:155
 msgid ""
@@ -327,8 +329,8 @@ msgstr ""
 msgid ""
 "When copying an existing archive, file objects supplied only need ``read`` "
 "and ``readline``, or ``write`` methods.  When creating an archive from a "
-"directory, if the target is a file object it will be passed to the ``zipfile."
-"ZipFile`` class, and must supply the methods needed by that class."
+"directory, if the target is a file object it will be passed to the "
+"``zipfile.ZipFile`` class, and must supply the methods needed by that class."
 msgstr ""
 "Al copiar un archivador existente, los objetos archivo provistos, solamente "
 "necesitan los métodos ``read`` y ``readline``, o bien ``write``. Al crear un "
@@ -337,9 +339,8 @@ msgstr ""
 "métodos que esa clase necesita."
 
 #: ../Doc/library/zipapp.rst:174
-#, fuzzy
 msgid "Added the *filter* and *compressed* parameters."
-msgstr "Añadidos los argumentos *filter* y *compressed*."
+msgstr "Se añadieron los parámetros *filter* y *compressed*."
 
 #: ../Doc/library/zipapp.rst:179
 msgid ""
@@ -368,6 +369,9 @@ msgid ""
 "$ python myapp.pyz\n"
 "<output from myapp>"
 msgstr ""
+"$ python -m zipapp myapp\n"
+"$ python myapp.pyz\n"
+"<output from myapp>"
 
 #: ../Doc/library/zipapp.rst:198
 msgid "The same can be done using the :func:`create_archive` function::"
@@ -378,6 +382,8 @@ msgid ""
 ">>> import zipapp\n"
 ">>> zipapp.create_archive('myapp', 'myapp.pyz')"
 msgstr ""
+">>> import zipapp\n"
+">>> zipapp.create_archive('myapp', 'myapp.pyz')"
 
 #: ../Doc/library/zipapp.rst:203
 msgid ""
@@ -393,6 +399,9 @@ msgid ""
 "$ ./myapp.pyz\n"
 "<output from myapp>"
 msgstr ""
+"$ python -m zipapp myapp -p \"/usr/bin/env python\"\n"
+"$ ./myapp.pyz\n"
+"<output from myapp>"
 
 #: ../Doc/library/zipapp.rst:212
 msgid ""
@@ -408,15 +417,18 @@ msgid ""
 ">>> zipapp.create_archive('old_archive.pyz', 'new_archive.pyz', '/usr/bin/"
 "python3')"
 msgstr ""
+">>> import zipapp\n"
+">>> zipapp.create_archive('old_archive.pyz', 'new_archive.pyz', '/usr/bin/"
+"python3')"
 
 #: ../Doc/library/zipapp.rst:218
 msgid ""
-"To update the file in place, do the replacement in memory using a :class:"
-"`~io.BytesIO` object, and then overwrite the source afterwards.  Note that "
-"there is a risk when overwriting a file in place that an error will result "
-"in the loss of the original file.  This code does not protect against such "
-"errors, but production code should do so.  Also, this method will only work "
-"if the archive fits in memory::"
+"To update the file in place, do the replacement in memory using "
+"a :class:`~io.BytesIO` object, and then overwrite the source afterwards.  "
+"Note that there is a risk when overwriting a file in place that an error "
+"will result in the loss of the original file.  This code does not protect "
+"against such errors, but production code should do so.  Also, this method "
+"will only work if the archive fits in memory::"
 msgstr ""
 "Para actualizar el archivo en el lugar, reemplaza en memoria utilizando un "
 "objeto :class:`~io.BytesIO`, y luego sobreescribe el origen (*source*). "
@@ -435,6 +447,12 @@ msgid ""
 ">>> with open('myapp.pyz', 'wb') as f:\n"
 ">>>     f.write(temp.getvalue())"
 msgstr ""
+">>> import zipapp\n"
+">>> import io\n"
+">>> temp = io.BytesIO()\n"
+">>> zipapp.create_archive('myapp.pyz', temp, '/usr/bin/python2')\n"
+">>> with open('myapp.pyz', 'wb') as f:\n"
+">>>     f.write(temp.getvalue())"
 
 #: ../Doc/library/zipapp.rst:236
 msgid "Specifying the Interpreter"
@@ -536,7 +554,7 @@ msgstr ""
 
 #: ../Doc/library/zipapp.rst:276
 msgid "$ python -m pip install -r requirements.txt --target myapp"
-msgstr ""
+msgstr "$ python -m pip install -r requirements.txt --target myapp"
 
 #: ../Doc/library/zipapp.rst:280
 msgid ""
@@ -554,7 +572,7 @@ msgstr "Empaqueta la aplicación utilizando:"
 
 #: ../Doc/library/zipapp.rst:286
 msgid "$ python -m zipapp -p \"interpreter\" myapp"
-msgstr ""
+msgstr "$ python -m zipapp -p \"interpreter\" myapp"
 
 #: ../Doc/library/zipapp.rst:290
 msgid ""
@@ -625,13 +643,14 @@ msgid ""
 "be placed on :data:`sys.path` and thus further modules can be imported from "
 "the zip file."
 msgstr ""
-"Python puede ejecutar archivadores zip que contengan un archivo ``__main__."
-"py`` desde la versión 2.6. Para que sea ejecutada por Python, basta con que "
-"una aplicación de archivador sea un archivo zip estándar que contenga un "
-"archivo ``__main__.py``, el cual será ejecutado como punto de entrada para "
-"la aplicación. Como es usual para cualquier script Python, el elemento padre "
-"del script (en este caso, el archivo zip), será ubicado en :data:`sys.path`, "
-"por lo que pueden importarse otros módulos desde el archivo zip."
+"Python puede ejecutar archivadores zip que contengan un archivo "
+"``__main__.py`` desde la versión 2.6. Para que sea ejecutada por Python, "
+"basta con que una aplicación de archivador sea un archivo zip estándar que "
+"contenga un archivo ``__main__.py``, el cual será ejecutado como punto de "
+"entrada para la aplicación. Como es usual para cualquier script Python, el "
+"elemento padre del script (en este caso, el archivo zip), será ubicado "
+"en :data:`sys.path`, por lo que pueden importarse otros módulos desde el "
+"archivo zip."
 
 #: ../Doc/library/zipapp.rst:325
 msgid ""
@@ -649,7 +668,6 @@ msgid "Formally, the Python zip application format is therefore:"
 msgstr "Formalmente, el Formato de archivado Zip de aplicaciones Python es:"
 
 #: ../Doc/library/zipapp.rst:331
-#, fuzzy
 msgid ""
 "An optional shebang line, containing the characters ``b'#!'`` followed by an "
 "interpreter name, and then a newline (``b'\\n'``) character.  The "
@@ -658,12 +676,12 @@ msgid ""
 "encoded in UTF-8 on Windows, and in :func:`sys.getfilesystemencoding` on "
 "POSIX."
 msgstr ""
-"Una línea *shebang* opcional, conteniendo los caracteres ``b'#!'`` seguidos "
-"por un nombre de intérprete, y luego un carácter de nueva línea  "
-"(``b'\\n'``). El nombre del intérprete puede ser cualquiera que sea "
-"aceptable para el procesamiento de *shebang* del Sistema Operativo, o el "
-"lanzador Python en Windows. El intérprete debería estar codificado en UTF-8 "
-"en Windows, y en :func:`sys.getfilesystemencoding()` en POSIX."
+"Una línea *shebang* opcional, que contiene los caracteres ``b'#!'`` seguidos "
+"de un nombre de intérprete y luego un carácter de nueva línea (``b'\\n'``). "
+"El nombre del intérprete puede ser cualquiera que sea aceptable para el "
+"procesamiento de *shebang* del sistema operativo, o el lanzador de Python en "
+"Windows. El intérprete debería estar codificado en UTF-8 en Windows, y "
+"en :func:`sys.getfilesystemencoding` en POSIX."
 
 #: ../Doc/library/zipapp.rst:336
 msgid ""
@@ -672,11 +690,11 @@ msgid ""
 "in the \"root\" of the zipfile - i.e., it cannot be in a subdirectory).  The "
 "zipfile data can be compressed or uncompressed."
 msgstr ""
-"Los datos estándares de archivo zip, tal como se generan en el módulo :mod:"
-"`zipfile`. El contenido del archivo zip *debe* incluir un archivo llamado "
-"``__main__.py`` (que debe estar en la \"raíz\" del archivo zip, es decir, no "
-"puede estar en un subdirectorio). El los datos del archivo zip pueden estar "
-"comprimidos o no."
+"Los datos estándares de archivo zip, tal como se generan en el "
+"módulo :mod:`zipfile`. El contenido del archivo zip *debe* incluir un "
+"archivo llamado ``__main__.py`` (que debe estar en la \"raíz\" del archivo "
+"zip, es decir, no puede estar en un subdirectorio). El los datos del archivo "
+"zip pueden estar comprimidos o no."
 
 #: ../Doc/library/zipapp.rst:341
 msgid ""
