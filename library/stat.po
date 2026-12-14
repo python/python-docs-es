@@ -22,9 +22,8 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: ../Doc/library/stat.rst:2
-#, fuzzy
 msgid ":mod:`!stat` --- Interpreting :func:`~os.stat` results"
-msgstr ":mod:`stat` --- Interpretación de los resultados de :func:`~os.stat`"
+msgstr ":mod:`!stat` --- Interpretación de los resultados de :func:`~os.stat`"
 
 #: ../Doc/library/stat.rst:10
 msgid "**Source code:** :source:`Lib/stat.py`"
@@ -39,9 +38,9 @@ msgid ""
 msgstr ""
 "El módulo :mod:`stat` define constantes y funciones para interpretar los "
 "resultados de :func:`os.stat`, :func:`os.fstat` y :func:`os.lstat` (si "
-"existen). Para obtener los detalles completos sobre las llamadas a :c:func:"
-"`stat`, :c:func:`!fstat` y :c:func:`!lstat`, consulta la documentación de tu "
-"sistema."
+"existen). Para obtener los detalles completos sobre las llamadas "
+"a :c:func:`stat`, :c:func:`!fstat` y :c:func:`!lstat`, consulta la "
+"documentación de tu sistema."
 
 #: ../Doc/library/stat.rst:19
 msgid "The stat module is backed by a C implementation."
@@ -114,10 +113,10 @@ msgid ""
 "---that is, the file's permission bits, plus the sticky bit, set-group-id, "
 "and set-user-id bits (on systems that support them)."
 msgstr ""
-"Retorna la porción del modo del archivo que puede ser establecida por :func:"
-"`os.chmod`\\ --- esto es, los bits de los permisos del archivo más los bits "
-"*sticky bit*, *set-group-id* y *set-user-id* (en los sistemas que lo "
-"soporten)."
+"Retorna la porción del modo del archivo que puede ser establecida "
+"por :func:`os.chmod`\\ --- esto es, los bits de los permisos del archivo más "
+"los bits *sticky bit*, *set-group-id* y *set-user-id* (en los sistemas que "
+"lo soporten)."
 
 #: ../Doc/library/stat.rst:91
 msgid ""
@@ -177,6 +176,31 @@ msgid ""
 "if __name__ == '__main__':\n"
 "    walktree(sys.argv[1], visitfile)"
 msgstr ""
+"import os, sys\n"
+"from stat import *\n"
+"\n"
+"def walktree(top, callback):\n"
+"    '''recursively descend the directory tree rooted at top,\n"
+"       calling the callback function for each regular file'''\n"
+"\n"
+"    for f in os.listdir(top):\n"
+"        pathname = os.path.join(top, f)\n"
+"        mode = os.lstat(pathname).st_mode\n"
+"        if S_ISDIR(mode):\n"
+"            # It's a directory, recurse into it\n"
+"            walktree(pathname, callback)\n"
+"        elif S_ISREG(mode):\n"
+"            # It's a file, call the callback function\n"
+"            callback(pathname)\n"
+"        else:\n"
+"            # Unknown file type, print a message\n"
+"            print('Skipping %s' % pathname)\n"
+"\n"
+"def visitfile(file):\n"
+"    print('visiting', file)\n"
+"\n"
+"if __name__ == '__main__':\n"
+"    walktree(sys.argv[1], visitfile)"
 
 #: ../Doc/library/stat.rst:129
 msgid ""
@@ -204,8 +228,8 @@ msgid ""
 "returned by :func:`os.stat`, :func:`os.fstat` or :func:`os.lstat`."
 msgstr ""
 "Todas las variables de debajo son simplemente índices simbólicos sobre la "
-"tupla de 10 elementos retornada por :func:`os.stat`, :func:`os.fstat` o :"
-"func:`os.lstat`."
+"tupla de 10 elementos retornada por :func:`os.stat`, :func:`os.fstat` "
+"o :func:`os.lstat`."
 
 #: ../Doc/library/stat.rst:149
 msgid "Inode protection mode."
@@ -262,11 +286,12 @@ msgid ""
 "The interpretation of \"file size\" changes according to the file type.  For "
 "plain files this is the size of the file in bytes.  For FIFOs and sockets "
 "under most flavors of Unix (including Linux in particular), the \"size\" is "
-"the number of bytes waiting to be read at the time of the call to :func:`os."
-"stat`, :func:`os.fstat`, or :func:`os.lstat`; this can sometimes be useful, "
-"especially for polling one of these special files after a non-blocking "
-"open.  The meaning of the size field for other character and block devices "
-"varies more, depending on the implementation of the underlying system call."
+"the number of bytes waiting to be read at the time of the call "
+"to :func:`os.stat`, :func:`os.fstat`, or :func:`os.lstat`; this can "
+"sometimes be useful, especially for polling one of these special files after "
+"a non-blocking open.  The meaning of the size field for other character and "
+"block devices varies more, depending on the implementation of the underlying "
+"system call."
 msgstr ""
 "La interpretación de \"tamaño de archivo\" cambia dependiendo del tipo de "
 "archivo. Para archivos normales es el tamaño del archivo en bytes. En la "
@@ -342,11 +367,11 @@ msgstr ""
 
 #: ../Doc/library/stat.rst:262
 msgid ""
-"The following flags can also be used in the *mode* argument of :func:`os."
-"chmod`:"
+"The following flags can also be used in the *mode* argument "
+"of :func:`os.chmod`:"
 msgstr ""
-"Los siguientes flags también pueden usarse en el argumento *mode* de :func:"
-"`os.chmod`:"
+"Los siguientes flags también pueden usarse en el argumento *mode* "
+"de :func:`os.chmod`:"
 
 #: ../Doc/library/stat.rst:266
 msgid "Set UID bit."
@@ -368,8 +393,8 @@ msgstr ""
 "grupo efectivo del proceso que los crea, y los directorios creados ahí "
 "también tendrán activado el bit :data:`S_ISGID`. Para un archivo que no "
 "tiene activado el bit de ejecución de grupo (:data:`S_IXGRP`), el bit *Set-"
-"group-ID* indica el bloqueo obligatorio del archivo/registro (véase también :"
-"data:`S_ENFMT`)."
+"group-ID* indica el bloqueo obligatorio del archivo/registro (véase "
+"también :data:`S_ENFMT`)."
 
 #: ../Doc/library/stat.rst:281
 msgid ""
@@ -432,13 +457,13 @@ msgstr "Los otros tienen permiso de ejecución."
 
 #: ../Doc/library/stat.rst:335
 msgid ""
-"System V file locking enforcement.  This flag is shared with :data:"
-"`S_ISGID`: file/record locking is enforced on files that do not have the "
-"group execution bit (:data:`S_IXGRP`) set."
+"System V file locking enforcement.  This flag is shared "
+"with :data:`S_ISGID`: file/record locking is enforced on files that do not "
+"have the group execution bit (:data:`S_IXGRP`) set."
 msgstr ""
-"Imposición del bloqueo de archivos de System V. Este flag se comparte con :"
-"data:`S_ISGID`: se impone el bloqueo de archivos/registros en archivos que "
-"no tengan activado el bit de ejecución por el grupo (:data:`S_IXGRP`)."
+"Imposición del bloqueo de archivos de System V. Este flag se comparte "
+"con :data:`S_ISGID`: se impone el bloqueo de archivos/registros en archivos "
+"que no tengan activado el bit de ejecución por el grupo (:data:`S_IXGRP`)."
 
 #: ../Doc/library/stat.rst:341
 msgid "Unix V7 synonym for :data:`S_IRUSR`."
@@ -454,15 +479,15 @@ msgstr "Sinónimo de :data:`S_IXUSR` en Unix V7."
 
 #: ../Doc/library/stat.rst:351
 msgid ""
-"The following flags can be used in the *flags* argument of :func:`os."
-"chflags`:"
+"The following flags can be used in the *flags* argument "
+"of :func:`os.chflags`:"
 msgstr ""
-"Los siguientes flags pueden usarse como argumento *flags* de :func:`os."
-"chflags`:"
+"Los siguientes flags pueden usarse como argumento *flags* "
+"de :func:`os.chflags`:"
 
 #: ../Doc/library/stat.rst:355
 msgid "All user settable flags."
-msgstr ""
+msgstr "Todos los indicadores configurables por el usuario."
 
 #: ../Doc/library/stat.rst:361
 msgid "Do not dump the file."
@@ -490,11 +515,13 @@ msgstr "El archivo se almacena comprimido (macOS 10.6+)."
 
 #: ../Doc/library/stat.rst:385
 msgid "Used for handling document IDs (macOS)"
-msgstr ""
+msgstr "Utilizado para manejar los ID de documentos (macOS)"
 
 #: ../Doc/library/stat.rst:391
 msgid "The file needs an entitlement for reading or writing (macOS 10.13+)"
 msgstr ""
+"El archivo necesita un permiso (*entitlement*) para leer o escribir (macOS "
+"10.13+)"
 
 #: ../Doc/library/stat.rst:397
 msgid "The file should not be displayed in a GUI (macOS 10.5+)."
@@ -502,11 +529,11 @@ msgstr "El archivo no debe ser mostrado en una GUI (macOS 10.5+)."
 
 #: ../Doc/library/stat.rst:401
 msgid "All super-user changeable flags"
-msgstr ""
+msgstr "Todos los indicadores modificables por el superusuario"
 
 #: ../Doc/library/stat.rst:407
 msgid "All super-user supported flags"
-msgstr ""
+msgstr "Todos los indicadores admitidos por el superusuario"
 
 #: ../Doc/library/stat.rst:409 ../Doc/library/stat.rst:417
 msgid "Availability"
@@ -514,46 +541,44 @@ msgstr ""
 
 #: ../Doc/library/stat.rst:415
 msgid "All super-user read-only synthetic flags"
-msgstr ""
+msgstr "Todos los indicadores sintéticos de solo lectura del superusuario"
 
 #: ../Doc/library/stat.rst:423
 msgid "The file may be archived."
 msgstr "El archivo puede ser archivado."
 
 #: ../Doc/library/stat.rst:435
-#, fuzzy
 msgid "The file needs an entitlement to write to (macOS 10.13+)"
-msgstr "El archivo se almacena comprimido (macOS 10.6+)."
+msgstr ""
+"El archivo necesita un permiso (*entitlement*) para escribir (macOS 10.13+)"
 
 #: ../Doc/library/stat.rst:445
 msgid "The file is a snapshot file."
 msgstr "El archivo es una instantánea."
 
 #: ../Doc/library/stat.rst:449
-#, fuzzy
 msgid "The file is a firmlink (macOS 10.15+)"
-msgstr "El archivo se almacena comprimido (macOS 10.6+)."
+msgstr "El archivo es un *firmlink* (macOS 10.15+)"
 
 #: ../Doc/library/stat.rst:455
-#, fuzzy
 msgid "The file is a dataless object (macOS 10.15+)"
-msgstr "El archivo se almacena comprimido (macOS 10.6+)."
+msgstr "El archivo es un objeto sin datos (*dataless*) (macOS 10.15+)"
 
 #: ../Doc/library/stat.rst:459
 msgid ""
 "See the \\*BSD or macOS systems man page :manpage:`chflags(2)` for more "
 "information."
 msgstr ""
-"Consulte la página de manual de sistemas \\ * BSD o macOS :manpage:"
-"`chflags(2)` para obtener más información."
+"Consulte la página de manual de sistemas \\ * BSD o "
+"macOS :manpage:`chflags(2)` para obtener más información."
 
 #: ../Doc/library/stat.rst:461
 msgid ""
 "On Windows, the following file attribute constants are available for use "
-"when testing bits in the ``st_file_attributes`` member returned by :func:`os."
-"stat`. See the `Windows API documentation <https://msdn.microsoft.com/en-us/"
-"library/windows/desktop/gg258117.aspx>`_ for more detail on the meaning of "
-"these constants."
+"when testing bits in the ``st_file_attributes`` member returned "
+"by :func:`os.stat`. See the `Windows API documentation <https://"
+"msdn.microsoft.com/en-us/library/windows/desktop/gg258117.aspx>`_ for more "
+"detail on the meaning of these constants."
 msgstr ""
 "En Windows, las siguientes constantes de atributos de fichero están "
 "disponibles para ser usadas al comprobar los bits del miembro "
