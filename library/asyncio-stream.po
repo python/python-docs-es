@@ -67,6 +67,24 @@ msgid ""
 "\n"
 "asyncio.run(tcp_echo_client('Hello World!'))"
 msgstr ""
+"import asyncio\n"
+"\n"
+"async def tcp_echo_client(message):\n"
+"    reader, writer = await asyncio.open_connection(\n"
+"        '127.0.0.1', 8888)\n"
+"\n"
+"    print(f'Send: {message!r}')\n"
+"    writer.write(message.encode())\n"
+"    await writer.drain()\n"
+"\n"
+"    data = await reader.read(100)\n"
+"    print(f'Received: {data.decode()!r}')\n"
+"\n"
+"    print('Close the connection')\n"
+"    writer.close()\n"
+"    await writer.wait_closed()\n"
+"\n"
+"asyncio.run(tcp_echo_client('Hello World!'))"
 
 #: ../Doc/library/asyncio-stream.rst:42
 msgid "See also the `Examples`_ section below."
@@ -94,16 +112,17 @@ msgstr ""
 
 #: ../Doc/library/asyncio-stream.rst:62
 msgid ""
-"The returned *reader* and *writer* objects are instances of :class:"
-"`StreamReader` and :class:`StreamWriter` classes."
+"The returned *reader* and *writer* objects are instances "
+"of :class:`StreamReader` and :class:`StreamWriter` classes."
 msgstr ""
-"Los objetos *reader* y *writer* retornados son instancias de las clases :"
-"class:`StreamReader` y :class:`StreamWriter`."
+"Los objetos *reader* y *writer* retornados son instancias de las "
+"clases :class:`StreamReader` y :class:`StreamWriter`."
 
 #: ../Doc/library/asyncio-stream.rst:65 ../Doc/library/asyncio-stream.rst:112
 msgid ""
-"*limit* determines the buffer size limit used by the returned :class:"
-"`StreamReader` instance.  By default the *limit* is set to 64 KiB."
+"*limit* determines the buffer size limit used by the "
+"returned :class:`StreamReader` instance.  By default the *limit* is set to "
+"64 KiB."
 msgstr ""
 "*limit* determina el límite de tamaño del búfer utilizado por la instancia "
 "de :class:`StreamReader` retornada. De forma predeterminada, *limit* está "
@@ -111,28 +130,27 @@ msgstr ""
 
 #: ../Doc/library/asyncio-stream.rst:69
 msgid ""
-"The rest of the arguments are passed directly to :meth:`loop."
-"create_connection`."
+"The rest of the arguments are passed directly "
+"to :meth:`loop.create_connection`."
 msgstr ""
-"El resto de los argumentos se pasan directamente a :meth:`loop."
-"create_connection`."
+"El resto de los argumentos se pasan directamente "
+"a :meth:`loop.create_connection`."
 
 #: ../Doc/library/asyncio-stream.rst:74 ../Doc/library/asyncio-stream.rst:154
 msgid ""
-"The *sock* argument transfers ownership of the socket to the :class:"
-"`StreamWriter` created. To close the socket, call its :meth:`~asyncio."
-"StreamWriter.close` method."
+"The *sock* argument transfers ownership of the socket to "
+"the :class:`StreamWriter` created. To close the socket, call "
+"its :meth:`~asyncio.StreamWriter.close` method."
 msgstr ""
-"El argumento *sock* transfiere la propiedad del socket al :class:"
-"`StreamWriter` creado. Para cerrar el socket, llame a su método :meth:"
-"`~asyncio.StreamWriter.close`."
+"El argumento *sock* transfiere la propiedad del socket "
+"al :class:`StreamWriter` creado. Para cerrar el socket, llame a su "
+"método :meth:`~asyncio.StreamWriter.close`."
 
 #: ../Doc/library/asyncio-stream.rst:78
 msgid "Added the *ssl_handshake_timeout* parameter."
 msgstr "Se agregó el parámetro *ssl_handshake_timeout*."
 
 #: ../Doc/library/asyncio-stream.rst:81
-#, fuzzy
 msgid "Added the *happy_eyeballs_delay* and *interleave* parameters."
 msgstr "Se agregaron los parámetros *happy_eyeballs_delay* e *interleave*."
 
@@ -144,9 +162,8 @@ msgstr "Se eliminó el parámetro *loop*."
 #: ../Doc/library/asyncio-stream.rst:87 ../Doc/library/asyncio-stream.rst:131
 #: ../Doc/library/asyncio-stream.rst:167 ../Doc/library/asyncio-stream.rst:202
 #: ../Doc/library/asyncio-stream.rst:408
-#, fuzzy
 msgid "Added the *ssl_shutdown_timeout* parameter."
-msgstr "Se agregó el parámetro *ssl_handshake_timeout*."
+msgstr "Se agregó el parámetro *ssl_shutdown_timeout*."
 
 #: ../Doc/library/asyncio-stream.rst:101
 msgid "Start a socket server."
@@ -161,8 +178,8 @@ msgid ""
 msgstr ""
 "La retrollamada *client_connected_cb* se llama siempre que se establece una "
 "nueva conexión de cliente. Recibe un par ``(reader, writer)`` como dos "
-"argumentos, instancias de las clases :class:`StreamReader` y :class:"
-"`StreamWriter`."
+"argumentos, instancias de las clases :class:`StreamReader` "
+"y :class:`StreamWriter`."
 
 #: ../Doc/library/asyncio-stream.rst:108
 msgid ""
@@ -170,16 +187,16 @@ msgid ""
 "<coroutine>`; if it is a coroutine function, it will be automatically "
 "scheduled as a :class:`Task`."
 msgstr ""
-"*client_connected_cb* puede ser una función simple invocable o de :ref:"
-"`corrutina <coroutine>`; si es una función de corrutina, se programará "
-"automáticamente como un :class:`Task`."
+"*client_connected_cb* puede ser una función simple invocable o "
+"de :ref:`corrutina <coroutine>`; si es una función de corrutina, se "
+"programará automáticamente como un :class:`Task`."
 
 #: ../Doc/library/asyncio-stream.rst:116
 msgid ""
 "The rest of the arguments are passed directly to :meth:`loop.create_server`."
 msgstr ""
-"El resto de los argumentos se pasan directamente a :meth:`loop."
-"create_server`."
+"El resto de los argumentos se pasan directamente "
+"a :meth:`loop.create_server`."
 
 #: ../Doc/library/asyncio-stream.rst:121 ../Doc/library/asyncio-stream.rst:189
 msgid ""
@@ -195,9 +212,8 @@ msgid "Added the *ssl_handshake_timeout* and *start_serving* parameters."
 msgstr "Se agregaron los parámetros *ssl_handshake_timeout* y *start_serving*."
 
 #: ../Doc/library/asyncio-stream.rst:134
-#, fuzzy
 msgid "Added the *keep_alive* parameter."
-msgstr "Se agregó el parámetro *ssl_handshake_timeout*."
+msgstr "Se agregó el parámetro *keep_alive*."
 
 #: ../Doc/library/asyncio-stream.rst:139
 msgid "Unix Sockets"
@@ -245,6 +261,9 @@ msgid ""
 "removed from the filesystem when the server is closed, unless the socket has "
 "been replaced after the server has been created."
 msgstr ""
+"Si *cleanup_socket* es verdadero, el socket Unix se eliminará "
+"automáticamente del sistema de archivos cuando se cierre el servidor, a "
+"menos que el socket haya sido reemplazado después de que se creó el servidor."
 
 #: ../Doc/library/asyncio-stream.rst:185
 msgid "See also the documentation of :meth:`loop.create_unix_server`."
@@ -259,53 +278,52 @@ msgstr ""
 "parámetro *path* ahora puede ser un :term:`path-like object`."
 
 #: ../Doc/library/asyncio-stream.rst:205
-#, fuzzy
 msgid "Added the *cleanup_socket* parameter."
-msgstr "Se agregó el parámetro *ssl_handshake_timeout*."
+msgstr "Se agregó el parámetro *cleanup_socket*."
 
 #: ../Doc/library/asyncio-stream.rst:210
 msgid "StreamReader"
 msgstr "StreamReader"
 
 #: ../Doc/library/asyncio-stream.rst:214
-#, fuzzy
 msgid ""
 "Represents a reader object that provides APIs to read data from the IO "
-"stream. As an :term:`asynchronous iterable`, the object supports the :"
-"keyword:`async for` statement."
+"stream. As an :term:`asynchronous iterable`, the object supports "
+"the :keyword:`async for` statement."
 msgstr ""
 "Representa un objeto lector que proporciona APIs para leer datos del flujo "
-"de E/S."
+"de E/S. Como :term:`iterable asíncrono <asynchronous iterable>`, el objeto "
+"admite la sentencia :keyword:`async for`."
 
 #: ../Doc/library/asyncio-stream.rst:218
 msgid ""
-"It is not recommended to instantiate *StreamReader* objects directly; use :"
-"func:`open_connection` and :func:`start_server` instead."
+"It is not recommended to instantiate *StreamReader* objects directly; "
+"use :func:`open_connection` and :func:`start_server` instead."
 msgstr ""
 "No se recomienda crear instancias de objetos *StreamReader* directamente; "
 "utilice :func:`open_connection` y :func:`start_server` en su lugar."
 
 #: ../Doc/library/asyncio-stream.rst:224
 msgid "Acknowledge the EOF."
-msgstr ""
+msgstr "Reconoce el EOF."
 
 #: ../Doc/library/asyncio-stream.rst:229
 msgid "Read up to *n* bytes from the stream."
-msgstr ""
+msgstr "Lee hasta *n* bytes del flujo."
 
 #: ../Doc/library/asyncio-stream.rst:231
-#, fuzzy
 msgid ""
 "If *n* is not provided or set to ``-1``, read until EOF, then return all "
 "read :class:`bytes`. If EOF was received and the internal buffer is empty, "
 "return an empty ``bytes`` object."
 msgstr ""
-"Si se recibió EOF (final del archivo) y el búfer interno está vacío, retorna "
-"un objeto ``bytes`` vacío."
+"Si *n* no se proporciona o se establece en ``-1``, lee hasta EOF y luego "
+"retorna todos los :class:`bytes` leídos. Si se recibió EOF y el búfer "
+"interno está vacío, retorna un objeto ``bytes`` vacío."
 
 #: ../Doc/library/asyncio-stream.rst:236
 msgid "If *n* is ``0``, return an empty ``bytes`` object immediately."
-msgstr ""
+msgstr "Si *n* es ``0``, retorna inmediatamente un objeto ``bytes`` vacío."
 
 #: ../Doc/library/asyncio-stream.rst:238
 msgid ""
@@ -313,6 +331,9 @@ msgid ""
 "least 1 byte is available in the internal buffer. If EOF is received before "
 "any byte is read, return an empty ``bytes`` object."
 msgstr ""
+"Si *n* es positivo, retorna como máximo *n* ``bytes`` disponibles tan pronto "
+"como haya al menos 1 byte disponible en el búfer interno. Si se recibe EOF "
+"antes de leer algún byte, retorna un objeto ``bytes`` vacío."
 
 #: ../Doc/library/asyncio-stream.rst:246
 msgid ""
@@ -348,8 +369,9 @@ msgid ""
 "partially read data."
 msgstr ""
 "Genera un :exc:`IncompleteReadError` si se alcanza EOF (final del archivo) "
-"antes de que se pueda leer *n*. Utilice el atributo :attr:"
-"`IncompleteReadError.partial` para obtener los datos leídos parcialmente."
+"antes de que se pueda leer *n*. Utilice el "
+"atributo :attr:`IncompleteReadError.partial` para obtener los datos leídos "
+"parcialmente."
 
 #: ../Doc/library/asyncio-stream.rst:267
 msgid "Read data from the stream until *separator* is found."
@@ -366,8 +388,8 @@ msgstr ""
 
 #: ../Doc/library/asyncio-stream.rst:273
 msgid ""
-"If the amount of data read exceeds the configured stream limit, a :exc:"
-"`LimitOverrunError` exception is raised, and the data is left in the "
+"If the amount of data read exceeds the configured stream limit, "
+"a :exc:`LimitOverrunError` exception is raised, and the data is left in the "
 "internal buffer and can be read again."
 msgstr ""
 "Si la cantidad de datos leídos excede el límite de flujo configurado, se "
@@ -376,9 +398,9 @@ msgstr ""
 
 #: ../Doc/library/asyncio-stream.rst:277
 msgid ""
-"If EOF is reached before the complete separator is found, an :exc:"
-"`IncompleteReadError` exception is raised, and the internal buffer is "
-"reset.  The :attr:`IncompleteReadError.partial` attribute may contain a "
+"If EOF is reached before the complete separator is found, "
+"an :exc:`IncompleteReadError` exception is raised, and the internal buffer "
+"is reset.  The :attr:`IncompleteReadError.partial` attribute may contain a "
 "portion of the separator."
 msgstr ""
 "Si se alcanza EOF (final del archivo) antes de que se encuentre el separador "
@@ -393,10 +415,15 @@ msgid ""
 "For the purposes of :exc:`LimitOverrunError`, the shortest possible "
 "separator is considered to be the one that matched."
 msgstr ""
+"El *separator* también puede ser una tupla de separadores. En este caso, el "
+"valor retornado será el más corto posible que tenga cualquiera de los "
+"separadores como sufijo. Para los fines de :exc:`LimitOverrunError`, se "
+"considera que el separador más corto posible es el que coincidió."
 
 #: ../Doc/library/asyncio-stream.rst:292
 msgid "The *separator* parameter may now be a :class:`tuple` of separators."
 msgstr ""
+"El parámetro *separator* ahora puede ser una :class:`tuple` de separadores."
 
 #: ../Doc/library/asyncio-stream.rst:297
 msgid "Return ``True`` if the buffer is empty and :meth:`feed_eof` was called."
@@ -416,8 +443,8 @@ msgstr ""
 
 #: ../Doc/library/asyncio-stream.rst:309
 msgid ""
-"It is not recommended to instantiate *StreamWriter* objects directly; use :"
-"func:`open_connection` and :func:`start_server` instead."
+"It is not recommended to instantiate *StreamWriter* objects directly; "
+"use :func:`open_connection` and :func:`start_server` instead."
 msgstr ""
 "No se recomienda crear instancias de objetos *StreamWriter* directamente; "
 "use :func:`open_connection` y :func:`start_server` en su lugar."
@@ -437,6 +464,8 @@ msgid ""
 "The *data* buffer should be a bytes, bytearray, or C-contiguous one-"
 "dimensional memoryview object."
 msgstr ""
+"El búfer *data* debe ser un objeto bytes, bytearray o memoryview "
+"unidimensional contiguo en C."
 
 #: ../Doc/library/asyncio-stream.rst:322 ../Doc/library/asyncio-stream.rst:335
 msgid "The method should be used along with the ``drain()`` method::"
@@ -447,6 +476,8 @@ msgid ""
 "stream.write(data)\n"
 "await stream.drain()"
 msgstr ""
+"stream.write(data)\n"
+"await stream.drain()"
 
 #: ../Doc/library/asyncio-stream.rst:330
 msgid ""
@@ -463,31 +494,36 @@ msgid ""
 "stream.writelines(lines)\n"
 "await stream.drain()"
 msgstr ""
+"stream.writelines(lines)\n"
+"await stream.drain()"
 
 #: ../Doc/library/asyncio-stream.rst:342
 msgid "The method closes the stream and the underlying socket."
 msgstr "El método cierra la secuencia y el socket subyacente."
 
 #: ../Doc/library/asyncio-stream.rst:344
-#, fuzzy
 msgid ""
 "The method should be used, though not mandatory, along with the "
 "``wait_closed()`` method::"
-msgstr "El método debe usarse junto con el método ``wait_closed()``::"
+msgstr ""
+"El método debe usarse, aunque no es obligatorio, junto con el método "
+"``wait_closed()``::"
 
 #: ../Doc/library/asyncio-stream.rst:347
 msgid ""
 "stream.close()\n"
 "await stream.wait_closed()"
 msgstr ""
+"stream.close()\n"
+"await stream.wait_closed()"
 
 #: ../Doc/library/asyncio-stream.rst:352
 msgid ""
 "Return ``True`` if the underlying transport supports the :meth:`write_eof` "
 "method, ``False`` otherwise."
 msgstr ""
-"Retorna ``True`` si el transporte subyacente admite el método :meth:"
-"`write_eof`, ``False`` en caso contrario."
+"Retorna ``True`` si el transporte subyacente admite el "
+"método :meth:`write_eof`, ``False`` en caso contrario."
 
 #: ../Doc/library/asyncio-stream.rst:357
 msgid ""
@@ -502,11 +538,11 @@ msgstr "Retorna el transporte asyncio subyacente."
 
 #: ../Doc/library/asyncio-stream.rst:366
 msgid ""
-"Access optional transport information; see :meth:`BaseTransport."
-"get_extra_info` for details."
+"Access optional transport information; "
+"see :meth:`BaseTransport.get_extra_info` for details."
 msgstr ""
-"Accede a información de transporte opcional; consulte :meth:`BaseTransport."
-"get_extra_info` para obtener más detalles."
+"Accede a información de transporte opcional; "
+"consulte :meth:`BaseTransport.get_extra_info` para obtener más detalles."
 
 #: ../Doc/library/asyncio-stream.rst:372
 msgid "Wait until it is appropriate to resume writing to the stream. Example::"
@@ -519,14 +555,16 @@ msgid ""
 "writer.write(data)\n"
 "await writer.drain()"
 msgstr ""
+"writer.write(data)\n"
+"await writer.drain()"
 
 #: ../Doc/library/asyncio-stream.rst:378
 msgid ""
 "This is a flow control method that interacts with the underlying IO write "
 "buffer.  When the size of the buffer reaches the high watermark, *drain()* "
 "blocks until the size of the buffer is drained down to the low watermark and "
-"writing can be resumed.  When there is nothing to wait for, the :meth:"
-"`drain` returns immediately."
+"writing can be resumed.  When there is nothing to wait for, "
+"the :meth:`drain` returns immediately."
 msgstr ""
 "Este es un método de control de flujo que interactúa con el búfer de "
 "escritura de E/S subyacente. Cuando el tamaño del búfer alcanza la marca de "
@@ -565,15 +603,14 @@ msgstr ""
 "si ``None`` (por defecto)."
 
 #: ../Doc/library/asyncio-stream.rst:402
-#, fuzzy
 msgid ""
 "*ssl_shutdown_timeout* is the time in seconds to wait for the SSL shutdown "
 "to complete before aborting the connection. ``30.0`` seconds if ``None`` "
 "(default)."
 msgstr ""
-"*ssl_handshake_timeout* es el tiempo en segundos que se espera a que se "
-"complete el protocolo TLS antes de abortar la conexión.  ``60.0`` segundos "
-"si ``None`` (por defecto)."
+"*ssl_shutdown_timeout* es el tiempo en segundos que se espera a que se "
+"complete el cierre de SSL antes de abortar la conexión. ``30.0`` segundos si "
+"es ``None`` (por defecto)."
 
 #: ../Doc/library/asyncio-stream.rst:414
 msgid ""
@@ -586,14 +623,14 @@ msgid "Wait until the stream is closed."
 msgstr "Espera hasta que se cierre la secuencia."
 
 #: ../Doc/library/asyncio-stream.rst:424
-#, fuzzy
 msgid ""
 "Should be called after :meth:`close` to wait until the underlying connection "
 "is closed, ensuring that all data has been flushed before e.g. exiting the "
 "program."
 msgstr ""
 "Debería llamarse después de :meth:`close` para esperar hasta que se cierre "
-"la conexión subyacente."
+"la conexión subyacente, asegurando que todos los datos hayan sido vaciados "
+"antes de, por ejemplo, salir del programa."
 
 #: ../Doc/library/asyncio-stream.rst:432
 msgid "Examples"
@@ -610,12 +647,12 @@ msgstr "Cliente eco TCP usando la función :func:`asyncio.open_connection`::"
 #: ../Doc/library/asyncio-stream.rst:463
 msgid ""
 "The :ref:`TCP echo client protocol "
-"<asyncio_example_tcp_echo_client_protocol>` example uses the low-level :meth:"
-"`loop.create_connection` method."
+"<asyncio_example_tcp_echo_client_protocol>` example uses the low-"
+"level :meth:`loop.create_connection` method."
 msgstr ""
 "El ejemplo del :ref:`protocolo de cliente eco TCP "
-"<asyncio_example_tcp_echo_client_protocol>` utiliza el método :meth:`loop."
-"create_connection` de bajo nivel."
+"<asyncio_example_tcp_echo_client_protocol>` utiliza el "
+"método :meth:`loop.create_connection` de bajo nivel."
 
 #: ../Doc/library/asyncio-stream.rst:470
 msgid "TCP echo server using streams"
@@ -657,16 +694,44 @@ msgid ""
 "\n"
 "asyncio.run(main())"
 msgstr ""
+"import asyncio\n"
+"\n"
+"async def handle_echo(reader, writer):\n"
+"    data = await reader.read(100)\n"
+"    message = data.decode()\n"
+"    addr = writer.get_extra_info('peername')\n"
+"\n"
+"    print(f\"Received {message!r} from {addr!r}\")\n"
+"\n"
+"    print(f\"Send: {message!r}\")\n"
+"    writer.write(data)\n"
+"    await writer.drain()\n"
+"\n"
+"    print(\"Close the connection\")\n"
+"    writer.close()\n"
+"    await writer.wait_closed()\n"
+"\n"
+"async def main():\n"
+"    server = await asyncio.start_server(\n"
+"        handle_echo, '127.0.0.1', 8888)\n"
+"\n"
+"    addrs = ', '.join(str(sock.getsockname()) for sock in server.sockets)\n"
+"    print(f'Serving on {addrs}')\n"
+"\n"
+"    async with server:\n"
+"        await server.serve_forever()\n"
+"\n"
+"asyncio.run(main())"
 
 #: ../Doc/library/asyncio-stream.rst:506
 msgid ""
 "The :ref:`TCP echo server protocol "
-"<asyncio_example_tcp_echo_server_protocol>` example uses the :meth:`loop."
-"create_server` method."
+"<asyncio_example_tcp_echo_server_protocol>` example uses "
+"the :meth:`loop.create_server` method."
 msgstr ""
 "El ejemplo del :ref:`protocolo de servidor eco TCP "
-"<asyncio_example_tcp_echo_server_protocol>` utiliza el método :meth:`loop."
-"create_server`."
+"<asyncio_example_tcp_echo_server_protocol>` utiliza el "
+"método :meth:`loop.create_server`."
 
 #: ../Doc/library/asyncio-stream.rst:511
 msgid "Get HTTP headers"
@@ -718,6 +783,41 @@ msgid ""
 "url = sys.argv[1]\n"
 "asyncio.run(print_http_headers(url))"
 msgstr ""
+"import asyncio\n"
+"import urllib.parse\n"
+"import sys\n"
+"\n"
+"async def print_http_headers(url):\n"
+"    url = urllib.parse.urlsplit(url)\n"
+"    if url.scheme == 'https':\n"
+"        reader, writer = await asyncio.open_connection(\n"
+"            url.hostname, 443, ssl=True)\n"
+"    else:\n"
+"        reader, writer = await asyncio.open_connection(\n"
+"            url.hostname, 80)\n"
+"\n"
+"    query = (\n"
+"        f\"HEAD {url.path or '/'} HTTP/1.0\\r\\n\"\n"
+"        f\"Host: {url.hostname}\\r\\n\"\n"
+"        f\"\\r\\n\"\n"
+"    )\n"
+"\n"
+"    writer.write(query.encode('latin-1'))\n"
+"    while True:\n"
+"        line = await reader.readline()\n"
+"        if not line:\n"
+"            break\n"
+"\n"
+"        line = line.decode('latin1').rstrip()\n"
+"        if line:\n"
+"            print(f'HTTP header> {line}')\n"
+"\n"
+"    # Ignore the body, close the socket\n"
+"    writer.close()\n"
+"    await writer.wait_closed()\n"
+"\n"
+"url = sys.argv[1]\n"
+"asyncio.run(print_http_headers(url))"
 
 #: ../Doc/library/asyncio-stream.rst:552
 msgid "Usage::"
@@ -725,7 +825,7 @@ msgstr "Uso::"
 
 #: ../Doc/library/asyncio-stream.rst:554
 msgid "python example.py http://example.com/path/page.html"
-msgstr ""
+msgstr "python example.py http://example.com/path/page.html"
 
 #: ../Doc/library/asyncio-stream.rst:556
 msgid "or with HTTPS::"
@@ -733,7 +833,7 @@ msgstr "o con HTTPS::"
 
 #: ../Doc/library/asyncio-stream.rst:558
 msgid "python example.py https://example.com/path/page.html"
-msgstr ""
+msgstr "python example.py https://example.com/path/page.html"
 
 #: ../Doc/library/asyncio-stream.rst:564
 msgid "Register an open socket to wait for data using streams"
@@ -741,11 +841,11 @@ msgstr "Registrar un socket abierto para esperar datos usando *streams*"
 
 #: ../Doc/library/asyncio-stream.rst:566
 msgid ""
-"Coroutine waiting until a socket receives data using the :func:"
-"`open_connection` function::"
+"Coroutine waiting until a socket receives data using "
+"the :func:`open_connection` function::"
 msgstr ""
-"Corutina esperando hasta que un socket reciba datos usando la función :func:"
-"`open_connection` function::"
+"Corutina esperando hasta que un socket reciba datos usando la "
+"función :func:`open_connection` function::"
 
 #: ../Doc/library/asyncio-stream.rst:569
 msgid ""
@@ -779,6 +879,35 @@ msgid ""
 "\n"
 "asyncio.run(wait_for_data())"
 msgstr ""
+"import asyncio\n"
+"import socket\n"
+"\n"
+"async def wait_for_data():\n"
+"    # Get a reference to the current event loop because\n"
+"    # we want to access low-level APIs.\n"
+"    loop = asyncio.get_running_loop()\n"
+"\n"
+"    # Create a pair of connected sockets.\n"
+"    rsock, wsock = socket.socketpair()\n"
+"\n"
+"    # Register the open socket to wait for data.\n"
+"    reader, writer = await asyncio.open_connection(sock=rsock)\n"
+"\n"
+"    # Simulate the reception of data from the network\n"
+"    loop.call_soon(wsock.send, 'abc'.encode())\n"
+"\n"
+"    # Wait for data\n"
+"    data = await reader.read(100)\n"
+"\n"
+"    # Got data, we are done: close the socket\n"
+"    print(\"Received:\", data.decode())\n"
+"    writer.close()\n"
+"    await writer.wait_closed()\n"
+"\n"
+"    # Close the second socket\n"
+"    wsock.close()\n"
+"\n"
+"asyncio.run(wait_for_data())"
 
 #: ../Doc/library/asyncio-stream.rst:601
 msgid ""
@@ -793,8 +922,8 @@ msgstr ""
 #: ../Doc/library/asyncio-stream.rst:605
 msgid ""
 "The :ref:`watch a file descriptor for read events "
-"<asyncio_example_watch_fd>` example uses the low-level :meth:`loop."
-"add_reader` method to watch a file descriptor."
+"<asyncio_example_watch_fd>` example uses the low-"
+"level :meth:`loop.add_reader` method to watch a file descriptor."
 msgstr ""
 "El ejemplo de :ref:`observar un descriptor de archivo para leer eventos "
 "<asyncio_example_watch_fd>` utiliza el método :meth:`loop.add_reader` de "
