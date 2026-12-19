@@ -75,7 +75,6 @@ msgid "A Cookbook Approach"
 msgstr "Un enfoque de libro de cocina"
 
 #: ../Doc/extending/windows.rst:36
-#, fuzzy
 msgid ""
 "There are two approaches to building extension modules on Windows, just as "
 "there are on Unix: use the ``setuptools`` package to control the build "
@@ -86,15 +85,15 @@ msgid ""
 "project file for the :source:`winsound <PCbuild/winsound.vcxproj>` standard "
 "library module."
 msgstr ""
-"Hay dos enfoques para construir módulos de extensión en Windows, al igual "
-"que en Unix: use el paquete :mod:`distutils` para controlar el proceso de "
-"construcción, o haga las cosas manualmente. El enfoque distutils funciona "
-"bien para la mayoría de las extensiones; La documentación sobre el uso de :"
-"mod:`distutils` para compilar y empaquetar módulos de extensión está "
-"disponible en :ref:`distutils-index`. Si encuentra que realmente necesita "
-"hacer las cosas manualmente, puede ser instructivo estudiar el archivo del "
-"proyecto para el módulo de biblioteca estándar :source:`winsound <PCbuild/"
-"winsound.vcxproj>`."
+"Hay dos enfoques para compilar módulos de extensión en Windows, igual que en "
+"Unix: usar el paquete ``setuptools`` para controlar el proceso de "
+"compilación, o hacerlo todo manualmente. El enfoque de setuptools funciona "
+"bien para la mayoría de las extensiones; la documentación sobre cómo usar "
+"``setuptools`` para compilar y empaquetar módulos de extensión está "
+"disponible en :ref:`setuptools-index`. Si realmente necesitas hacerlo todo "
+"manualmente, puede ser instructivo estudiar el archivo de proyecto del "
+"módulo de la biblioteca estándar :source:`winsound "
+"<PCbuild/winsound.vcxproj>`."
 
 #: ../Doc/extending/windows.rst:48
 msgid "Differences Between Unix and Windows"
@@ -221,25 +220,27 @@ msgid ""
 "Turn off the implicit, ``#pragma``-based linkage with the Python library, "
 "performed inside CPython header files."
 msgstr ""
+"Desactiva el enlazado implícito basado en ``#pragma`` con la biblioteca de "
+"Python, realizado dentro de los archivos de encabezado de CPython."
 
 #: ../Doc/extending/windows.rst:110
 msgid "Using DLLs in Practice"
 msgstr "Usar DLL en la práctica"
 
 #: ../Doc/extending/windows.rst:115
-#, fuzzy
 msgid ""
 "Windows Python is built in Microsoft Visual C++; using other compilers may "
 "or may not work.  The rest of this section is MSVC++ specific."
 msgstr ""
-"Windows Python está construido en Microsoft Visual C++; el uso de otros "
-"compiladores puede o no funcionar (aunque Borland parece funcionar). El "
-"resto de esta sección es específica de MSVC++."
+"Python para Windows se compila con Microsoft Visual C++; usar otros "
+"compiladores puede funcionar o no. El resto de esta sección es específico de "
+"MSVC++."
 
 #: ../Doc/extending/windows.rst:118
 msgid ""
 "When creating DLLs in Windows, you can use the CPython library in two ways:"
 msgstr ""
+"Al crear DLL en Windows, puedes usar la biblioteca de CPython de dos maneras:"
 
 #: ../Doc/extending/windows.rst:120
 msgid ""
@@ -249,35 +250,40 @@ msgid ""
 "Release, and :file:`pythonX.lib` for Release with the :ref:`Limited API "
 "<stable-application-binary-interface>` enabled."
 msgstr ""
+"De forma predeterminada, incluir :file:`PC/pyconfig.h` directamente o a "
+"través de :file:`Python.h` activa un enlace implícito, consciente de la "
+"configuración, con la biblioteca. El archivo de encabezado elige "
+":file:`pythonXY_d.lib` para Debug, :file:`pythonXY.lib` para Release y "
+":file:`pythonX.lib` para Release con la :ref:`API limitada "
+"<stable-application-binary-interface>` habilitada."
 
 #: ../Doc/extending/windows.rst:126 ../Doc/extending/windows.rst:144
-#, fuzzy
 msgid ""
 "To build two DLLs, spam and ni (which uses C functions found in spam), you "
 "could use these commands::"
 msgstr ""
-"Al crear archivos DLL en Windows, debe pasar :file:`pythonXY.lib` al "
-"enlazador. Para construir dos DLL, spam y ni (que usa funciones C que se "
-"encuentran en el spam), puede usar estos comandos::"
+"Para compilar dos DLL, spam y ni (que usa funciones de C encontradas en "
+"spam), podrías usar estos comandos::"
 
 #: ../Doc/extending/windows.rst:129
 msgid ""
 "cl /LD /I/python/include spam.c\n"
 "cl /LD /I/python/include ni.c spam.lib"
 msgstr ""
+"cl /LD /I/python/include spam.c\n"
+"cl /LD /I/python/include ni.c spam.lib"
 
 #: ../Doc/extending/windows.rst:132
-#, fuzzy
 msgid ""
 "The first command created three files: :file:`spam.obj`, :file:`spam.dll` "
 "and :file:`spam.lib`.  :file:`Spam.dll` does not contain any Python "
 "functions (such as :c:func:`PyArg_ParseTuple`), but it does know how to find "
 "the Python code thanks to the implicitly linked :file:`pythonXY.lib`."
 msgstr ""
-"El primer comando creó tres archivos: :file:`spam.obj`, :file:`spam.dll` y :"
-"file:`spam.lib`. :file:`Spam.dll` no contiene ninguna función de Python "
-"(como :c:func:`PyArg_ParseTuple`), pero sabe cómo encontrar el código de "
-"Python gracias a :file:`pythonXY.lib`."
+"El primer comando creó tres archivos: :file:`spam.obj`, :file:`spam.dll` y "
+":file:`spam.lib`. :file:`Spam.dll` no contiene ninguna función de Python "
+"(como :c:func:`PyArg_ParseTuple`), pero sí sabe cómo encontrar el código de "
+"Python gracias a :file:`pythonXY.lib`, enlazado implícitamente."
 
 #: ../Doc/extending/windows.rst:137 ../Doc/extending/windows.rst:155
 msgid ""
@@ -294,12 +300,16 @@ msgid ""
 "Manually by defining :c:macro:`Py_NO_LINK_LIB` macro before including :file:"
 "`Python.h`. You must pass :file:`pythonXY.lib` to the linker."
 msgstr ""
+"Manualmente, definiendo la macro :c:macro:`Py_NO_LINK_LIB` antes de incluir "
+":file:`Python.h`. Debes pasar :file:`pythonXY.lib` al enlazador."
 
 #: ../Doc/extending/windows.rst:147
 msgid ""
 "cl /LD /DPy_NO_LINK_LIB /I/python/include spam.c ../libs/pythonXY.lib\n"
 "cl /LD /DPy_NO_LINK_LIB /I/python/include ni.c spam.lib ../libs/pythonXY.lib"
 msgstr ""
+"cl /LD /DPy_NO_LINK_LIB /I/python/include spam.c ../libs/pythonXY.lib\n"
+"cl /LD /DPy_NO_LINK_LIB /I/python/include ni.c spam.lib ../libs/pythonXY.lib"
 
 #: ../Doc/extending/windows.rst:150
 msgid ""
@@ -326,7 +336,7 @@ msgstr ""
 "initspam(void)`` o ``PyObject_declspec(dllexport) *NiGetSpamData(void)``."
 
 #: ../Doc/extending/windows.rst:164
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Developer Studio will throw in a lot of import libraries that you do not "
 "really need, adding about 100K to your executable.  To get rid of them, use "
@@ -334,7 +344,7 @@ msgid ""
 "libraries*.  Add the correct :file:`msvcrt{xx}.lib` to the list of libraries."
 msgstr ""
 "Developer Studio incluirá muchas bibliotecas de importación que realmente no "
-"necesita, agregando aproximadamente 100K a su ejecutable. Para deshacerse de "
-"ellos, use el cuadro de diálogo Configuración del proyecto, pestaña Enlace, "
-"para especificar *ignorar las bibliotecas predeterminadas*. Agregue el "
-"archivo correcto :file:`msvcrtxx.lib` a la lista de bibliotecas."
+"necesitas, lo que agrega unos 100K a tu ejecutable. Para deshacerte de "
+"ellas, usa el cuadro de diálogo Project Settings, pestaña Link, para "
+"especificar *ignore default libraries*. Agrega el :file:`msvcrt{xx}.lib` "
+"correcto a la lista de bibliotecas."

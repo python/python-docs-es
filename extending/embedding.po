@@ -561,17 +561,16 @@ msgstr ""
 "pModule = PyImport_Import(pName);"
 
 #: ../Doc/extending/embedding.rst:197
-#, fuzzy
 msgid ""
 "After initializing the interpreter, the script is loaded using :c:func:"
 "`PyImport_Import`.  This routine needs a Python string as its argument, "
 "which is constructed using the :c:func:`PyUnicode_DecodeFSDefault` data "
 "conversion routine. ::"
 msgstr ""
-"Después de inicializar el intérprete, el script se carga usando :c:func:"
-"`PyImport_Import`. Esta rutina necesita una cadena Python como argumento, "
-"que se construye utilizando la rutina de conversión de datos :c:func:"
-"`PyUnicode_FromString`. ::"
+"Después de inicializar el intérprete, el script se carga usando "
+":c:func:`PyImport_Import`. Esta rutina necesita una cadena de Python como "
+"argumento, que se construye usando la rutina de conversión de datos "
+":c:func:`PyUnicode_DecodeFSDefault`. ::"
 
 #: ../Doc/extending/embedding.rst:202
 #, python-brace-format
@@ -646,7 +645,6 @@ msgstr ""
 "extensión normal de Python. Por ejemplo::"
 
 #: ../Doc/extending/embedding.rst:237
-#, fuzzy
 msgid ""
 "static int numargs=0;\n"
 "\n"
@@ -689,21 +687,23 @@ msgstr ""
 "    return PyLong_FromLong(numargs);\n"
 "}\n"
 "\n"
-"static PyMethodDef EmbMethods[] = {\n"
+"static PyMethodDef emb_module_methods[] = {\n"
 "    {\"numargs\", emb_numargs, METH_VARARGS,\n"
 "     \"Return the number of arguments received by the process.\"},\n"
 "    {NULL, NULL, 0, NULL}\n"
 "};\n"
 "\n"
-"static PyModuleDef EmbModule = {\n"
-"    PyModuleDef_HEAD_INIT, \"emb\", NULL, -1, EmbMethods,\n"
-"    NULL, NULL, NULL, NULL\n"
+"static struct PyModuleDef emb_module = {\n"
+"    .m_base = PyModuleDef_HEAD_INIT,\n"
+"    .m_name = \"emb\",\n"
+"    .m_size = 0,\n"
+"    .m_methods = emb_module_methods,\n"
 "};\n"
 "\n"
 "static PyObject*\n"
 "PyInit_emb(void)\n"
 "{\n"
-"    return PyModule_Create(&EmbModule);\n"
+"    return PyModuleDef_Init(&emb_module);\n"
 "}"
 
 #: ../Doc/extending/embedding.rst:267
