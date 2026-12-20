@@ -55,6 +55,17 @@ msgid ""
 "``optparse``, so some aspects of this tutorial will also be relevant to "
 "``optparse`` users."
 msgstr ""
+"La biblioteca estándar incluye otras dos bibliotecas directamente "
+"relacionadas con el procesamiento de parámetros de línea de comandos: el "
+"módulo de más bajo nivel :mod:`optparse` (que puede requerir más código para "
+"configurarse en una aplicación determinada, pero que también permite a una "
+"aplicación solicitar comportamientos que ``argparse`` no soporta), y el de "
+"muy bajo nivel :mod:`getopt` (que sirve específicamente como equivalente de "
+"la familia de funciones :c:func:`!getopt` disponibles para programadores de "
+"C). Aunque ninguno de esos módulos se trata directamente en esta guía, "
+"muchos de los conceptos centrales de ``argparse`` se originaron en "
+"``optparse``, por lo que algunos aspectos de este tutorial también serán "
+"relevantes para quienes usan ``optparse``."
 
 #: ../Doc/howto/argparse.rst:29
 msgid "Concepts"
@@ -1716,7 +1727,7 @@ msgstr ""
 
 #: ../Doc/howto/argparse.rst:850
 msgid "Custom type converters"
-msgstr ""
+msgstr "Convertidores de tipo personalizados"
 
 #: ../Doc/howto/argparse.rst:852
 msgid ""
@@ -1725,6 +1736,11 @@ msgid ""
 "it's stored in the :class:`argparse.Namespace`. This can be useful when you "
 "need to pre-process the input before it is used in your program."
 msgstr ""
+"El módulo :mod:`argparse` te permite especificar convertidores de tipo "
+"personalizados para los argumentos de la línea de comandos. Esto te permite "
+"modificar la entrada del usuario antes de que se almacene en "
+":class:`argparse.Namespace`. Puede ser útil cuando necesitas preprocesar la "
+"entrada antes de que se use en tu programa."
 
 #: ../Doc/howto/argparse.rst:857
 msgid ""
@@ -1733,12 +1749,19 @@ msgid ""
 "However, if you need to handle more complex scenarios, you can use a custom "
 "action class with the **action** parameter instead."
 msgstr ""
+"Al usar un convertidor de tipo personalizado, puedes usar cualquier "
+"invocable que reciba un único argumento de tipo cadena de caracteres (el "
+"valor del argumento) y retorne el valor convertido. Sin embargo, si "
+"necesitas manejar escenarios más complejos, puedes usar en su lugar una "
+"clase de acción personalizada con el parámetro **action**."
 
 #: ../Doc/howto/argparse.rst:862
 msgid ""
 "For example, let's say you want to handle arguments with different prefixes "
 "and process them accordingly::"
 msgstr ""
+"Por ejemplo, supongamos que quieres manejar argumentos con distintos "
+"prefijos y procesarlos según corresponda::"
 
 #: ../Doc/howto/argparse.rst:865
 msgid ""
@@ -1754,23 +1777,37 @@ msgid ""
 "args = parser.parse_args()\n"
 "print(args)"
 msgstr ""
+"import argparse\n"
+"\n"
+"parser = argparse.ArgumentParser(prefix_chars='-+')\n"
+"\n"
+"parser.add_argument('-a', metavar='<value>', action='append',\n"
+"                    type=lambda x: ('-', x))\n"
+"parser.add_argument('+a', metavar='<value>', action='append',\n"
+"                    type=lambda x: ('+', x))\n"
+"\n"
+"args = parser.parse_args()\n"
+"print(args)"
 
 #: ../Doc/howto/argparse.rst:879
 msgid ""
 "$ python prog.py -a value1 +a value2\n"
 "Namespace(a=[('-', 'value1'), ('+', 'value2')])"
 msgstr ""
+"$ python prog.py -a value1 +a value2\n"
+"Namespace(a=[('-', 'value1'), ('+', 'value2')])"
 
 #: ../Doc/howto/argparse.rst:884
-#, fuzzy
 msgid "In this example, we:"
-msgstr "Un ejemplo::"
+msgstr "En este ejemplo:"
 
 #: ../Doc/howto/argparse.rst:886
 msgid ""
 "Created a parser with custom prefix characters using the ``prefix_chars`` "
 "parameter."
 msgstr ""
+"Creamos un analizador con caracteres de prefijo personalizados mediante el "
+"parámetro ``prefix_chars``."
 
 #: ../Doc/howto/argparse.rst:889
 msgid ""
@@ -1778,6 +1815,9 @@ msgid ""
 "to create custom type converters to store the value in a tuple with the "
 "prefix."
 msgstr ""
+"Definimos dos argumentos, ``-a`` y ``+a``, que usaron el parámetro ``type`` "
+"para crear convertidores de tipo personalizados que almacenan el valor en "
+"una tupla junto con el prefijo."
 
 #: ../Doc/howto/argparse.rst:892
 msgid ""
@@ -1786,6 +1826,10 @@ msgid ""
 "using custom type converters, we were able to differentiate between the two "
 "arguments."
 msgstr ""
+"Sin los convertidores de tipo personalizados, los argumentos habrían tratado "
+"``-a`` y ``+a`` como el mismo argumento, lo que habría sido indeseable. Al "
+"usar convertidores de tipo personalizados, pudimos diferenciar entre ambos "
+"argumentos."
 
 #: ../Doc/howto/argparse.rst:897
 msgid "Conclusion"
