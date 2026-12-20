@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../Doc/howto/free-threading-python.rst:5
 msgid "Python support for free threading"
-msgstr ""
+msgstr "Soporte de Python para hilos libres (free threading)"
 
 #: ../Doc/howto/free-threading-python.rst:7
 msgid ""
@@ -34,6 +34,13 @@ msgid ""
 "programs designed with threading in mind will run faster on multi-core "
 "hardware."
 msgstr ""
+"A partir de la versión 3.13, CPython tiene soporte para una compilación de "
+"Python llamada :term:`free threading`, en la que el :term:`global "
+"interpreter lock` (GIL) está deshabilitado. La ejecución con hilos libres "
+"permite aprovechar al máximo la capacidad de procesamiento disponible al "
+"ejecutar hilos en paralelo en los núcleos de CPU disponibles. Aunque no todo "
+"el software se beneficiará automáticamente, los programas diseñados pensando "
+"en los hilos se ejecutarán más rápido en hardware multinúcleo."
 
 #: ../Doc/howto/free-threading-python.rst:14
 msgid ""
@@ -43,6 +50,12 @@ msgid ""
 "an :term:`extension module`, may not be ready for use in a free-threaded "
 "build, and will re-enable the :term:`GIL`."
 msgstr ""
+"El modo de hilos libres funciona y se sigue mejorando, pero hay cierta "
+"sobrecarga adicional en las cargas de trabajo de un solo hilo en comparación "
+"con la compilación normal. Además, es posible que los paquetes de terceros, "
+"en particular aquellos con un :term:`extension module`, no estén listos para "
+"usarse en una compilación con hilos libres y vuelvan a habilitar el "
+":term:`GIL`."
 
 #: ../Doc/howto/free-threading-python.rst:20
 msgid ""
@@ -50,16 +63,22 @@ msgid ""
 "See :ref:`freethreading-extensions-howto` for information on how to write C "
 "extensions that support the free-threaded build."
 msgstr ""
+"Este documento describe las implicaciones de los hilos libres para el código "
+"Python. Consulta :ref:`freethreading-extensions-howto` para obtener "
+"información sobre cómo escribir extensiones en C que soporten la compilación "
+"con hilos libres."
 
 #: ../Doc/howto/free-threading-python.rst:26
 msgid ""
 ":pep:`703` – Making the Global Interpreter Lock Optional in CPython for an "
 "overall description of free-threaded Python."
 msgstr ""
+":pep:`703` – Making the Global Interpreter Lock Optional in CPython, para "
+"una descripción general de Python con hilos libres."
 
 #: ../Doc/howto/free-threading-python.rst:31
 msgid "Installation"
-msgstr ""
+msgstr "Installation"
 
 #: ../Doc/howto/free-threading-python.rst:33
 msgid ""
@@ -67,6 +86,10 @@ msgid ""
 "optionally support installing free-threaded Python binaries.  The installers "
 "are available at https://www.python.org/downloads/."
 msgstr ""
+"A partir de Python 3.13, los instaladores oficiales de macOS y Windows "
+"soportan opcionalmente la instalación de binarios de Python con hilos "
+"libres. Los instaladores están disponibles en "
+"https://www.python.org/downloads/."
 
 #: ../Doc/howto/free-threading-python.rst:37
 msgid ""
@@ -74,16 +97,23 @@ msgid ""
 "Python <https://py-free-threading.github.io/installing-cpython/>`_, a "
 "community-maintained installation guide for installing free-threaded Python."
 msgstr ""
+"Para obtener información sobre otras plataformas, consulta `Installing a "
+"Free-Threaded Python "
+"<https://py-free-threading.github.io/installing-cpython/>`_, una guía de "
+"instalación de Python con hilos libres mantenida por la comunidad."
 
 #: ../Doc/howto/free-threading-python.rst:41
 msgid ""
 "When building CPython from source, the :option:`--disable-gil` configure "
 "option should be used to build a free-threaded Python interpreter."
 msgstr ""
+"Al compilar CPython desde el código fuente, se debe usar la opción de "
+"configuración :option:`--disable-gil` para construir un intérprete de Python "
+"con hilos libres."
 
 #: ../Doc/howto/free-threading-python.rst:46
 msgid "Identifying free-threaded Python"
-msgstr ""
+msgstr "Identificar Python con hilos libres"
 
 #: ../Doc/howto/free-threading-python.rst:48
 msgid ""
@@ -92,6 +122,10 @@ msgid ""
 "func:`sys._is_gil_enabled` function can be used to check whether the GIL is "
 "actually disabled in the running process."
 msgstr ""
+"Para comprobar si el intérprete actual soporta hilos libres, :option:`python "
+"-VV <-V>` y :data:`sys.version` contienen \"free-threading build\". La nueva "
+"función :func:`sys._is_gil_enabled` se puede usar para comprobar si el GIL "
+"está realmente deshabilitado en el proceso en ejecución."
 
 #: ../Doc/howto/free-threading-python.rst:53
 msgid ""
@@ -100,10 +134,16 @@ msgid ""
 "variable is set to ``1``, then the build supports free threading.  This is "
 "the recommended mechanism for decisions related to the build configuration."
 msgstr ""
+"La variable de configuración "
+"``sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` se puede usar para "
+"determinar si la compilación soporta hilos libres. Si la variable tiene el "
+"valor ``1``, entonces la compilación soporta hilos libres. Este es el "
+"mecanismo recomendado para tomar decisiones relacionadas con la "
+"configuración de la compilación."
 
 #: ../Doc/howto/free-threading-python.rst:60
 msgid "The global interpreter lock in free-threaded Python"
-msgstr ""
+msgstr "El bloqueo global del intérprete en Python con hilos libres"
 
 #: ../Doc/howto/free-threading-python.rst:62
 msgid ""
@@ -111,6 +151,10 @@ msgid ""
 "enabled at runtime using the environment variable :envvar:`PYTHON_GIL` or "
 "the command-line option :option:`-X gil`."
 msgstr ""
+"Las compilaciones de CPython con hilos libres soportan ejecutarse "
+"opcionalmente con el GIL habilitado en tiempo de ejecución, usando la "
+"variable de entorno :envvar:`PYTHON_GIL` o la opción de línea de comandos "
+":option:`-X gil`."
 
 #: ../Doc/howto/free-threading-python.rst:66
 msgid ""
@@ -118,24 +162,29 @@ msgid ""
 "module that is not explicitly marked as supporting free threading.  A "
 "warning will be printed in this case."
 msgstr ""
+"El GIL también puede habilitarse automáticamente al importar un módulo de "
+"extensión de la API C que no esté marcado explícitamente como compatible con "
+"hilos libres. En este caso se imprimirá una advertencia."
 
 #: ../Doc/howto/free-threading-python.rst:70
 msgid ""
 "In addition to individual package documentation, the following websites "
 "track the status of popular packages support for free threading:"
 msgstr ""
+"Además de la documentación de cada paquete, los siguientes sitios web hacen "
+"un seguimiento del estado del soporte de hilos libres en paquetes populares:"
 
 #: ../Doc/howto/free-threading-python.rst:73
 msgid "https://py-free-threading.github.io/tracking/"
-msgstr ""
+msgstr "https://py-free-threading.github.io/tracking/"
 
 #: ../Doc/howto/free-threading-python.rst:74
 msgid "https://hugovk.github.io/free-threaded-wheels/"
-msgstr ""
+msgstr "https://hugovk.github.io/free-threaded-wheels/"
 
 #: ../Doc/howto/free-threading-python.rst:78
 msgid "Thread safety"
-msgstr ""
+msgstr "Seguridad en hilos"
 
 #: ../Doc/howto/free-threading-python.rst:80
 msgid ""
@@ -148,6 +197,16 @@ msgid ""
 "treated as a description of the current implementation, not a guarantee of "
 "current or future behavior."
 msgstr ""
+"La compilación de CPython con hilos libres busca proporcionar, a nivel de "
+"Python, un comportamiento de seguridad en hilos similar al de la compilación "
+"predeterminada con GIL. Los tipos incorporados como :class:`dict`, "
+":class:`list` y :class:`set` usan bloqueos internos para protegerse de "
+"modificaciones concurrentes, de una forma que se comporta de manera similar "
+"al GIL. Sin embargo, históricamente Python no ha garantizado un "
+"comportamiento específico para las modificaciones concurrentes de estos "
+"tipos incorporados, por lo que esto debe tratarse como una descripción de la "
+"implementación actual, no como una garantía del comportamiento actual o "
+"futuro."
 
 #: ../Doc/howto/free-threading-python.rst:91
 msgid ""
@@ -155,19 +214,24 @@ msgid ""
 "primitives instead of relying on the internal locks of built-in types, when "
 "possible."
 msgstr ""
+"Se recomienda usar :class:`threading.Lock` u otras primitivas de "
+"sincronización en lugar de depender de los bloqueos internos de los tipos "
+"incorporados, cuando sea posible."
 
 #: ../Doc/howto/free-threading-python.rst:97
 msgid "Known limitations"
-msgstr ""
+msgstr "Limitaciones conocidas"
 
 #: ../Doc/howto/free-threading-python.rst:99
 msgid ""
 "This section describes known limitations of the free-threaded CPython build."
 msgstr ""
+"Esta sección describe las limitaciones conocidas de la compilación de "
+"CPython con hilos libres."
 
 #: ../Doc/howto/free-threading-python.rst:102
 msgid "Immortalization"
-msgstr ""
+msgstr "Inmortalización"
 
 #: ../Doc/howto/free-threading-python.rst:104
 msgid ""
@@ -176,6 +240,11 @@ msgid ""
 "that are never modified.  This is done to avoid reference count contention "
 "that would prevent efficient multi-threaded scaling."
 msgstr ""
+"La compilación con hilos libres de la versión 3.13 hace que algunos objetos "
+"sean :term:`immortal`. Los objetos inmortales no se desasignan y tienen "
+"contadores de referencias que nunca se modifican. Esto se hace para evitar "
+"la contención en los contadores de referencias, que impediría un escalado "
+"multihilo eficiente."
 
 #: ../Doc/howto/free-threading-python.rst:109
 msgid ""
@@ -183,27 +252,31 @@ msgid ""
 "time after the main thread is running.  The following objects are "
 "immortalized:"
 msgstr ""
+"Un objeto se vuelve inmortal cuando se inicia un nuevo hilo por primera vez "
+"después de que el hilo principal esté en ejecución. Los siguientes objetos "
+"se vuelven inmortales:"
 
 #: ../Doc/howto/free-threading-python.rst:112
 msgid ""
 ":ref:`function <user-defined-funcs>` objects declared at the module level"
 msgstr ""
+"objetos :ref:`función <user-defined-funcs>` declarados a nivel de módulo"
 
 #: ../Doc/howto/free-threading-python.rst:113
 msgid ":ref:`method <instance-methods>` descriptors"
-msgstr ""
+msgstr "descriptores de :ref:`método <instance-methods>`"
 
 #: ../Doc/howto/free-threading-python.rst:114
 msgid ":ref:`code <code-objects>` objects"
-msgstr ""
+msgstr "objetos de :ref:`código <code-objects>`"
 
 #: ../Doc/howto/free-threading-python.rst:115
 msgid ":term:`module` objects and their dictionaries"
-msgstr ""
+msgstr "objetos :term:`module` y sus diccionarios"
 
 #: ../Doc/howto/free-threading-python.rst:116
 msgid ":ref:`classes <classes>` (type objects)"
-msgstr ""
+msgstr ":ref:`clases <classes>` (objetos de tipo)"
 
 #: ../Doc/howto/free-threading-python.rst:118
 msgid ""
@@ -211,6 +284,9 @@ msgid ""
 "many objects of these types may see increased memory usage.  This is "
 "expected to be addressed in the 3.14 release."
 msgstr ""
+"Como los objetos inmortales nunca se desasignan, las aplicaciones que crean "
+"muchos objetos de estos tipos pueden ver un mayor uso de memoria. Se espera "
+"que esto se resuelva en la versión 3.14."
 
 #: ../Doc/howto/free-threading-python.rst:122
 msgid ""
@@ -218,10 +294,14 @@ msgid ""
 "returned by :func:`sys.intern` are also immortalized.  This behavior is "
 "expected to remain in the 3.14 free-threaded build."
 msgstr ""
+"Además, los literales numéricos y de cadena de caracteres en el código, así "
+"como las cadenas retornadas por :func:`sys.intern`, también se vuelven "
+"inmortales. Se espera que este comportamiento se mantenga en la compilación "
+"con hilos libres de 3.14."
 
 #: ../Doc/howto/free-threading-python.rst:128
 msgid "Frame objects"
-msgstr ""
+msgstr "Objetos de marco"
 
 #: ../Doc/howto/free-threading-python.rst:130
 msgid ""
@@ -232,10 +312,16 @@ msgid ""
 "_getframe` are generally safe as long as the resulting frame object is not "
 "passed to another thread."
 msgstr ""
+"No es seguro acceder a objetos :ref:`frame <frame-objects>` desde otros "
+"hilos y hacerlo puede provocar que el programa falle. Esto significa que, en "
+"general, no es seguro usar :func:`sys._current_frames` en una compilación "
+"con hilos libres. Funciones como :func:`inspect.currentframe` y "
+":func:`sys._getframe` son generalmente seguras siempre que el objeto de "
+"marco resultante no se pase a otro hilo."
 
 #: ../Doc/howto/free-threading-python.rst:138
 msgid "Iterators"
-msgstr ""
+msgstr "Iteradores"
 
 #: ../Doc/howto/free-threading-python.rst:140
 msgid ""
@@ -243,10 +329,13 @@ msgid ""
 "safe and threads may see duplicate or missing elements when iterating or "
 "crash the interpreter."
 msgstr ""
+"Compartir el mismo objeto iterador entre varios hilos generalmente no es "
+"seguro, y los hilos pueden ver elementos duplicados o faltantes al iterar, o "
+"hacer que el intérprete falle."
 
 #: ../Doc/howto/free-threading-python.rst:146
 msgid "Single-threaded performance"
-msgstr ""
+msgstr "Rendimiento con un solo hilo"
 
 #: ../Doc/howto/free-threading-python.rst:148
 #, python-format
@@ -262,20 +351,33 @@ msgid ""
 "overhead of 10% or less on the pyperformance suite compared to the default "
 "GIL-enabled build."
 msgstr ""
+"La compilación con hilos libres tiene una sobrecarga adicional al ejecutar "
+"código Python en comparación con la compilación predeterminada con GIL. En "
+"3.13, esta sobrecarga es de aproximadamente un 40% en la suite "
+"`pyperformance <https://pyperformance.readthedocs.io/>`_. Los programas que "
+"pasan la mayor parte del tiempo en extensiones de C o en E/S verán un "
+"impacto menor. El mayor impacto se debe a que el intérprete adaptativo "
+"especializado (:pep:`659`) está deshabilitado en la compilación con hilos "
+"libres. Esperamos volver a habilitarlo de forma segura para hilos en la "
+"versión 3.14. Se espera que esta sobrecarga se reduzca en próximas versiones "
+"de Python. Nuestro objetivo es una sobrecarga del 10% o menos en la suite "
+"pyperformance en comparación con la compilación predeterminada con GIL."
 
 #: ../Doc/howto/free-threading-python.rst:161
 msgid "Behavioral changes"
-msgstr ""
+msgstr "Cambios de comportamiento"
 
 #: ../Doc/howto/free-threading-python.rst:163
 msgid ""
 "This section describes CPython behavioural changes with the free-threaded "
 "build."
 msgstr ""
+"Esta sección describe los cambios de comportamiento de CPython con la "
+"compilación con hilos libres."
 
 #: ../Doc/howto/free-threading-python.rst:168
 msgid "Context variables"
-msgstr ""
+msgstr "Variables de contexto"
 
 #: ../Doc/howto/free-threading-python.rst:170
 msgid ""
@@ -286,10 +388,17 @@ msgid ""
 "In the default GIL-enabled build, the flag defaults to false so threads "
 "start with an empty :class:`~contextvars.Context()`."
 msgstr ""
+"En la compilación con hilos libres, la bandera "
+":data:`~sys.flags.thread_inherit_context` tiene el valor verdadero por "
+"defecto, lo que hace que los hilos creados con :class:`threading.Thread` "
+"comiencen con una copia del :class:`~contextvars.Context()` de quien llama a "
+":meth:`~threading.Thread.start`. En la compilación predeterminada con GIL, "
+"la bandera es falsa por defecto, por lo que los hilos comienzan con un "
+":class:`~contextvars.Context()` vacío."
 
 #: ../Doc/howto/free-threading-python.rst:180
 msgid "Warning filters"
-msgstr ""
+msgstr "Filtros de advertencias"
 
 #: ../Doc/howto/free-threading-python.rst:182
 msgid ""
@@ -301,3 +410,12 @@ msgid ""
 "catch_warnings` modifies the global filters list, which is not thread-safe.  "
 "See the :mod:`warnings` module for more details."
 msgstr ""
+"En la compilación con hilos libres, la bandera "
+":data:`~sys.flags.context_aware_warnings` tiene el valor verdadero por "
+"defecto. En la compilación predeterminada con GIL, la bandera es falsa por "
+"defecto. Si la bandera es verdadera, el gestor de contexto "
+":class:`warnings.catch_warnings` usa una variable de contexto para los "
+"filtros de advertencias. Si la bandera es falsa, "
+":class:`~warnings.catch_warnings` modifica la lista global de filtros, lo "
+"cual no es seguro para hilos. Consulta el módulo :mod:`warnings` para más "
+"detalles."
