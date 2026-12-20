@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../Doc/using/android.rst:5
 msgid "Using Python on Android"
-msgstr ""
+msgstr "Usar Python en Android"
 
 #: ../Doc/using/android.rst:7
 msgid ""
@@ -32,6 +32,12 @@ msgid ""
 "running a :program:`python` executable and entering commands at an "
 "interactive prompt, or by running a Python script."
 msgstr ""
+"Python en Android es distinto de Python en las plataformas de escritorio. En "
+"una plataforma de escritorio, Python generalmente se instala como un recurso "
+"del sistema que puede usar cualquier usuario de ese equipo. Los usuarios "
+"interactúan con Python ejecutando un ejecutable :program:`python` e "
+"ingresando comandos en un prompt interactivo, o ejecutando un script de "
+"Python."
 
 #: ../Doc/using/android.rst:13
 msgid ""
@@ -39,6 +45,10 @@ msgid ""
 "unit of software distribution is an \"app\". There is also no console where "
 "you could run a :program:`python` executable, or interact with a Python REPL."
 msgstr ""
+"En Android no existe el concepto de instalar algo como recurso del sistema. "
+"La única unidad de distribución de software es una \"app\". Tampoco hay una "
+"consola donde se pueda ejecutar un ejecutable :program:`python` o "
+"interactuar con un REPL de Python."
 
 #: ../Doc/using/android.rst:17
 msgid ""
@@ -49,6 +59,12 @@ msgid ""
 "standard library, and all your Python code is then packaged into your app "
 "for its own private use."
 msgstr ""
+"Como resultado, la única forma de usar Python en Android es en modo "
+"incrustado; es decir, escribiendo una aplicación nativa de Android, "
+"incrustando un intérprete de Python mediante ``libpython`` e invocando "
+"código de Python con la :ref:`API de incrustación de Python <embedding>`. El "
+"intérprete completo de Python, la biblioteca estándar y todo tu código de "
+"Python se empaquetan entonces dentro de tu app para su propio uso privado."
 
 #: ../Doc/using/android.rst:23
 msgid ""
@@ -56,38 +72,44 @@ msgid ""
 "Android. See the :ref:`API availability guide <mobile-availability>` for "
 "details."
 msgstr ""
+"La biblioteca estándar de Python tiene algunas omisiones y restricciones "
+"notables en Android. Consulta la :ref:`guía de disponibilidad de API "
+"<mobile-availability>` para más detalles."
 
 #: ../Doc/using/android.rst:28
 msgid "Adding Python to an Android app"
-msgstr ""
+msgstr "Agregar Python a una app de Android"
 
 #: ../Doc/using/android.rst:30
 msgid ""
 "Most app developers should use one of the following tools, which will "
 "provide a much easier experience:"
 msgstr ""
+"La mayoría de los desarrolladores de apps deberían usar una de las "
+"siguientes herramientas, que ofrecen una experiencia mucho más sencilla:"
 
 #: ../Doc/using/android.rst:33
 msgid ""
 "`Briefcase <https://briefcase.readthedocs.io>`__, from the BeeWare project"
-msgstr ""
+msgstr "`Briefcase <https://briefcase.readthedocs.io>`__, del proyecto BeeWare"
 
 #: ../Doc/using/android.rst:34
 msgid "`Buildozer <https://buildozer.readthedocs.io>`__, from the Kivy project"
-msgstr ""
+msgstr "`Buildozer <https://buildozer.readthedocs.io>`__, del proyecto Kivy"
 
 #: ../Doc/using/android.rst:35
 msgid "`Chaquopy <https://chaquo.com/chaquopy>`__"
-msgstr ""
+msgstr "`Chaquopy <https://chaquo.com/chaquopy>`__"
 
 #: ../Doc/using/android.rst:36
 msgid ""
 "`pyqtdeploy <https://www.riverbankcomputing.com/static/Docs/pyqtdeploy/>`__"
 msgstr ""
+"`pyqtdeploy <https://www.riverbankcomputing.com/static/Docs/pyqtdeploy/>`__"
 
 #: ../Doc/using/android.rst:37
 msgid "`Termux <https://termux.dev/en/>`__"
-msgstr ""
+msgstr "`Termux <https://termux.dev/en/>`__"
 
 #: ../Doc/using/android.rst:39
 msgid ""
@@ -95,10 +117,13 @@ msgid ""
 "the :source:`testbed app <Android/testbed>` as a guide; each step below "
 "contains a link to the relevant file."
 msgstr ""
+"Si estás seguro de que quieres hacer todo esto manualmente, sigue leyendo. "
+"Puedes usar la :source:`app de pruebas <Android/testbed>` como guía; cada "
+"paso a continuación contiene un enlace al archivo correspondiente."
 
 #: ../Doc/using/android.rst:43
 msgid "First, acquire a build of Python for Android:"
-msgstr ""
+msgstr "Primero, obtén una compilación de Python para Android:"
 
 #: ../Doc/using/android.rst:45
 msgid ""
@@ -106,6 +131,9 @@ msgid ""
 "www.python.org/downloads/android/>`__. The ``prefix`` directory mentioned "
 "below is at the top level of the package."
 msgstr ""
+"La forma más fácil es descargar una versión para Android desde `python.org "
+"<https://www.python.org/downloads/android/>`__. El directorio ``prefix`` "
+"mencionado a continuación está en el nivel superior del paquete."
 
 #: ../Doc/using/android.rst:49
 #, python-brace-format
@@ -114,6 +142,9 @@ msgid ""
 "`Android/README.md`. The ``prefix`` directory will be created under :samp:"
 "`cross-build/{HOST}`."
 msgstr ""
+"O, si quieres compilarlo tú mismo, sigue las instrucciones de "
+":source:`Android/README.md`. El directorio ``prefix`` se creará dentro de "
+":samp:`cross-build/{HOST}`."
 
 #: ../Doc/using/android.rst:53
 msgid ""
@@ -121,36 +152,43 @@ msgid ""
 "kts>` file to copy the following items into your project. All except your "
 "own Python code can be copied from ``prefix/lib``:"
 msgstr ""
+"Agrega código a tu archivo :source:`build.gradle "
+"<Android/testbed/app/build.gradle.kts>` para copiar los siguientes elementos "
+"a tu proyecto. Todo, excepto tu propio código de Python, se puede copiar "
+"desde ``prefix/lib``:"
 
 #: ../Doc/using/android.rst:57
 msgid "In your JNI libraries:"
-msgstr ""
+msgstr "En tus bibliotecas JNI:"
 
 #: ../Doc/using/android.rst:59
 msgid "``libpython*.*.so``"
-msgstr ""
+msgstr "``libpython*.*.so``"
 
 #: ../Doc/using/android.rst:60
 msgid "``lib*_python.so`` (external libraries such as OpenSSL)"
-msgstr ""
+msgstr "``lib*_python.so`` (bibliotecas externas como OpenSSL)"
 
 #: ../Doc/using/android.rst:62
 msgid "In your assets:"
-msgstr ""
+msgstr "En tus assets:"
 
 #: ../Doc/using/android.rst:64
 msgid "``python*.*`` (the Python standard library)"
-msgstr ""
+msgstr "``python*.*`` (la biblioteca estándar de Python)"
 
 #: ../Doc/using/android.rst:65
 msgid "``python*.*/site-packages`` (your own Python code)"
-msgstr ""
+msgstr "``python*.*/site-packages`` (tu propio código de Python)"
 
 #: ../Doc/using/android.rst:67
 msgid ""
 "Add code to your app to :source:`extract the assets to the filesystem "
 "<Android/testbed/app/src/main/java/org/python/testbed/MainActivity.kt>`."
 msgstr ""
+"Agrega código a tu app para :source:`extraer los assets al sistema de "
+"archivos "
+"<Android/testbed/app/src/main/java/org/python/testbed/MainActivity.kt>`."
 
 #: ../Doc/using/android.rst:70
 msgid ""
@@ -158,10 +196,13 @@ msgid ""
 "testbed/app/src/main/c/main_activity.c>`. This will need to be C code called "
 "via JNI."
 msgstr ""
+"Agrega código a tu app para :source:`iniciar Python en modo incrustado "
+"<Android/testbed/app/src/main/c/main_activity.c>`. Esto tendrá que ser "
+"código C llamado mediante JNI."
 
 #: ../Doc/using/android.rst:75
 msgid "Building a Python package for Android"
-msgstr ""
+msgstr "Compilar un paquete de Python para Android"
 
 #: ../Doc/using/android.rst:77
 msgid ""
@@ -171,3 +212,8 @@ msgid ""
 "setting up a cross-compilation environment, building the wheel, and testing "
 "it on an emulator."
 msgstr ""
+"Los paquetes de Python se pueden compilar para Android como wheels y "
+"publicarse en PyPI. La herramienta recomendada para hacerlo es `cibuildwheel "
+"<https://cibuildwheel.pypa.io/en/stable/platforms/#android>`__, que "
+"automatiza todos los detalles de configurar un entorno de compilación "
+"cruzada, compilar el wheel y probarlo en un emulador."
