@@ -61,6 +61,10 @@ msgid ""
 "        y--;\n"
 "z++;"
 msgstr ""
+"if (x <= y)\n"
+"        x++;\n"
+"        y--;\n"
+"z++;"
 
 #: ../Doc/faq/design.rst:26
 msgid ""
@@ -130,6 +134,8 @@ msgid ""
 ">>> 1.2 - 1.0\n"
 "0.19999999999999996"
 msgstr ""
+">>> 1.2 - 1.0\n"
+"0.19999999999999996"
 
 #: ../Doc/faq/design.rst:61
 msgid ""
@@ -159,18 +165,17 @@ msgstr ""
 "como muchos lenguajes populares, incluidos C y Java."
 
 #: ../Doc/faq/design.rst:72
-#, fuzzy
 msgid ""
 "Many numbers that can be written easily in decimal notation cannot be "
 "expressed exactly in binary floating point.  For example, after::"
 msgstr ""
 "Muchos números que se pueden escribir fácilmente en notación decimal no se "
-"pueden expresar exactamente en coma flotante binaria. Por ejemplo, después "
+"pueden expresar exactamente en punto flotante binario. Por ejemplo, después "
 "de::"
 
 #: ../Doc/faq/design.rst:75
 msgid ">>> x = 1.2"
-msgstr ""
+msgstr ">>> x = 1.2"
 
 #: ../Doc/faq/design.rst:77
 msgid ""
@@ -184,7 +189,7 @@ msgstr ""
 
 #: ../Doc/faq/design.rst:81
 msgid "1.0011001100110011001100110011001100110011001100110011 (binary)"
-msgstr ""
+msgstr "1.0011001100110011001100110011001100110011001100110011 (binary)"
 
 #: ../Doc/faq/design.rst:83
 msgid "which is exactly::"
@@ -192,7 +197,7 @@ msgstr "que es exactamente::"
 
 #: ../Doc/faq/design.rst:85
 msgid "1.1999999999999999555910790149937383830547332763671875 (decimal)"
-msgstr ""
+msgstr "1.1999999999999999555910790149937383830547332763671875 (decimal)"
 
 #: ../Doc/faq/design.rst:87
 msgid ""
@@ -203,13 +208,12 @@ msgstr ""
 "dígitos decimales de precisión."
 
 #: ../Doc/faq/design.rst:90
-#, fuzzy
 msgid ""
 "For a fuller explanation, please see the :ref:`floating-point arithmetic "
 "<tut-fp-issues>` chapter in the Python tutorial."
 msgstr ""
-"Para obtener una explicación más completa, consulte el capítulo :ref:"
-"`aritmética de coma flotante <tut-fp-issues>` en el tutorial de Python."
+"Para una explicación más completa, consulta el capítulo sobre "
+":ref:`aritmética de punto flotante <tut-fp-issues>` del tutorial de Python."
 
 #: ../Doc/faq/design.rst:95
 msgid "Why are Python strings immutable?"
@@ -356,6 +360,8 @@ msgid ""
 "while chunk := fp.read(200):\n"
 "   print(chunk)"
 msgstr ""
+"while chunk := fp.read(200):\n"
+"   print(chunk)"
 
 #: ../Doc/faq/design.rst:164
 msgid "See :pep:`572` for more information."
@@ -436,7 +442,7 @@ msgstr ""
 
 #: ../Doc/faq/design.rst:201
 msgid "\", \".join(['1', '2', '4', '8', '16'])"
-msgstr ""
+msgstr "\", \".join(['1', '2', '4', '8', '16'])"
 
 #: ../Doc/faq/design.rst:203
 msgid "which gives the result::"
@@ -444,7 +450,7 @@ msgstr "que da el resultado::"
 
 #: ../Doc/faq/design.rst:205
 msgid "\"1, 2, 4, 8, 16\""
-msgstr ""
+msgstr "\"1, 2, 4, 8, 16\""
 
 #: ../Doc/faq/design.rst:207
 msgid "There are two common arguments against this usage."
@@ -479,7 +485,7 @@ msgstr ""
 
 #: ../Doc/faq/design.rst:220
 msgid "\"1, 2, 4, 8, 16\".split(\", \")"
-msgstr ""
+msgstr "\"1, 2, 4, 8, 16\".split(\", \")"
 
 #: ../Doc/faq/design.rst:222
 msgid ""
@@ -527,6 +533,11 @@ msgid ""
 "    mydict[key] = getvalue(key)\n"
 "    value = mydict[key]"
 msgstr ""
+"try:\n"
+"    value = mydict[key]\n"
+"except KeyError:\n"
+"    mydict[key] = getvalue(key)\n"
+"    value = mydict[key]"
 
 #: ../Doc/faq/design.rst:246
 msgid ""
@@ -543,6 +554,10 @@ msgid ""
 "else:\n"
 "    value = mydict[key] = getvalue(key)"
 msgstr ""
+"if key in mydict:\n"
+"    value = mydict[key]\n"
+"else:\n"
+"    value = mydict[key] = getvalue(key)"
 
 #: ../Doc/faq/design.rst:254
 msgid ""
@@ -566,6 +581,11 @@ msgid ""
 "``match ... case`` statement. An older alternative is a sequence of ``if... "
 "elif... elif... else``."
 msgstr ""
+"En general, las sentencias switch estructuradas ejecutan un bloque de código "
+"cuando una expresión tiene un valor o conjunto de valores particular. Desde "
+"Python 3.10 se pueden comparar fácilmente valores literales, o constantes "
+"dentro de un espacio de nombres, con una sentencia ``match ... case``. Una "
+"alternativa más antigua es una secuencia de ``if... elif... elif... else``."
 
 #: ../Doc/faq/design.rst:268
 msgid ""
@@ -587,6 +607,12 @@ msgid ""
 "func = functions[value]\n"
 "func()"
 msgstr ""
+"functions = {'a': function_1,\n"
+"             'b': function_2,\n"
+"             'c': self.method_1}\n"
+"\n"
+"func = functions[value]\n"
+"func()"
 
 #: ../Doc/faq/design.rst:279
 msgid ""
@@ -607,6 +633,14 @@ msgid ""
 "        method = getattr(self, method_name)\n"
 "        method()"
 msgstr ""
+"class MyVisitor:\n"
+"    def visit_a(self):\n"
+"        ...\n"
+"\n"
+"    def dispatch(self, value):\n"
+"        method_name = 'visit_' + str(value)\n"
+"        method = getattr(self, method_name)\n"
+"        method()"
 
 #: ../Doc/faq/design.rst:291
 msgid ""
@@ -625,6 +659,8 @@ msgid ""
 "Imitating switch with fallthrough, as with C's switch-case-default, is "
 "possible, much harder, and less needed."
 msgstr ""
+"Imitar switch con *fallthrough*, como con el switch-case-default de C, es "
+"posible, mucho más difícil y menos necesario."
 
 #: ../Doc/faq/design.rst:300
 msgid ""
@@ -697,17 +733,16 @@ msgid "Can Python be compiled to machine code, C or some other language?"
 msgstr "¿Se puede compilar Python en código máquina, C o algún otro lenguaje?"
 
 #: ../Doc/faq/design.rst:330
-#, fuzzy
 msgid ""
 "`Cython <https://cython.org/>`_ compiles a modified version of Python with "
 "optional annotations into C extensions.  `Nuitka <https://nuitka.net/>`_ is "
 "an up-and-coming compiler of Python into C++ code, aiming to support the "
 "full Python language."
 msgstr ""
-"`Cython <http://cython.org/>`_ compila una versión modificada de Python con "
-"anotaciones opcionales en extensiones C. `Nuitka <http://www.nuitka.net/>`_ "
-"es un compilador prometedor de Python en código C ++, con el objetivo de "
-"soportar el lenguaje completo de Python."
+"`Cython <https://cython.org/>`_ compila una versión modificada de Python con "
+"anotaciones opcionales a extensiones de C. `Nuitka <https://nuitka.net/>`_ "
+"es un compilador de Python a código C++ emergente, que busca admitir el "
+"lenguaje Python completo."
 
 #: ../Doc/faq/design.rst:337
 msgid "How does Python manage memory?"
@@ -733,7 +768,6 @@ msgstr ""
 "estadísticas de depuración y ajustar los parámetros del recolector."
 
 #: ../Doc/faq/design.rst:347
-#, fuzzy
 msgid ""
 "Other implementations (such as `Jython <https://www.jython.org>`_ or `PyPy "
 "<https://pypy.org>`_), however, can rely on a different mechanism such as a "
@@ -742,9 +776,9 @@ msgid ""
 "counting implementation."
 msgstr ""
 "Otras implementaciones (como `Jython <https://www.jython.org>`_ o `PyPy "
-"<https://www.pypy.org>`_), sin embargo, pueden confiar en un mecanismo "
+"<https://pypy.org>`_), sin embargo, pueden basarse en un mecanismo "
 "diferente, como un recolector de basura completo. Esta diferencia puede "
-"causar algunos problemas sutiles de portabilidad si su código de Python "
+"causar algunos problemas sutiles de portabilidad si tu código de Python "
 "depende del comportamiento de la implementación de conteo de referencias."
 
 #: ../Doc/faq/design.rst:353
@@ -761,6 +795,9 @@ msgid ""
 "    f = open(file)\n"
 "    c = f.read(1)"
 msgstr ""
+"for file in very_long_list_of_files:\n"
+"    f = open(file)\n"
+"    c = f.read(1)"
 
 #: ../Doc/faq/design.rst:360
 msgid ""
@@ -791,6 +828,9 @@ msgid ""
 "    with open(file) as f:\n"
 "        c = f.read(1)"
 msgstr ""
+"for file in very_long_list_of_files:\n"
+"    with open(file) as f:\n"
+"        c = f.read(1)"
 
 #: ../Doc/faq/design.rst:375
 msgid "Why doesn't CPython use a more traditional garbage collection scheme?"
@@ -968,7 +1008,6 @@ msgstr ""
 "más simple."
 
 #: ../Doc/faq/design.rst:452
-#, fuzzy
 msgid ""
 "Dictionaries work by computing a hash code for each key stored in the "
 "dictionary using the :func:`hash` built-in function.  The hash code varies "
@@ -981,15 +1020,15 @@ msgid ""
 "O notation -- to retrieve a key."
 msgstr ""
 "Los diccionarios funcionan calculando un código hash para cada clave "
-"almacenada en el diccionario utilizando la función incorporada :func:`hash`. "
-"El código hash varía ampliamente según la clave y una semilla por proceso; "
-"por ejemplo, ``'Python'`` podría tener el hash ``-539294296`` mientras que "
-"``'python'``, una cadena que difiere en un solo bit, podría tener el hash "
-"``1142331976`` . El código hash es luego usado para calcular una ubicación "
-"en una matriz interna donde se almacenará el valor . Suponiendo que está "
-"almacenando claves que tienen valores hash diferentes, esto significa que "
-"los diccionarios toman tiempo constante -- O(1), en notación Big-O -- para "
-"recuperar una clave."
+"almacenada en el diccionario usando la función incorporada :func:`hash`. El "
+"código hash varía ampliamente dependiendo de la clave y de una semilla por "
+"proceso; por ejemplo, ``'Python'`` podría tener el hash ``-539294296`` "
+"mientras que ``'python'``, una cadena que difiere en un solo bit, podría "
+"tener el hash ``1142331976``. El código hash se usa luego para calcular una "
+"ubicación en un arreglo interno donde se almacenará el valor. Suponiendo que "
+"almacenas claves que tienen valores hash diferentes, esto significa que los "
+"diccionarios tardan un tiempo constante -- *O*\\ (1), en notación Big-O -- "
+"en recuperar una clave."
 
 #: ../Doc/faq/design.rst:463
 msgid "Why must dictionary keys be immutable?"
@@ -1047,6 +1086,8 @@ msgid ""
 "mydict = {[1, 2]: '12'}\n"
 "print(mydict[[1, 2]])"
 msgstr ""
+"mydict = {[1, 2]: '12'}\n"
+"print(mydict[[1, 2]])"
 
 #: ../Doc/faq/design.rst:486
 msgid ""
@@ -1135,6 +1176,22 @@ msgid ""
 "                result = (result % 7777777) + i * 333\n"
 "        return result"
 msgstr ""
+"class ListWrapper:\n"
+"    def __init__(self, the_list):\n"
+"        self.the_list = the_list\n"
+"\n"
+"    def __eq__(self, other):\n"
+"        return self.the_list == other.the_list\n"
+"\n"
+"    def __hash__(self):\n"
+"        l = self.the_list\n"
+"        result = 98767 - len(l)*555\n"
+"        for i, el in enumerate(l):\n"
+"            try:\n"
+"                result = result + (hash(el) % 9999999) * 1001 + i\n"
+"            except Exception:\n"
+"                result = (result % 7777777) + i * 333\n"
+"        return result"
 
 #: ../Doc/faq/design.rst:530
 msgid ""
@@ -1210,6 +1267,8 @@ msgid ""
 "for key in sorted(mydict):\n"
 "    ...  # do whatever with mydict[key]..."
 msgstr ""
+"for key in sorted(mydict):\n"
+"    ...  # do whatever with mydict[key]..."
 
 #: ../Doc/faq/design.rst:564
 msgid "How do you specify and enforce an interface spec in Python?"
@@ -1275,7 +1334,6 @@ msgstr ""
 "que ejercitan cada línea de código en un módulo."
 
 #: ../Doc/faq/design.rst:589
-#, fuzzy
 msgid ""
 "An appropriate testing discipline can help build large complex applications "
 "in Python as well as having interface specifications would.  In fact, it can "
@@ -1286,14 +1344,14 @@ msgid ""
 "actually do this correctly, but it's trivial to check this property in a "
 "test suite."
 msgstr ""
-"Una disciplina de prueba adecuada puede ayudar a construir grandes "
-"aplicaciones complejas en Python, así como tener especificaciones de "
-"interfaz. De hecho, puede ser mejor porque una especificación de interfaz no "
-"puede probar ciertas propiedades de un programa. Por ejemplo, se espera que "
-"el método :meth:`!list.append` agregue nuevos elementos al final de alguna "
-"lista interna; una especificación de interfaz no puede probar que su "
-"implementación :meth:`!list.append` realmente haga esto correctamente, pero "
-"es trivial verificar esta propiedad en un conjunto de pruebas."
+"Una disciplina de pruebas apropiada puede ayudar a construir aplicaciones "
+"grandes y complejas en Python, tanto como lo harían las especificaciones de "
+"interfaz. De hecho, puede ser mejor, porque una especificación de interfaz "
+"no puede probar ciertas propiedades de un programa. Por ejemplo, se espera "
+"que el método :meth:`list.append` agregue nuevos elementos al final de "
+"alguna lista interna; una especificación de interfaz no puede probar que tu "
+"implementación de :meth:`list.append` realmente lo haga correctamente, pero "
+"es trivial comprobar esta propiedad en un conjunto de pruebas."
 
 #: ../Doc/faq/design.rst:597
 msgid ""
@@ -1356,6 +1414,15 @@ msgid ""
 "    pass\n"
 "..."
 msgstr ""
+"class label(Exception): pass  # declare a label\n"
+"\n"
+"try:\n"
+"    ...\n"
+"    if condition: raise label()  # goto label\n"
+"    ...\n"
+"except label:  # where to goto\n"
+"    pass\n"
+"..."
 
 #: ../Doc/faq/design.rst:630
 msgid ""
@@ -1410,7 +1477,7 @@ msgstr ""
 
 #: ../Doc/faq/design.rst:651
 msgid "f = open(\"/mydir/file.txt\")  # works fine!"
-msgstr ""
+msgstr "f = open(\"/mydir/file.txt\")  # works fine!"
 
 #: ../Doc/faq/design.rst:653
 msgid ""
@@ -1425,6 +1492,9 @@ msgid ""
 "dir = r\"\\this\\is\\my\\dos\\dir\\ \"[:-1]\n"
 "dir = \"\\\\this\\\\is\\\\my\\\\dos\\\\dir\\\\\""
 msgstr ""
+"dir = r\"\\this\\is\\my\\dos\\dir\" \"\\\\\"\n"
+"dir = r\"\\this\\is\\my\\dos\\dir\\ \"[:-1]\n"
+"dir = \"\\\\this\\\\is\\\\my\\\\dos\\\\dir\\\\\""
 
 #: ../Doc/faq/design.rst:661
 msgid "Why doesn't Python have a \"with\" statement for attribute assignments?"
@@ -1448,6 +1518,9 @@ msgid ""
 "    a = 1               # equivalent to obj.a = 1\n"
 "    total = total + 1   # obj.total = obj.total + 1"
 msgstr ""
+"with obj:\n"
+"    a = 1               # equivalent to obj.a = 1\n"
+"    total = total + 1   # obj.total = obj.total + 1"
 
 #: ../Doc/faq/design.rst:671
 msgid "In Python, such a construct would be ambiguous."
@@ -1490,6 +1563,9 @@ msgid ""
 "    with a:\n"
 "        print(x)"
 msgstr ""
+"def foo(a):\n"
+"    with a:\n"
+"        print(x)"
 
 #: ../Doc/faq/design.rst:690
 msgid ""
@@ -1522,6 +1598,9 @@ msgid ""
 "function(args).mydict[index][index].b = 42\n"
 "function(args).mydict[index][index].c = 63"
 msgstr ""
+"function(args).mydict[index][index].a = 21\n"
+"function(args).mydict[index][index].b = 42\n"
+"function(args).mydict[index][index].c = 63"
 
 #: ../Doc/faq/design.rst:703
 msgid "write this::"
@@ -1534,6 +1613,10 @@ msgid ""
 "ref.b = 42\n"
 "ref.c = 63"
 msgstr ""
+"ref = function(args).mydict[index][index]\n"
+"ref.a = 21\n"
+"ref.b = 42\n"
+"ref.c = 63"
 
 #: ../Doc/faq/design.rst:710
 msgid ""
@@ -1592,6 +1675,8 @@ msgid ""
 "if a == b\n"
 "    print(a)"
 msgstr ""
+"if a == b\n"
+"    print(a)"
 
 #: ../Doc/faq/design.rst:738
 msgid "versus ::"
@@ -1602,6 +1687,8 @@ msgid ""
 "if a == b:\n"
 "    print(a)"
 msgstr ""
+"if a == b:\n"
+"    print(a)"
 
 #: ../Doc/faq/design.rst:743
 msgid ""
@@ -1647,6 +1734,12 @@ msgid ""
 "    \"B\": [6, 7],  # last trailing comma is optional but good style\n"
 "}"
 msgstr ""
+"[1, 2, 3,]\n"
+"('a', 'b', 'c',)\n"
+"d = {\n"
+"    \"A\": [1, 5],\n"
+"    \"B\": [6, 7],  # last trailing comma is optional but good style\n"
+"}"
 
 #: ../Doc/faq/design.rst:765
 msgid "There are several reasons to allow this."
@@ -1681,6 +1774,12 @@ msgid ""
 "  \"fum\"\n"
 "]"
 msgstr ""
+"x = [\n"
+"  \"fee\",\n"
+"  \"fie\"\n"
+"  \"foo\",\n"
+"  \"fum\"\n"
+"]"
 
 #: ../Doc/faq/design.rst:782
 msgid ""

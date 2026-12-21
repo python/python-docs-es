@@ -77,6 +77,13 @@ msgid ""
 "see which logger methods to use when, see the table below. It states, for "
 "each of a set of common tasks, the best tool to use for that task."
 msgstr ""
+"Puede acceder a la funcionalidad de registro creando un registrador (logger) "
+"mediante ``logger = getLogger(__name__)`` y luego llamando a los métodos "
+":meth:`~Logger.debug`, :meth:`~Logger.info`, :meth:`~Logger.warning`, "
+":meth:`~Logger.error` y :meth:`~Logger.critical` del registrador. Para "
+"determinar cuándo usar el registro y ver qué métodos del registrador usar en "
+"cada caso, consulte la tabla a continuación. Indica, para cada una de un "
+"conjunto de tareas comunes, la mejor herramienta a usar para esa tarea."
 
 #: ../Doc/howto/logging.rst:38
 msgid "Task you want to perform"
@@ -106,13 +113,12 @@ msgstr ""
 "(por ejemplo, para la supervisión del estado o la investigación de fallos)"
 
 #: ../Doc/howto/logging.rst:44
-#, fuzzy
 msgid ""
 "A logger's :meth:`~Logger.info` (or :meth:`~Logger.debug` method for very "
 "detailed output for diagnostic purposes)"
 msgstr ""
-":func:`logging.info` (o :func:`logging.debug` para salidas de registro muy "
-"detalladas con fines de diagnóstico)"
+"El método :meth:`~Logger.info` de un registrador (o el método "
+":meth:`~Logger.debug` para salidas muy detalladas con fines de diagnóstico)"
 
 #: ../Doc/howto/logging.rst:49
 msgid "Issue a warning regarding a particular runtime event"
@@ -130,13 +136,13 @@ msgstr ""
 "advertencia"
 
 #: ../Doc/howto/logging.rst:54
-#, fuzzy
 msgid ""
 "A logger's :meth:`~Logger.warning` method if there is nothing the client "
 "application can do about the situation, but the event should still be noted"
 msgstr ""
-":func:`logging.warning` si no hay nada que la aplicación cliente pueda hacer "
-"sobre la situación, pero el evento debe ser anotado"
+"El método :meth:`~Logger.warning` de un registrador si no hay nada que la "
+"aplicación cliente pueda hacer sobre la situación, pero el evento debe ser "
+"anotado"
 
 #: ../Doc/howto/logging.rst:60
 msgid "Report an error regarding a particular runtime event"
@@ -156,23 +162,22 @@ msgstr ""
 "manejador de errores en un proceso de servidor de larga duración)"
 
 #: ../Doc/howto/logging.rst:63
-#, fuzzy
 msgid ""
 "A logger's :meth:`~Logger.error`, :meth:`~Logger.exception` or :meth:"
 "`~Logger.critical` method as appropriate for the specific error and "
 "application domain"
 msgstr ""
-":func:`logging.error`, :func:`logging.exception` o :func:`logging.critical` "
-"según sea apropiado para el error específico y el dominio de la aplicación"
+"El método :meth:`~Logger.error`, :meth:`~Logger.exception` o "
+":meth:`~Logger.critical` de un registrador, según sea apropiado para el "
+"error específico y el dominio de la aplicación"
 
 #: ../Doc/howto/logging.rst:70
-#, fuzzy
 msgid ""
 "The logger methods are named after the level or severity of the events they "
 "are used to track. The standard levels and their applicability are described "
 "below (in increasing order of severity):"
 msgstr ""
-"Las funciones de registro se denominan según el nivel o la gravedad de los "
+"Los métodos del registrador se denominan según el nivel o la gravedad de los "
 "eventos que se utilizan para rastrear. A continuación se describen los "
 "niveles estándar y su aplicabilidad (en orden creciente de gravedad):"
 
@@ -242,13 +247,12 @@ msgstr ""
 "seguir funcionando."
 
 #: ../Doc/howto/logging.rst:97
-#, fuzzy
 msgid ""
 "The default level is ``WARNING``, which means that only events of this "
 "severity and higher will be tracked, unless the logging package is "
 "configured to do otherwise."
 msgstr ""
-"El nivel por defecto es ``WARNING``, lo que significa que sólo los eventos "
+"El nivel por defecto es ``WARNING``, lo que significa que solo los eventos "
 "de este nivel y superiores serán rastreados, a menos que el paquete de "
 "registro esté configurado para hacer lo contrario."
 
@@ -276,6 +280,9 @@ msgid ""
 "logging.warning('Watch out!')  # will print a message to the console\n"
 "logging.info('I told you so')  # will not print anything"
 msgstr ""
+"import logging\n"
+"logging.warning('Watch out!')  # will print a message to the console\n"
+"logging.info('I told you so')  # will not print anything"
 
 #: ../Doc/howto/logging.rst:116
 msgid "If you type these lines into a script and run it, you'll see:"
@@ -283,10 +290,9 @@ msgstr "Si escribes estas líneas en un script y lo ejecutas, verás:"
 
 #: ../Doc/howto/logging.rst:118
 msgid "WARNING:root:Watch out!"
-msgstr ""
+msgstr "WARNING:root:Watch out!"
 
 #: ../Doc/howto/logging.rst:122
-#, fuzzy
 msgid ""
 "printed out on the console. The ``INFO`` message doesn't appear because the "
 "default level is ``WARNING``. The printed message includes the indication of "
@@ -296,11 +302,9 @@ msgid ""
 msgstr ""
 "impreso en la consola. El mensaje ``INFO`` no aparece porque el nivel por "
 "defecto es ``WARNING``. El mensaje impreso incluye la indicación del nivel y "
-"la descripción del evento proporcionado en la llamada de registro, es decir, "
-"\"¡Cuidado!\". No te preocupes por la parte de la ‘root’ por ahora: se "
-"explicará más adelante. La salida real puede ser formateada con bastante "
-"flexibilidad si lo necesita; las opciones de formato también se explicarán "
-"más adelante."
+"la descripción del evento proporcionada en la llamada de registro, es decir, "
+"'Watch out!'. La salida real puede ser formateada con bastante flexibilidad "
+"si lo necesita; las opciones de formato también se explicarán más adelante."
 
 #: ../Doc/howto/logging.rst:128
 msgid ""
@@ -313,6 +317,14 @@ msgid ""
 "reason as well as others, it's better to create loggers and call their "
 "methods."
 msgstr ""
+"Observe que en este ejemplo se usan funciones directamente sobre el módulo "
+"``logging``, como ``logging.debug``, en lugar de crear un registrador y "
+"llamar funciones sobre él. Estas funciones operan sobre el registrador raíz, "
+"pero pueden ser útiles porque llamarán a :func:`~logging.basicConfig` por "
+"usted si todavía no se ha llamado, como en este ejemplo. Sin embargo, en "
+"programas más grandes normalmente querrá controlar la configuración del "
+"registro de forma explícita; por esa razón, entre otras, es mejor crear "
+"registradores y llamar a sus métodos."
 
 #: ../Doc/howto/logging.rst:137
 msgid "Logging to a file"
@@ -341,6 +353,14 @@ msgid ""
 "logger.warning('And this, too')\n"
 "logger.error('And non-ASCII stuff, too, like Øresund and Malmö')"
 msgstr ""
+"import logging\n"
+"logger = logging.getLogger(__name__)\n"
+"logging.basicConfig(filename='example.log', encoding='utf-8', "
+"level=logging.DEBUG)\n"
+"logger.debug('This message should go to the log file')\n"
+"logger.info('So should this')\n"
+"logger.warning('And this, too')\n"
+"logger.error('And non-ASCII stuff, too, like Øresund and Malmö')"
 
 #: ../Doc/howto/logging.rst:151
 msgid ""
@@ -372,6 +392,10 @@ msgid ""
 "WARNING:__main__:And this, too\n"
 "ERROR:__main__:And non-ASCII stuff, too, like Øresund and Malmö"
 msgstr ""
+"DEBUG:__main__:This message should go to the log file\n"
+"INFO:__main__:So should this\n"
+"WARNING:__main__:And this, too\n"
+"ERROR:__main__:And non-ASCII stuff, too, like Øresund and Malmö"
 
 #: ../Doc/howto/logging.rst:168
 msgid ""
@@ -391,9 +415,8 @@ msgstr ""
 "comandos como:"
 
 #: ../Doc/howto/logging.rst:174
-#, fuzzy
 msgid "--log=INFO"
-msgstr "Flujo de Registro"
+msgstr "--log=INFO"
 
 #: ../Doc/howto/logging.rst:178
 msgid ""
@@ -405,7 +428,7 @@ msgstr ""
 
 #: ../Doc/howto/logging.rst:181
 msgid "getattr(logging, loglevel.upper())"
-msgstr ""
+msgstr "getattr(logging, loglevel.upper())"
 
 #: ../Doc/howto/logging.rst:183
 msgid ""
@@ -428,6 +451,13 @@ msgid ""
 "    raise ValueError('Invalid log level: %s' % loglevel)\n"
 "logging.basicConfig(level=numeric_level, ...)"
 msgstr ""
+"# assuming loglevel is bound to the string value obtained from the\n"
+"# command line argument. Convert to upper case to allow the user to\n"
+"# specify --log=DEBUG or --log=debug\n"
+"numeric_level = getattr(logging, loglevel.upper(), None)\n"
+"if not isinstance(numeric_level, int):\n"
+"    raise ValueError('Invalid log level: %s' % loglevel)\n"
+"logging.basicConfig(level=numeric_level, ...)"
 
 #: ../Doc/howto/logging.rst:195
 msgid ""
@@ -435,6 +465,10 @@ msgid ""
 "methods such as :meth:`~Logger.debug`, :meth:`~Logger.info`, etc. Otherwise, "
 "that logging event may not be handled in the desired manner."
 msgstr ""
+"La llamada a :func:`basicConfig` debe hacerse *antes* de cualquier llamada a "
+"los métodos de un registrador, como :meth:`~Logger.debug`, "
+":meth:`~Logger.info`, etc. De lo contrario, ese evento de registro puede no "
+"ser gestionado de la manera deseada."
 
 #: ../Doc/howto/logging.rst:199
 msgid ""
@@ -454,6 +488,8 @@ msgid ""
 "logging.basicConfig(filename='example.log', filemode='w', level=logging."
 "DEBUG)"
 msgstr ""
+"logging.basicConfig(filename='example.log', filemode='w', "
+"level=logging.DEBUG)"
 
 #: ../Doc/howto/logging.rst:206
 msgid ""
@@ -482,6 +518,8 @@ msgid ""
 "import logging\n"
 "logging.warning('%s before you %s', 'Look', 'leap!')"
 msgstr ""
+"import logging\n"
+"logging.warning('%s before you %s', 'Look', 'leap!')"
 
 #: ../Doc/howto/logging.rst:219
 msgid "will display:"
@@ -489,7 +527,7 @@ msgstr "se mostrará:"
 
 #: ../Doc/howto/logging.rst:221
 msgid "WARNING:root:Look before you leap!"
-msgstr ""
+msgstr "WARNING:root:Look before you leap!"
 
 #: ../Doc/howto/logging.rst:225
 #, python-format
@@ -532,6 +570,12 @@ msgid ""
 "logging.info('So should this')\n"
 "logging.warning('And this, too')"
 msgstr ""
+"import logging\n"
+"logging.basicConfig(format='%(levelname)s:%(message)s', "
+"level=logging.DEBUG)\n"
+"logging.debug('This message should appear on the console')\n"
+"logging.info('So should this')\n"
+"logging.warning('And this, too')"
 
 #: ../Doc/howto/logging.rst:245
 msgid "which would print:"
@@ -543,6 +587,9 @@ msgid ""
 "INFO:So should this\n"
 "WARNING:And this, too"
 msgstr ""
+"DEBUG:This message should appear on the console\n"
+"INFO:So should this\n"
+"WARNING:And this, too"
 
 #: ../Doc/howto/logging.rst:253
 msgid ""
@@ -580,6 +627,9 @@ msgid ""
 "logging.basicConfig(format='%(asctime)s %(message)s')\n"
 "logging.warning('is when this event was logged.')"
 msgstr ""
+"import logging\n"
+"logging.basicConfig(format='%(asctime)s %(message)s')\n"
+"logging.warning('is when this event was logged.')"
 
 #: ../Doc/howto/logging.rst:271
 msgid "which should print something like this:"
@@ -587,7 +637,7 @@ msgstr "que debería imprimir algo como esto:"
 
 #: ../Doc/howto/logging.rst:273
 msgid "2010-12-12 11:41:42,612 is when this event was logged."
-msgstr ""
+msgstr "2010-12-12 11:41:42,612 is when this event was logged."
 
 #: ../Doc/howto/logging.rst:277
 msgid ""
@@ -608,6 +658,10 @@ msgid ""
 "%M:%S %p')\n"
 "logging.warning('is when this event was logged.')"
 msgstr ""
+"import logging\n"
+"logging.basicConfig(format='%(asctime)s %(message)s', datefmt='%m/%d/%Y "
+"%I:%M:%S %p')\n"
+"logging.warning('is when this event was logged.')"
 
 #: ../Doc/howto/logging.rst:285
 msgid "which would display something like this:"
@@ -615,7 +669,7 @@ msgstr "que mostraría algo como esto:"
 
 #: ../Doc/howto/logging.rst:287
 msgid "12/12/2010 11:46:36 AM is when this event was logged."
-msgstr ""
+msgstr "12/12/2010 11:46:36 AM is when this event was logged."
 
 #: ../Doc/howto/logging.rst:291
 msgid ""
@@ -644,7 +698,6 @@ msgstr ""
 "toma un poco de tu bebida favorita y sigue adelante."
 
 #: ../Doc/howto/logging.rst:304
-#, fuzzy
 msgid ""
 "If your logging needs are simple, then use the above examples to incorporate "
 "logging into your own scripts, and if you run into problems or don't "
@@ -652,10 +705,10 @@ msgid ""
 "`Python discussion forum <https://discuss.python.org/c/help/7>`_ and you "
 "should receive help before too long."
 msgstr ""
-"Si sus necesidades de registro son sencillas, utilice los ejemplos previos "
-"para incorporar el registro en sus propios scripts, y si tiene problemas o "
-"no entiende algo, por favor publique una pregunta en el grupo Usenet de comp."
-"lang.python (disponible en https://groups.google.com/g/comp.lang.python) y "
+"Si sus necesidades de registro son sencillas, utilice los ejemplos "
+"anteriores para incorporar el registro en sus propios scripts, y si tiene "
+"problemas o no entiende algo, publique una pregunta en la categoría Help del "
+"`foro de discusión de Python <https://discuss.python.org/c/help/7>`_ y "
 "debería recibir ayuda antes de que transcurra demasiado tiempo."
 
 #: ../Doc/howto/logging.rst:310
@@ -746,7 +799,7 @@ msgstr ""
 
 #: ../Doc/howto/logging.rst:343
 msgid "logger = logging.getLogger(__name__)"
-msgstr ""
+msgstr "logger = logging.getLogger(__name__)"
 
 #: ../Doc/howto/logging.rst:345
 msgid ""
@@ -818,7 +871,7 @@ msgstr ""
 
 #: ../Doc/howto/logging.rst:371
 msgid "severity:logger name:message"
-msgstr ""
+msgstr "severity:logger name:message"
 
 #: ../Doc/howto/logging.rst:375
 msgid ""
@@ -1081,7 +1134,6 @@ msgstr ""
 "personalizados) son los siguientes métodos de configuración:"
 
 #: ../Doc/howto/logging.rst:531
-#, fuzzy
 msgid ""
 "The :meth:`~Handler.setLevel` method, just as in logger objects, specifies "
 "the lowest severity that will be dispatched to the appropriate destination.  "
@@ -1090,12 +1142,12 @@ msgid ""
 "The level set in each handler determines which messages that handler will "
 "send on."
 msgstr ""
-"El método :meth:`~Handler.setLevel`, al igual que en los objetos de "
-"*logger*, especifica la menor gravedad que será enviada al destino "
-"apropiado.  ¿Por qué hay dos métodos :func:`setLevel`?  El nivel establecido "
-"en el registrador determina qué gravedad de los mensajes pasará a sus "
-"manejadores.  El nivel establecido en cada manejador determina qué mensajes "
-"enviará ese manejador."
+"El método :meth:`~Handler.setLevel`, al igual que en los objetos "
+"registrador, especifica la menor gravedad que será enviada al destino "
+"apropiado. ¿Por qué hay dos métodos :meth:`~Handler.setLevel`? El nivel "
+"establecido en el registrador determina qué gravedad de los mensajes pasará "
+"a sus manejadores. El nivel establecido en cada manejador determina qué "
+"mensajes enviará ese manejador."
 
 #: ../Doc/howto/logging.rst:537
 msgid ""
@@ -1158,7 +1210,7 @@ msgstr ""
 #: ../Doc/howto/logging.rst:564
 #, python-format
 msgid "%Y-%m-%d %H:%M:%S"
-msgstr ""
+msgstr "%Y-%m-%d %H:%M:%S"
 
 #: ../Doc/howto/logging.rst:568
 msgid ""
@@ -1204,7 +1256,7 @@ msgstr ""
 #: ../Doc/howto/logging.rst:585
 #, python-format
 msgid "'%(asctime)s - %(levelname)s - %(message)s'"
-msgstr ""
+msgstr "'%(asctime)s - %(levelname)s - %(message)s'"
 
 #: ../Doc/howto/logging.rst:587
 msgid ""
@@ -1298,6 +1350,32 @@ msgid ""
 "logger.error('error message')\n"
 "logger.critical('critical message')"
 msgstr ""
+"import logging\n"
+"\n"
+"# create logger\n"
+"logger = logging.getLogger('simple_example')\n"
+"logger.setLevel(logging.DEBUG)\n"
+"\n"
+"# create console handler and set level to debug\n"
+"ch = logging.StreamHandler()\n"
+"ch.setLevel(logging.DEBUG)\n"
+"\n"
+"# create formatter\n"
+"formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - "
+"%(message)s')\n"
+"\n"
+"# add formatter to ch\n"
+"ch.setFormatter(formatter)\n"
+"\n"
+"# add ch to logger\n"
+"logger.addHandler(ch)\n"
+"\n"
+"# 'application' code\n"
+"logger.debug('debug message')\n"
+"logger.info('info message')\n"
+"logger.warning('warn message')\n"
+"logger.error('error message')\n"
+"logger.critical('critical message')"
 
 #: ../Doc/howto/logging.rst:640
 msgid ""
@@ -1314,6 +1392,12 @@ msgid ""
 "2005-03-19 15:10:26,697 - simple_example - ERROR - error message\n"
 "2005-03-19 15:10:26,773 - simple_example - CRITICAL - critical message"
 msgstr ""
+"$ python simple_logging_module.py\n"
+"2005-03-19 15:10:26,618 - simple_example - DEBUG - debug message\n"
+"2005-03-19 15:10:26,620 - simple_example - INFO - info message\n"
+"2005-03-19 15:10:26,695 - simple_example - WARNING - warn message\n"
+"2005-03-19 15:10:26,697 - simple_example - ERROR - error message\n"
+"2005-03-19 15:10:26,773 - simple_example - CRITICAL - critical message"
 
 #: ../Doc/howto/logging.rst:651
 msgid ""
@@ -1342,6 +1426,20 @@ msgid ""
 "logger.error('error message')\n"
 "logger.critical('critical message')"
 msgstr ""
+"import logging\n"
+"import logging.config\n"
+"\n"
+"logging.config.fileConfig('logging.conf')\n"
+"\n"
+"# create logger\n"
+"logger = logging.getLogger('simpleExample')\n"
+"\n"
+"# 'application' code\n"
+"logger.debug('debug message')\n"
+"logger.info('info message')\n"
+"logger.warning('warn message')\n"
+"logger.error('error message')\n"
+"logger.critical('critical message')"
 
 #: ../Doc/howto/logging.rst:670
 msgid "Here is the logging.conf file:"
@@ -1378,6 +1476,33 @@ msgid ""
 "[formatter_simpleFormatter]\n"
 "format=%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 msgstr ""
+"[loggers]\n"
+"keys=root,simpleExample\n"
+"\n"
+"[handlers]\n"
+"keys=consoleHandler\n"
+"\n"
+"[formatters]\n"
+"keys=simpleFormatter\n"
+"\n"
+"[logger_root]\n"
+"level=DEBUG\n"
+"handlers=consoleHandler\n"
+"\n"
+"[logger_simpleExample]\n"
+"level=DEBUG\n"
+"handlers=consoleHandler\n"
+"qualname=simpleExample\n"
+"propagate=0\n"
+"\n"
+"[handler_consoleHandler]\n"
+"class=StreamHandler\n"
+"level=DEBUG\n"
+"formatter=simpleFormatter\n"
+"args=(sys.stdout,)\n"
+"\n"
+"[formatter_simpleFormatter]\n"
+"format=%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 
 #: ../Doc/howto/logging.rst:702
 msgid ""
@@ -1395,6 +1520,12 @@ msgid ""
 "2005-03-19 15:38:56,055 - simpleExample - ERROR - error message\n"
 "2005-03-19 15:38:56,130 - simpleExample - CRITICAL - critical message"
 msgstr ""
+"$ python simple_logging_config.py\n"
+"2005-03-19 15:38:55,977 - simpleExample - DEBUG - debug message\n"
+"2005-03-19 15:38:55,979 - simpleExample - INFO - info message\n"
+"2005-03-19 15:38:56,054 - simpleExample - WARNING - warn message\n"
+"2005-03-19 15:38:56,055 - simpleExample - ERROR - error message\n"
+"2005-03-19 15:38:56,130 - simpleExample - CRITICAL - critical message"
 
 #: ../Doc/howto/logging.rst:713
 msgid ""
@@ -1520,6 +1651,24 @@ msgid ""
 "  level: DEBUG\n"
 "  handlers: [console]"
 msgstr ""
+"version: 1\n"
+"formatters:\n"
+"  simple:\n"
+"    format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'\n"
+"handlers:\n"
+"  console:\n"
+"    class: logging.StreamHandler\n"
+"    level: DEBUG\n"
+"    formatter: simple\n"
+"    stream: ext://sys.stdout\n"
+"loggers:\n"
+"  simpleExample:\n"
+"    level: DEBUG\n"
+"    handlers: [console]\n"
+"    propagate: no\n"
+"root:\n"
+"  level: DEBUG\n"
+"  handlers: [console]"
 
 #: ../Doc/howto/logging.rst:779
 msgid ""
@@ -1534,20 +1683,16 @@ msgid "What happens if no configuration is provided"
 msgstr "¿Qué pasa si no se proporciona ninguna configuración"
 
 #: ../Doc/howto/logging.rst:785
-#, fuzzy
 msgid ""
 "If no logging configuration is provided, it is possible to have a situation "
 "where a logging event needs to be output, but no handlers can be found to "
 "output the event."
 msgstr ""
 "Si no se proporciona una configuración de registro, es posible que se "
-"produzca una situación en la que sea necesario dar salida a un suceso de "
-"registro, pero no se puede encontrar a ningún gestor para dar salida al "
-"suceso. El comportamiento del paquete de registro en estas circunstancias "
-"depende de la versión de Python."
+"produzca una situación en la que sea necesario emitir un evento de registro, "
+"pero no se pueda encontrar ningún manejador para emitirlo."
 
 #: ../Doc/howto/logging.rst:789
-#, fuzzy
 msgid ""
 "The event is output using a 'handler of last resort', stored in :data:"
 "`lastResort`. This internal handler is not associated with any logger, and "
@@ -1558,14 +1703,15 @@ msgid ""
 "handler's level is set to ``WARNING``, so all events at this and greater "
 "severities will be output."
 msgstr ""
-"El evento es emitido usando un ‘handler de último recurso’, almacenado en "
-"``logging.lastResort``. Este manejador interno no está asociado con ningún "
-"logger, y actúa como un :class:`~logging.StreamHandler`` que escribe el "
-"mensaje de descripción del evento con el valor actual de ``sys.stderr`` "
-"(respetando así cualquier redireccionamiento que pueda estar en vigor). No "
-"se hace ningún tipo de formateo en el mensaje, sólo se imprime el mensaje de "
-"descripción del evento. El nivel del manejador se establece en ``WARNING``, "
-"por lo que todos los eventos de esta y mayores severidades serán emitidos."
+"El evento se emite usando un 'manejador de último recurso' (*handler of last "
+"resort*), almacenado en :data:`lastResort`. Este manejador interno no está "
+"asociado con ningún registrador y actúa como un "
+":class:`~logging.StreamHandler` que escribe el mensaje de descripción del "
+"evento en el valor actual de ``sys.stderr`` (respetando así cualquier "
+"redirección que pueda estar vigente). No se hace ningún formateo del "
+"mensaje: solo se imprime el mensaje de descripción del evento. El nivel del "
+"manejador se establece en ``WARNING``, por lo que se emitirán todos los "
+"eventos de esta y mayores severidades."
 
 #: ../Doc/howto/logging.rst:800
 msgid "For versions of Python prior to 3.2, the behaviour is as follows:"
@@ -1574,31 +1720,27 @@ msgstr ""
 "siguiente:"
 
 #: ../Doc/howto/logging.rst:802
-#, fuzzy
 msgid ""
 "If :data:`raiseExceptions` is ``False`` (production mode), the event is "
 "silently dropped."
 msgstr ""
-"Si *logging.raiseExceptions* es ``Falso`` (modo de producción), el evento es "
-"abandonado silenciosamente."
+"Si :data:`raiseExceptions` es ``False`` (modo de producción), el evento se "
+"descarta silenciosamente."
 
 #: ../Doc/howto/logging.rst:805
-#, fuzzy
 msgid ""
 "If :data:`raiseExceptions` is ``True`` (development mode), a message 'No "
 "handlers could be found for logger X.Y.Z' is printed once."
 msgstr ""
-"Si *logging.raiseExceptions* es ``True`` (modo de desarrollo), se imprime "
-"una vez un mensaje '*No handlers could be found for logger X.Y.Z*' ('No se "
-"pudo encontrar ningún manejador (*handler*) para el *logger* X.Y.Z')."
+"Si :data:`raiseExceptions` es ``True`` (modo de desarrollo), se imprime una "
+"vez el mensaje 'No handlers could be found for logger X.Y.Z'."
 
 #: ../Doc/howto/logging.rst:808
-#, fuzzy
 msgid ""
 "To obtain the pre-3.2 behaviour, :data:`lastResort` can be set to ``None``."
 msgstr ""
-"Para obtener el comportamiento anterior a la 3.2, ``logging.lastResort`` se "
-"puede configurar como ``None``."
+"Para obtener el comportamiento anterior a la 3.2, :data:`lastResort` se "
+"puede establecer en ``None``."
 
 #: ../Doc/howto/logging.rst:814
 msgid "Configuring Logging for a Library"
@@ -1669,6 +1811,8 @@ msgid ""
 "import logging\n"
 "logging.getLogger('foo').addHandler(logging.NullHandler())"
 msgstr ""
+"import logging\n"
+"logging.getLogger('foo').addHandler(logging.NullHandler())"
 
 #: ../Doc/howto/logging.rst:844
 msgid ""
@@ -2053,7 +2197,6 @@ msgstr ""
 "formato adecuada para su uso con el operador % y un diccionario."
 
 #: ../Doc/howto/logging.rst:1010
-#, fuzzy
 msgid ""
 "For formatting multiple messages in a batch, instances of :class:"
 "`BufferingFormatter` can be used. In addition to the format string (which is "
@@ -2061,9 +2204,9 @@ msgid ""
 "trailer format strings."
 msgstr ""
 "Para dar formato a varios mensajes en un lote, se pueden utilizar instancias "
-"de :class:`~handlers.BufferingFormatter`. Además de la cadena de formato "
-"(que se aplica a cada mensaje del lote), hay una provisión para cadenas de "
-"formato de cabecera y de tráiler."
+"de :class:`BufferingFormatter`. Además de la cadena de formato (que se "
+"aplica a cada mensaje del lote), se prevén cadenas de formato para la "
+"cabecera y el pie."
 
 #: ../Doc/howto/logging.rst:1015
 msgid ""
@@ -2199,16 +2342,18 @@ msgid ""
 "    logger.debug('Message with %s, %s', expensive_func1(),\n"
 "                                        expensive_func2())"
 msgstr ""
+"if logger.isEnabledFor(logging.DEBUG):\n"
+"    logger.debug('Message with %s, %s', expensive_func1(),\n"
+"                                        expensive_func2())"
 
 #: ../Doc/howto/logging.rst:1085
-#, fuzzy
 msgid ""
 "so that if the logger's threshold is set above ``DEBUG``, the calls to "
 "``expensive_func1`` and ``expensive_func2`` are never made."
 msgstr ""
 "de modo que si el umbral del registrador se establece por encima de "
-"``DEBUG``, las llamadas a :func:`expensive_func1` y :func:`expensive_func2` "
-"nunca se hacen."
+"``DEBUG``, las llamadas a ``expensive_func1`` y ``expensive_func2`` nunca se "
+"hacen."
 
 #: ../Doc/howto/logging.rst:1088
 msgid ""

@@ -300,18 +300,18 @@ msgstr "Vea :ref:`implementing-the-arithmetic-operations` para más detalles."
 #: ../Doc/reference/datamodel.rst:176
 msgid "Evaluating :data:`NotImplemented` in a boolean context was deprecated."
 msgstr ""
+"La evaluación de :data:`NotImplemented` en un contexto booleano quedó "
+"obsoleta."
 
 #: ../Doc/reference/datamodel.rst:179
-#, fuzzy
 msgid ""
 "Evaluating :data:`NotImplemented` in a boolean context now raises a :exc:"
 "`TypeError`. It previously evaluated to :const:`True` and emitted a :exc:"
 "`DeprecationWarning` since Python 3.9."
 msgstr ""
-"La evaluación de :data:`NotImplemented` en un contexto booleano está en "
-"desuso. Si bien actualmente se evalúa como verdadero, emitirá un :exc:"
-"`DeprecationWarning`. Lanzará un :exc:`TypeError` en una versión futura de "
-"Python."
+"Evaluar :data:`NotImplemented` en un contexto booleano ahora lanza un "
+":exc:`TypeError`. Anteriormente se evaluaba como :const:`True` y emitía un "
+":exc:`DeprecationWarning` desde Python 3.9."
 
 #: ../Doc/reference/datamodel.rst:186 ../Doc/reference/datamodel.rst:187
 msgid "Ellipsis"
@@ -741,15 +741,14 @@ msgid "Sets"
 msgstr "Conjuntos"
 
 #: ../Doc/reference/datamodel.rst:454
-#, fuzzy
 msgid ""
 "These represent a mutable set. They are created by the built-in :func:`set` "
 "constructor and can be modified afterwards by several methods, such as :meth:"
 "`add <frozenset.add>`."
 msgstr ""
 "Estos representan un conjunto mutable. Son creados por el constructor "
-"incorporado :func:`set` y puede ser modificado posteriormente por varios "
-"métodos, como :meth:`~set.add`."
+"incorporado :func:`set` y pueden ser modificados posteriormente por varios "
+"métodos, como :meth:`add <frozenset.add>`."
 
 #: ../Doc/reference/datamodel.rst:459
 msgid "Frozen sets"
@@ -914,6 +913,9 @@ msgid ""
 "specified in the :attr:`~codeobject.co_freevars` attribute of the "
 "function's :attr:`code object <function.__code__>`."
 msgstr ""
+"``None`` o una :class:`tuple` de celdas que contienen los enlaces de los "
+"nombres especificados en el atributo :attr:`~codeobject.co_freevars` del "
+":attr:`objeto de código <function.__code__>` de la función."
 
 #: ../Doc/reference/datamodel.rst:573
 msgid ""
@@ -987,17 +989,16 @@ msgstr ""
 "también: :attr:`atributos __dict__ <object.__dict__>`."
 
 #: ../Doc/reference/datamodel.rst:630
-#, fuzzy
 msgid ""
 "A :class:`dictionary <dict>` containing annotations of :term:`parameters "
 "<parameter>`. The keys of the dictionary are the parameter names, and "
 "``'return'`` for the return annotation, if provided. See also: :attr:`object."
 "__annotations__`."
 msgstr ""
-"Un :class:`diccionario <dict>` que contiene anotaciones de :term:`parámetros "
-"<parameter>`. Las claves del diccionario son los nombres de los parámetros, "
-"y ``'return'`` para la anotación de retorno, si se proporciona. Para más "
-"información sobre trabajar con este atributo, ve :ref:`annotations-howto`."
+"Un :class:`diccionario <dict>` que contiene las anotaciones de los "
+":term:`parámetros <parameter>`. Las claves del diccionario son los nombres "
+"de los parámetros, y ``'return'`` para la anotación de retorno, si se "
+"proporciona. Ver también: :attr:`object.__annotations__`."
 
 #: ../Doc/reference/datamodel.rst:636 ../Doc/reference/datamodel.rst:1105
 #: ../Doc/reference/datamodel.rst:1249
@@ -1005,12 +1006,16 @@ msgid ""
 "Annotations are now :ref:`lazily evaluated <lazy-evaluation>`. See :pep:"
 "`649`."
 msgstr ""
+"Las anotaciones ahora se :ref:`evalúan de forma perezosa <lazy-evaluation>`. "
+"Ver :pep:`649`."
 
 #: ../Doc/reference/datamodel.rst:641
 msgid ""
 "The :term:`annotate function` for this function, or ``None`` if the function "
 "has no annotations. See :attr:`object.__annotate__`."
 msgstr ""
+"La :term:`annotate function` de esta función, o ``None`` si la función no "
+"tiene anotaciones. Ver :attr:`object.__annotate__`."
 
 #: ../Doc/reference/datamodel.rst:647
 msgid ""
@@ -1414,9 +1419,8 @@ msgstr ""
 "del módulo, p. ej., ``m.x = 1`` es equivalente a ``m.__dict__[“x”] = 1``."
 
 #: ../Doc/reference/datamodel.rst:911
-#, fuzzy
 msgid "Import-related attributes on module objects"
-msgstr "Métodos en objetos de código"
+msgstr "Atributos relacionados con la importación en objetos módulo"
 
 #: ../Doc/reference/datamodel.rst:913
 msgid ""
@@ -1426,6 +1430,11 @@ msgid ""
 "the module's :term:`spec <module spec>`, before the :term:`loader` executes "
 "and loads the module."
 msgstr ""
+"Los objetos módulo tienen los siguientes atributos relacionados con el "
+":ref:`sistema de importación <importsystem>`. Cuando un módulo se crea "
+"usando la maquinaria asociada con el sistema de importación, estos atributos "
+"se completan a partir del :term:`especificador del módulo <module spec>`, "
+"antes de que el :term:`loader` ejecute y cargue el módulo."
 
 #: ../Doc/reference/datamodel.rst:919
 msgid ""
@@ -1437,6 +1446,14 @@ msgid ""
 "manually set on the module object after it has been created when using this "
 "approach."
 msgstr ""
+"Para crear un módulo dinámicamente en lugar de usar el sistema de "
+"importación, se recomienda usar :func:`importlib.util.module_from_spec`, que "
+"establecerá los distintos atributos controlados por la importación con "
+"valores apropiados. También es posible usar el constructor "
+":class:`types.ModuleType` para crear módulos directamente, pero esta técnica "
+"es más propensa a errores, ya que con este enfoque la mayoría de los "
+"atributos deben establecerse manualmente en el objeto módulo después de "
+"haberlo creado."
 
 #: ../Doc/reference/datamodel.rst:929
 msgid ""
@@ -1446,6 +1463,11 @@ msgid ""
 "Note that updating an attribute on :attr:`!__spec__` will not update the "
 "corresponding attribute on the module itself:"
 msgstr ""
+"Con la excepción de :attr:`~module.__name__`, se recomienda "
+"**encarecidamente** que uses :attr:`~module.__spec__` y sus atributos en "
+"lugar de cualquiera de los otros atributos individuales listados en esta "
+"subsección. Ten en cuenta que actualizar un atributo de :attr:`!__spec__` no "
+"actualizará el atributo correspondiente en el propio módulo:"
 
 #: ../Doc/reference/datamodel.rst:935
 msgid ""
@@ -1459,12 +1481,24 @@ msgid ""
 ">>> typing.__name__, typing.__spec__.name\n"
 "('keyboard_smashing', 'spelling')"
 msgstr ""
+">>> import typing\n"
+">>> typing.__name__, typing.__spec__.name\n"
+"('typing', 'typing')\n"
+">>> typing.__spec__.name = 'spelling'\n"
+">>> typing.__name__, typing.__spec__.name\n"
+"('typing', 'spelling')\n"
+">>> typing.__name__ = 'keyboard_smashing'\n"
+">>> typing.__name__, typing.__spec__.name\n"
+"('keyboard_smashing', 'spelling')"
 
 #: ../Doc/reference/datamodel.rst:949
 msgid ""
 "The name used to uniquely identify the module in the import system. For a "
 "directly executed module, this will be set to ``\"__main__\"``."
 msgstr ""
+"El nombre usado para identificar de manera única al módulo en el sistema de "
+"importación. Para un módulo ejecutado directamente, se establecerá en "
+"``\"__main__\"``."
 
 #: ../Doc/reference/datamodel.rst:952
 msgid ""
@@ -1472,20 +1506,27 @@ msgid ""
 "expected to match the value of :attr:`module.__spec__.name <importlib."
 "machinery.ModuleSpec.name>`."
 msgstr ""
+"Este atributo debe establecerse con el nombre completo del módulo. Se espera "
+"que coincida con el valor de :attr:`module.__spec__.name "
+"<importlib.machinery.ModuleSpec.name>`."
 
 #: ../Doc/reference/datamodel.rst:958
 msgid "A record of the module's import-system-related state."
 msgstr ""
+"Un registro del estado del módulo relacionado con el sistema de importación."
 
 #: ../Doc/reference/datamodel.rst:960
 msgid ""
 "Set to the :class:`module spec <importlib.machinery.ModuleSpec>` that was "
 "used when importing the module. See :ref:`module-specs` for more details."
 msgstr ""
+"Se establece con el :class:`especificador de módulo "
+"<importlib.machinery.ModuleSpec>` que se usó al importar el módulo. Consulta "
+":ref:`module-specs` para más detalles."
 
 #: ../Doc/reference/datamodel.rst:967
 msgid "The :term:`package` a module belongs to."
-msgstr ""
+msgstr "El :term:`package` al que pertenece un módulo."
 
 #: ../Doc/reference/datamodel.rst:969
 msgid ""
@@ -1495,6 +1536,11 @@ msgid ""
 "attr:`module.__name__` if the module itself is a package). See :pep:`366` "
 "for further details."
 msgstr ""
+"Si el módulo es de nivel superior (es decir, no forma parte de ningún "
+"paquete específico), entonces el atributo debe establecerse como ``''`` (la "
+"cadena vacía). De lo contrario, debe establecerse con el nombre del paquete "
+"del módulo (que puede ser igual a :attr:`module.__name__` si el propio "
+"módulo es un paquete). Consulta :pep:`366` para más detalles."
 
 #: ../Doc/reference/datamodel.rst:975
 msgid ""
@@ -1504,6 +1550,11 @@ msgid ""
 "use :func:`importlib.util.module_from_spec` instead to ensure the attribute "
 "is set to a :class:`str`."
 msgstr ""
+"Este atributo se usa en lugar de :attr:`~module.__name__` para calcular las "
+"importaciones relativas explícitas de los módulos principales. Por defecto "
+"es ``None`` para los módulos creados dinámicamente usando el constructor "
+":class:`types.ModuleType`; usa :func:`importlib.util.module_from_spec` en su "
+"lugar para asegurar que el atributo se establezca como un :class:`str`."
 
 #: ../Doc/reference/datamodel.rst:981
 msgid ""
@@ -1512,6 +1563,11 @@ msgid ""
 "__package__`. :attr:`__package__` is now only used as a fallback if :attr:`!"
 "__spec__.parent` is not set, and this fallback path is deprecated."
 msgstr ""
+"Se recomienda **encarecidamente** que uses :attr:`module.__spec__.parent "
+"<importlib.machinery.ModuleSpec.parent>` en lugar de "
+":attr:`!module.__package__`. :attr:`__package__` ahora solo se usa como "
+"alternativa si :attr:`!__spec__.parent` no está establecido, y esta ruta "
+"alternativa está obsoleta."
 
 #: ../Doc/reference/datamodel.rst:987 ../Doc/reference/datamodel.rst:1028
 msgid ""
@@ -1519,6 +1575,9 @@ msgid ""
 "using the :class:`types.ModuleType` constructor. Previously the attribute "
 "was optional."
 msgstr ""
+"Este atributo ahora tiene como valor por defecto ``None`` para los módulos "
+"creados dinámicamente usando el constructor :class:`types.ModuleType`. "
+"Anteriormente el atributo era opcional."
 
 #: ../Doc/reference/datamodel.rst:992
 msgid ""
@@ -1527,6 +1586,10 @@ msgid ""
 "`__package__` is now only used as a fallback during import resolution if :"
 "attr:`!__spec__.parent` is not defined."
 msgstr ""
+"Se espera que el valor de :attr:`!__package__` sea el mismo que "
+":attr:`__spec__.parent <importlib.machinery.ModuleSpec.parent>`. "
+":attr:`__package__` ahora solo se usa como alternativa durante la resolución "
+"de la importación si :attr:`!__spec__.parent` no está definido."
 
 #: ../Doc/reference/datamodel.rst:998
 msgid ""
@@ -1534,23 +1597,32 @@ msgid ""
 "__package__` instead of :attr:`__spec__.parent <importlib.machinery."
 "ModuleSpec.parent>`."
 msgstr ""
+"Se lanza :exc:`ImportWarning` si la resolución de una importación recurre a "
+":attr:`!__package__` en lugar de :attr:`__spec__.parent "
+"<importlib.machinery.ModuleSpec.parent>`."
 
 #: ../Doc/reference/datamodel.rst:1003
 msgid ""
 "Raise :exc:`DeprecationWarning` instead of :exc:`ImportWarning` when falling "
 "back to :attr:`!__package__` during import resolution."
 msgstr ""
+"Se lanza :exc:`DeprecationWarning` en lugar de :exc:`ImportWarning` cuando "
+"se recurre a :attr:`!__package__` durante la resolución de la importación."
 
 #: ../Doc/reference/datamodel.rst:1007
 msgid ""
 ":attr:`!__package__` will cease to be set or taken into consideration by the "
 "import system or standard library."
 msgstr ""
+":attr:`!__package__` dejará de ser establecido o tenido en cuenta por el "
+"sistema de importación o la biblioteca estándar."
 
 #: ../Doc/reference/datamodel.rst:1013
 msgid ""
 "The :term:`loader` object that the import machinery used to load the module."
 msgstr ""
+"El objeto :term:`loader` que la maquinaria de importación usó para cargar el "
+"módulo."
 
 #: ../Doc/reference/datamodel.rst:1015
 msgid ""
@@ -1558,6 +1630,9 @@ msgid ""
 "additional loader-specific functionality, for example getting data "
 "associated with a loader."
 msgstr ""
+"Este atributo es útil principalmente para la introspección, pero puede "
+"usarse para funcionalidad adicional específica del cargador, por ejemplo, "
+"para obtener datos asociados con un cargador."
 
 #: ../Doc/reference/datamodel.rst:1019
 msgid ""
@@ -1566,6 +1641,10 @@ msgid ""
 "module_from_spec` instead to ensure the attribute is set to a :term:`loader` "
 "object."
 msgstr ""
+":attr:`!__loader__` es ``None`` por defecto para los módulos creados "
+"dinámicamente usando el constructor :class:`types.ModuleType`; usa "
+":func:`importlib.util.module_from_spec` en su lugar para asegurar que el "
+"atributo se establezca como un objeto :term:`loader`."
 
 #: ../Doc/reference/datamodel.rst:1024
 msgid ""
@@ -1573,6 +1652,9 @@ msgid ""
 "<importlib.machinery.ModuleSpec.loader>` instead of :attr:`!module."
 "__loader__`."
 msgstr ""
+"Se recomienda **encarecidamente** que uses :attr:`module.__spec__.loader "
+"<importlib.machinery.ModuleSpec.loader>` en lugar de "
+":attr:`!module.__loader__`."
 
 #: ../Doc/reference/datamodel.rst:1033
 msgid ""
@@ -1581,6 +1663,10 @@ msgid ""
 "cease to be set or taken into consideration by the import system or the "
 "standard library."
 msgstr ""
+"Establecer :attr:`!__loader__` en un módulo sin establecer "
+":attr:`!__spec__.loader` está obsoleto. En Python 3.16, :attr:`!__loader__` "
+"dejará de ser establecido o tenido en cuenta por el sistema de importación o "
+"la biblioteca estándar."
 
 #: ../Doc/reference/datamodel.rst:1041
 msgid ""
@@ -1589,6 +1675,10 @@ msgid ""
 "have a :attr:`!__path__` attribute. See :ref:`package-path-rules` for more "
 "details."
 msgstr ""
+"Una :term:`sequence` (posiblemente vacía) de cadenas que enumera las "
+"ubicaciones donde se encontrarán los submódulos del paquete. Los módulos que "
+"no son paquetes no deberían tener un atributo :attr:`!__path__`. Consulta "
+":ref:`package-path-rules` para más detalles."
 
 #: ../Doc/reference/datamodel.rst:1046
 msgid ""
@@ -1596,6 +1686,10 @@ msgid ""
 "submodule_search_locations <importlib.machinery.ModuleSpec."
 "submodule_search_locations>` instead of :attr:`!module.__path__`."
 msgstr ""
+"Se recomienda **encarecidamente** que uses "
+":attr:`module.__spec__.submodule_search_locations "
+"<importlib.machinery.ModuleSpec.submodule_search_locations>` en lugar de "
+":attr:`!module.__path__`."
 
 #: ../Doc/reference/datamodel.rst:1053
 msgid ""
@@ -1603,6 +1697,9 @@ msgid ""
 "may or may not be set. Both attributes should be a :class:`str` when they "
 "are available."
 msgstr ""
+":attr:`!__file__` y :attr:`!__cached__` son atributos opcionales que pueden "
+"o no estar establecidos. Ambos atributos deberían ser un :class:`str` cuando "
+"estén disponibles."
 
 #: ../Doc/reference/datamodel.rst:1057
 msgid ""
@@ -1614,6 +1711,14 @@ msgid ""
 "<importsystem>` may opt to leave it unset if it has no semantic meaning (for "
 "example, a module loaded from a database)."
 msgstr ""
+":attr:`!__file__` indica la ruta del archivo desde el cual se cargó el "
+"módulo (si se cargó desde un archivo), o la ruta del archivo de biblioteca "
+"compartida para los módulos de extensión cargados dinámicamente desde una "
+"biblioteca compartida. Puede no estar presente en ciertos tipos de módulos, "
+"como los módulos en C que están enlazados estáticamente en el intérprete, y "
+"el :ref:`sistema de importación <importsystem>` puede optar por dejarlo sin "
+"establecer si no tiene un significado semántico (por ejemplo, un módulo "
+"cargado desde una base de datos)."
 
 #: ../Doc/reference/datamodel.rst:1065
 msgid ""
@@ -1623,6 +1728,12 @@ msgid ""
 "attribute; the path can simply point to where the compiled file *would* "
 "exist (see :pep:`3147`)."
 msgstr ""
+"Si :attr:`!__file__` está establecido, entonces el atributo "
+":attr:`!__cached__` también podría estar establecido, y es la ruta a "
+"cualquier versión compilada del código (por ejemplo, un archivo compilado a "
+"bytecode). El archivo no necesita existir para establecer este atributo; la "
+"ruta simplemente puede apuntar a donde el archivo compilado *existiría* (ver "
+":pep:`3147`)."
 
 #: ../Doc/reference/datamodel.rst:1071
 msgid ""
@@ -1633,6 +1744,13 @@ msgid ""
 "loader can load from a cached module but otherwise does not load from a "
 "file, that atypical scenario may be appropriate."
 msgstr ""
+"Ten en cuenta que :attr:`!__cached__` puede estar establecido incluso si "
+":attr:`!__file__` no lo está. Sin embargo, ese escenario es bastante "
+"atípico. En última instancia, el :term:`loader` es quien hace uso del "
+"especificador de módulo proporcionado por el :term:`finder` (del cual se "
+"derivan :attr:`!__file__` y :attr:`!__cached__`). Por lo tanto, si un "
+"cargador puede cargar desde un módulo en caché pero por lo demás no carga "
+"desde un archivo, ese escenario atípico puede ser apropiado."
 
 #: ../Doc/reference/datamodel.rst:1078
 msgid ""
@@ -1640,6 +1758,9 @@ msgid ""
 "<importlib.machinery.ModuleSpec.cached>` instead of :attr:`!module."
 "__cached__`."
 msgstr ""
+"Se recomienda **encarecidamente** que uses :attr:`module.__spec__.cached "
+"<importlib.machinery.ModuleSpec.cached>` en lugar de "
+":attr:`!module.__cached__`."
 
 #: ../Doc/reference/datamodel.rst:1082
 msgid ""
@@ -1648,53 +1769,59 @@ msgid ""
 "cease to be set or taken into consideration by the import system or standard "
 "library."
 msgstr ""
+"Establecer :attr:`!__cached__` en un módulo sin establecer "
+":attr:`!__spec__.cached` está obsoleto. En Python 3.15, :attr:`!__cached__` "
+"dejará de ser establecido o tenido en cuenta por el sistema de importación o "
+"la biblioteca estándar."
 
 #: ../Doc/reference/datamodel.rst:1089
-#, fuzzy
 msgid "Other writable attributes on module objects"
-msgstr "Atributos especiales de escritura"
+msgstr "Otros atributos modificables en objetos módulo"
 
 #: ../Doc/reference/datamodel.rst:1091
 msgid ""
 "As well as the import-related attributes listed above, module objects also "
 "have the following writable attributes:"
 msgstr ""
+"Además de los atributos relacionados con la importación listados arriba, los "
+"objetos módulo también tienen los siguientes atributos modificables:"
 
 #: ../Doc/reference/datamodel.rst:1096
-#, fuzzy
 msgid ""
 "The module's documentation string, or ``None`` if unavailable. See also: :"
 "attr:`__doc__ attributes <definition.__doc__>`."
 msgstr ""
-":attr:`!__doc__` es el texto de documentación de la función, o ``None`` si "
-"no está disponible. Vea :attr:`function.__doc__`."
+"La cadena de documentación del módulo, o ``None`` si no está disponible. Ver "
+"también: :attr:`atributos __doc__ <definition.__doc__>`."
 
 #: ../Doc/reference/datamodel.rst:1101
-#, fuzzy
 msgid ""
 "A dictionary containing :term:`variable annotations <variable annotation>` "
 "collected during module body execution.  For best practices on working with :"
 "attr:`!__annotations__`, see :mod:`annotationlib`."
 msgstr ""
-"Un diccionario que contiene el :term:`variable annotations <variable "
-"annotation>` recopilados durante la ejecución del cuerpo del módulo. Para "
-"buenas prácticas sobre trabajar con :attr:`__annotations__`, por favor ve :"
-"ref:`annotations-howto`."
+"Un diccionario que contiene las :term:`anotaciones de variable <variable "
+"annotation>` recopiladas durante la ejecución del cuerpo del módulo. Para "
+"conocer las mejores prácticas para trabajar con :attr:`!__annotations__`, "
+"consulta :mod:`annotationlib`."
 
 #: ../Doc/reference/datamodel.rst:1111
 msgid ""
 "The :term:`annotate function` for this module, or ``None`` if the module has "
 "no annotations. See also: :attr:`~object.__annotate__` attributes."
 msgstr ""
+"La :term:`annotate function` de este módulo, o ``None`` si el módulo no "
+"tiene anotaciones. Ver también: atributos :attr:`~object.__annotate__`."
 
 #: ../Doc/reference/datamodel.rst:1117
-#, fuzzy
 msgid "Module dictionaries"
-msgstr "Diccionarios"
+msgstr "Diccionarios de módulos"
 
 #: ../Doc/reference/datamodel.rst:1119
 msgid "Module objects also have the following special read-only attribute:"
 msgstr ""
+"Los objetos módulo también tienen el siguiente atributo especial de solo "
+"lectura:"
 
 #: ../Doc/reference/datamodel.rst:1124
 msgid ""
@@ -1702,6 +1829,10 @@ msgid ""
 "listed here, :attr:`!__dict__` cannot be accessed as a global variable from "
 "within a module; it can only be accessed as an attribute on module objects."
 msgstr ""
+"El espacio de nombres del módulo como un objeto diccionario. A diferencia "
+"del resto de los atributos listados aquí, :attr:`!__dict__` no puede "
+"accederse como una variable global desde dentro de un módulo; solo puede "
+"accederse como un atributo de los objetos módulo."
 
 #: ../Doc/reference/datamodel.rst:1130
 msgid ""
@@ -1835,16 +1966,14 @@ msgstr ""
 "heredado por subclases."
 
 #: ../Doc/reference/datamodel.rst:1227
-#, fuzzy
 msgid ""
 "A dictionary containing :term:`variable annotations <variable annotation>` "
 "collected during class body execution. See also: :attr:`__annotations__ "
 "attributes <object.__annotations__>`."
 msgstr ""
-"Un diccionario que contiene :term:`anotaciones de variable <variable "
-"annotation>` recopilados durante la ejecución del cuerpo de la clase. Para "
-"buenas prácticas sobre trabajar con :attr:`!__annotations__`, por favor ve :"
-"ref:`annotations-howto`."
+"Un diccionario que contiene las :term:`anotaciones de variable <variable "
+"annotation>` recopiladas durante la ejecución del cuerpo de la clase. Ver "
+"también: :attr:`atributos __annotations__ <object.__annotations__>`."
 
 #: ../Doc/reference/datamodel.rst:1232
 msgid ""
@@ -1852,6 +1981,10 @@ msgid ""
 "see :mod:`annotationlib`. Use :func:`annotationlib.get_annotations` instead "
 "of accessing this attribute directly."
 msgstr ""
+"Para conocer las mejores prácticas para trabajar con "
+":attr:`~object.__annotations__`, consulta :mod:`annotationlib`. Usa "
+":func:`annotationlib.get_annotations` en lugar de acceder directamente a "
+"este atributo."
 
 #: ../Doc/reference/datamodel.rst:1239
 msgid ""
@@ -1861,12 +1994,19 @@ msgid ""
 "__future__ import annotations``. See :pep:`749 <749#pep749-metaclasses>` for "
 "details."
 msgstr ""
+"Acceder directamente al atributo :attr:`!__annotations__` en un objeto clase "
+"puede retornar las anotaciones de la clase equivocada, específicamente en "
+"ciertos casos donde la clase, su clase base o una metaclase está definida "
+"bajo ``from __future__ import annotations``. Consulta :pep:`749 "
+"<749#pep749-metaclasses>` para más detalles."
 
 #: ../Doc/reference/datamodel.rst:1245
 msgid ""
 "This attribute does not exist on certain builtin classes. On user-defined "
 "classes without ``__annotations__``, it is an empty dictionary."
 msgstr ""
+"Este atributo no existe en ciertas clases incorporadas. En las clases "
+"definidas por el usuario sin ``__annotations__``, es un diccionario vacío."
 
 #: ../Doc/reference/datamodel.rst:1254
 msgid ""
@@ -1874,6 +2014,9 @@ msgid ""
 "no annotations. See also: :attr:`__annotate__ attributes <object."
 "__annotate__>`."
 msgstr ""
+"La :term:`annotate function` de esta clase, o ``None`` si la clase no tiene "
+"anotaciones. Ver también: :attr:`atributos __annotate__ "
+"<object.__annotate__>`."
 
 #: ../Doc/reference/datamodel.rst:1261
 msgid ""
@@ -1892,14 +2035,13 @@ msgstr ""
 "se asignan a través de ``self.X`` desde cualquier función en su cuerpo."
 
 #: ../Doc/reference/datamodel.rst:1273
-#, fuzzy
 msgid ""
 "The line number of the first line of the class definition, including "
 "decorators. Setting the :attr:`~type.__module__` attribute removes the :attr:"
 "`!__firstlineno__` item from the type's dictionary."
 msgstr ""
-"El número de línea de la primer línea de la definición de clase, incluidos "
-"los decoradores. Al establecer el atributo :attr:`__module__` se elimina el "
+"El número de línea de la primera línea de la definición de clase, incluidos "
+"los decoradores. Establecer el atributo :attr:`~type.__module__` elimina el "
 "elemento :attr:`!__firstlineno__` del diccionario del tipo."
 
 #: ../Doc/reference/datamodel.rst:1281
@@ -2147,30 +2289,29 @@ msgstr ""
 "en la función (empezando por los nombres de los parámetros)"
 
 #: ../Doc/reference/datamodel.rst:1477
-#, fuzzy
 msgid ""
 "A :class:`tuple` containing the names of :ref:`local variables <naming>` "
 "that are referenced from at least one :term:`nested scope` inside the "
 "function"
 msgstr ""
-"Un objeto :class:`tuple` que contiene los nombres de las :ref:`variables "
-"locales <naming>` a las que hacen referencia las funciones anidadas dentro "
-"de la función"
+"Una :class:`tuple` que contiene los nombres de las :ref:`variables locales "
+"<naming>` a las que se hace referencia desde al menos un :term:`nested "
+"scope` dentro de la función"
 
 #: ../Doc/reference/datamodel.rst:1481
-#, fuzzy
 msgid ""
 "A :class:`tuple` containing the names of :term:`free (closure) variables "
 "<closure variable>` that a :term:`nested scope` references in an outer "
 "scope. See also :attr:`function.__closure__`."
 msgstr ""
-"Un objeto :class:`tuple` que contiene los nombres de las :ref:`variables "
-"locales <naming>` a las que hacen referencia las funciones anidadas dentro "
-"de la función"
+"Una :class:`tuple` que contiene los nombres de las :term:`variables libres "
+"(de clausura) <closure variable>` a las que un :term:`nested scope` hace "
+"referencia en un alcance externo. Ver también :attr:`function.__closure__`."
 
 #: ../Doc/reference/datamodel.rst:1485
 msgid "Note: references to global and builtin names are *not* included."
 msgstr ""
+"Nota: las referencias a nombres globales e incorporados *no* están incluidas."
 
 #: ../Doc/reference/datamodel.rst:1488
 msgid ""
@@ -2214,13 +2355,12 @@ msgstr ""
 "el código fuente del intérprete."
 
 #: ../Doc/reference/datamodel.rst:1509
-#, fuzzy
 msgid ""
 "This attribute of code objects is deprecated, and may be removed in Python "
 "3.15."
 msgstr ""
-"Este atributo de los objetos de código está obsoleto, y puede ser eliminado "
-"en Python 3.14."
+"Este atributo de los objetos de código está obsoleto y puede ser eliminado "
+"en Python 3.15."
 
 #: ../Doc/reference/datamodel.rst:1514
 msgid "The required stack size of the code object"
@@ -2253,19 +2393,16 @@ msgstr ""
 "pueda estar presente."
 
 #: ../Doc/reference/datamodel.rst:1530
-#, fuzzy
 msgid ""
 "Future feature declarations (for example, ``from __future__ import "
 "division``) also use bits in :attr:`~codeobject.co_flags` to indicate "
 "whether a code object was compiled with a particular feature enabled. See :"
 "attr:`~__future__._Feature.compiler_flag`."
 msgstr ""
-"Declaraciones de características futuras (``from __future__ import "
-"division``) también utiliza bits en :attr:`~codeobject.co_flags` para "
-"indicar si el objeto de código fue compilado con alguna característica "
-"particular habilitada: el bit ``0x2000`` es establecido si la función fue "
-"compilada con división futura habilitada; los bits ``0x10`` y ``0x1000`` "
-"fueron utilizados en versiones previas de Python."
+"Las declaraciones de características futuras (por ejemplo, ``from __future__ "
+"import division``) también usan bits en :attr:`~codeobject.co_flags` para "
+"indicar si un objeto de código fue compilado con una característica "
+"particular habilitada. Ver :attr:`~__future__._Feature.compiler_flag`."
 
 #: ../Doc/reference/datamodel.rst:1534
 msgid ""
@@ -2274,16 +2411,16 @@ msgstr ""
 "Otros bits en :attr:`~codeobject.co_flags` son reservados para uso interno."
 
 #: ../Doc/reference/datamodel.rst:1538
-#, fuzzy
 msgid ""
 "If a code object represents a function and has a docstring, the :data:"
 "`~inspect.CO_HAS_DOCSTRING` bit is set in :attr:`~codeobject.co_flags` and "
 "the first item in :attr:`~codeobject.co_consts` is the docstring of the "
 "function."
 msgstr ""
-"Si un objeto de código representa una función, el primer elemento en :attr:"
-"`~codeobject.co_consts` es la cadena de documentación de la función, o "
-"``None`` si no está definido."
+"Si un objeto de código representa una función y tiene una cadena de "
+"documentación, el bit :data:`~inspect.CO_HAS_DOCSTRING` se establece en "
+":attr:`~codeobject.co_flags` y el primer elemento de "
+":attr:`~codeobject.co_consts` es la cadena de documentación de la función."
 
 #: ../Doc/reference/datamodel.rst:1544
 msgid "Methods on code objects"
@@ -2540,6 +2677,8 @@ msgid ""
 "The :term:`generator` or :term:`coroutine` object that owns this frame, or "
 "``None`` if the frame is a normal function."
 msgstr ""
+"El objeto :term:`generator` o :term:`coroutine` que posee este marco, o "
+"``None`` si el marco es una función normal."
 
 #: ../Doc/reference/datamodel.rst:1697
 msgid ""
@@ -2864,7 +3003,6 @@ msgstr ""
 "recurrir a :meth:`~object.__getitem__`). [#]_"
 
 #: ../Doc/reference/datamodel.rst:1903
-#, fuzzy
 msgid ""
 "When implementing a class that emulates any built-in type, it is important "
 "that the emulation only be implemented to the degree that it makes sense for "
@@ -2873,12 +3011,12 @@ msgid ""
 "(One example of this is the :ref:`NodeList <dom-nodelist-objects>` interface "
 "in the W3C's Document Object Model.)"
 msgstr ""
-"Cuando se implementa una clase que emula cualquier tipo incorporado, es "
-"importante que la emulación solo sea implementado al grado que hace sentido "
-"para el objeto que está siendo modelado. Por ejemplo, algunas secuencias "
-"pueden trabajar bien con la obtención de elementos individuales, pero "
-"extraer un segmento puede no tener mucho sentido. (Un ejemplo de esto es la "
-"interfaz :class:`~xml.dom.NodeList`, en el Modelo de Objetos del Documento "
+"Al implementar una clase que emula cualquier tipo incorporado, es importante "
+"que la emulación solo se implemente en la medida en que tenga sentido para "
+"el objeto que se está modelando. Por ejemplo, algunas secuencias pueden "
+"funcionar bien con la obtención de elementos individuales, pero extraer un "
+"segmento puede no tener sentido. (Un ejemplo de esto es la interfaz "
+":ref:`NodeList <dom-nodelist-objects>` en el Modelo de Objetos del Documento "
 "del W3C.)"
 
 #: ../Doc/reference/datamodel.rst:1914
@@ -3120,27 +3258,26 @@ msgstr ""
 "instancias de esas clases son requeridas."
 
 #: ../Doc/reference/datamodel.rst:2042
-#, fuzzy
 msgid ""
 "This is typically used for debugging, so it is important that the "
 "representation is information-rich and unambiguous. A default implementation "
 "is provided by the :class:`object` class itself."
 msgstr ""
-"Esto es típicamente utilizado para depurar, así que es importante que la "
-"representación sea rica en información e inequívoca."
+"Esto se usa típicamente para depuración, por lo que es importante que la "
+"representación sea rica en información e inequívoca. La propia clase "
+":class:`object` proporciona una implementación por defecto."
 
 #: ../Doc/reference/datamodel.rst:2054
-#, fuzzy
 msgid ""
 "Called by :func:`str(object) <str>`, the default :meth:`__format__` "
 "implementation, and the built-in function :func:`print`, to compute the "
 "\"informal\" or nicely printable string representation of an object.  The "
 "return value must be a :ref:`str <textseq>` object."
 msgstr ""
-"Llamado por :func:`str(object) <str>` y las funciones incorporadas :func:"
-"`format` y :func:`print` para calcular la “informal” o bien mostrada cadena "
-"de representación de un objeto. El valor de retorno debe ser un objeto :ref:"
-"`string <textseq>`."
+"Llamado por :func:`str(object) <str>`, la implementación por defecto de "
+":meth:`__format__` y la función incorporada :func:`print`, para calcular la "
+"representación de cadena “informal” o fácilmente imprimible de un objeto. El "
+"valor de retorno debe ser un objeto :ref:`str <textseq>`."
 
 #: ../Doc/reference/datamodel.rst:2059
 msgid ""
@@ -3161,14 +3298,14 @@ msgstr ""
 "`object` llama a :meth:`object.__repr__`."
 
 #: ../Doc/reference/datamodel.rst:2073
-#, fuzzy
 msgid ""
 "Called by :ref:`bytes <func-bytes>` to compute a byte-string representation "
 "of an object. This should return a :class:`bytes` object. The :class:"
 "`object` class itself does not provide this method."
 msgstr ""
-"Llamado por :ref:`bytes <func-bytes>` para calcular la representación de la "
-"cadena de byte de un objeto. Este deberá retornar un objeto :class:`bytes`."
+"Llamado por :ref:`bytes <func-bytes>` para calcular una representación de "
+"cadena de bytes de un objeto. Esto debe retornar un objeto :class:`bytes`. "
+"La propia clase :class:`object` no proporciona este método."
 
 #: ../Doc/reference/datamodel.rst:2085
 msgid ""
@@ -3206,6 +3343,8 @@ msgid ""
 "The default implementation by the :class:`object` class should be given an "
 "empty *format_spec* string. It delegates to :meth:`__str__`."
 msgstr ""
+"La implementación por defecto de la clase :class:`object` debería recibir "
+"una cadena *format_spec* vacía. Delega en :meth:`__str__`."
 
 #: ../Doc/reference/datamodel.rst:2102
 msgid ""
@@ -3285,6 +3424,11 @@ msgid ""
 "method may generate these results directly, but may also return :data:"
 "`NotImplemented`."
 msgstr ""
+"Por defecto, la clase :class:`object` proporciona implementaciones "
+"consistentes con :ref:`expressions-value-comparisons`: la igualdad compara "
+"según la identidad del objeto, y las comparaciones de orden lanzan "
+":exc:`TypeError`. Cada método por defecto puede generar estos resultados "
+"directamente, pero también puede retornar :data:`NotImplemented`."
 
 #: ../Doc/reference/datamodel.rst:2150
 msgid ""
@@ -3393,7 +3537,6 @@ msgstr ""
 "depósito hash incorrecto)."
 
 #: ../Doc/reference/datamodel.rst:2204
-#, fuzzy
 msgid ""
 "User-defined classes have :meth:`__eq__` and :meth:`__hash__` methods by "
 "default (inherited from the :class:`object` class); with them, all objects "
@@ -3401,11 +3544,11 @@ msgid ""
 "appropriate value such that ``x == y`` implies both that ``x is y`` and "
 "``hash(x) == hash(y)``."
 msgstr ""
-"Clases definidas por usuario tienen los métodos :meth:`__eq__` y :meth:"
-"`__hash__` por defecto; con ellos, todos los objetos se comparan de manera "
-"desigual (excepto con ellos mismos) y ``x.__hash__()`` retorna un valor "
-"apropiado tal que ``x == y`` implique que ``x es y`` y ``hash(x) == "
-"hash(y)``."
+"Las clases definidas por el usuario tienen por defecto los métodos "
+":meth:`__eq__` y :meth:`__hash__` (heredados de la clase :class:`object`); "
+"con ellos, todos los objetos se comparan como desiguales (excepto consigo "
+"mismos) y ``x.__hash__()`` retorna un valor apropiado tal que ``x == y`` "
+"implica tanto ``x is y`` como ``hash(x) == hash(y)``."
 
 #: ../Doc/reference/datamodel.rst:2209
 msgid ""
@@ -3491,7 +3634,6 @@ msgid "Hash randomization is enabled by default."
 msgstr "La aleatorización de hash es habilitada por defecto."
 
 #: ../Doc/reference/datamodel.rst:2253
-#, fuzzy
 msgid ""
 "Called to implement truth value testing and the built-in operation "
 "``bool()``; should return ``False`` or ``True``.  When this method is not "
@@ -3500,12 +3642,13 @@ msgid ""
 "meth:`!__len__` nor :meth:`!__bool__` (which is true of the :class:`object` "
 "class itself), all its instances are considered true."
 msgstr ""
-"Llamado a implementar pruebas de valor de verdad y la operación incorporada "
-"``bool()``; debería retornar ``False`` o ``True``. Cuando este método no "
-"está definido, se llama a :meth:`~object.__len__`, si está definido, y el "
-"objeto se considera verdadero si su resultado es distinto de cero. Si una "
-"clase no define ni :meth:`!__len__` ni :meth:`!__bool__`, todas sus "
-"instancias se consideran verdaderas."
+"Llamado para implementar la prueba de valor de verdad y la operación "
+"incorporada ``bool()``; debería retornar ``False`` o ``True``. Cuando este "
+"método no está definido, se llama a :meth:`~object.__len__`, si está "
+"definido, y el objeto se considera verdadero si su resultado es distinto de "
+"cero. Si una clase no define ni :meth:`!__len__` ni :meth:`!__bool__` (lo "
+"cual es cierto para la propia clase :class:`object`), todas sus instancias "
+"se consideran verdaderas."
 
 #: ../Doc/reference/datamodel.rst:2264
 msgid "Customizing attribute access"
@@ -3522,7 +3665,6 @@ msgstr ""
 "instancias de clase."
 
 #: ../Doc/reference/datamodel.rst:2274
-#, fuzzy
 msgid ""
 "Called when the default attribute access fails with an :exc:`AttributeError` "
 "(either :meth:`__getattribute__` raises an :exc:`AttributeError` because "
@@ -3532,13 +3674,14 @@ msgid ""
 "attribute value or raise an :exc:`AttributeError` exception. The :class:"
 "`object` class itself does not provide this method."
 msgstr ""
-"Es llamado cuando el acceso a atributos por defecto falla con un :exc:"
-"`AttributeError` (ya sea que :meth:`__getattribute__` lanza una excepción :"
-"exc:`AttributeError` porque *name* no es un atributo de instancia o un "
-"atributo en el árbol de clase para ``self``; o el :meth:`__get__` de la "
-"propiedad de *name* lanza una excepción :exc:`AttributeError`). Este método "
-"debe retornar el valor de atributo (calculado) o lanzar una excepción :exc:"
-"`AttributeError`."
+"Llamado cuando el acceso por defecto a un atributo falla con un "
+":exc:`AttributeError` (ya sea porque :meth:`__getattribute__` lanza un "
+":exc:`AttributeError` debido a que *name* no es un atributo de instancia ni "
+"un atributo en el árbol de clases de ``self``; o porque :meth:`__get__` de "
+"una propiedad *name* lanza :exc:`AttributeError`). Este método debe retornar "
+"el valor del atributo (calculado) o lanzar una excepción "
+":exc:`AttributeError`. La propia clase :class:`object` no proporciona este "
+"método."
 
 #: ../Doc/reference/datamodel.rst:2282
 msgid ""
@@ -3772,7 +3915,6 @@ msgid "Implementing Descriptors"
 msgstr "Implementando descriptores"
 
 #: ../Doc/reference/datamodel.rst:2419
-#, fuzzy
 msgid ""
 "The following methods only apply when an instance of the class containing "
 "the method (a so-called *descriptor* class) appears in an *owner* class (the "
@@ -3782,12 +3924,14 @@ msgid ""
 "the owner class' :attr:`~object.__dict__`.  The :class:`object` class itself "
 "does not implement any of these protocols."
 msgstr ""
-"Los siguientes métodos solo aplican cuando una instancia de clase que "
-"contiene el método (llamado clase *descriptora*) aparece en una clase "
-"*propietaria* (el descriptor debe estar en el diccionario de clase del "
+"Los siguientes métodos solo aplican cuando una instancia de la clase que "
+"contiene el método (llamada clase *descriptora*) aparece en una clase "
+"*propietaria* (el descriptor debe estar en el diccionario de la clase del "
 "propietario o en el diccionario de clase de alguno de sus padres). En los "
 "ejemplos a continuación, “el atributo” se refiere al atributo cuyo nombre es "
-"la llave de la propiedad en la clase propietaria :attr:`~object.__dict__`."
+"la clave de la propiedad en el :attr:`~object.__dict__` de la clase "
+"propietaria. La propia clase :class:`object` no implementa ninguno de estos "
+"protocolos."
 
 #: ../Doc/reference/datamodel.rst:2429
 msgid ""
@@ -4299,14 +4443,13 @@ msgstr ""
 "explícita) puede ser accedida como ``type(cls)``."
 
 #: ../Doc/reference/datamodel.rst:2700
-#, fuzzy
 msgid ""
 "When a class is created, :meth:`!type.__new__` scans the class variables and "
 "makes callbacks to those with a :meth:`~object.__set_name__` hook."
 msgstr ""
-"Cuando se crea una clase, :meth:`type.__new__` escanea las variables de "
-"clase y realiza la retrollamada a aquellas con un enlace :meth:`~object."
-"__set_name__`."
+"Cuando se crea una clase, :meth:`!type.__new__` examina las variables de "
+"clase y realiza retrollamadas a aquellas que tienen un gancho "
+":meth:`~object.__set_name__`."
 
 #: ../Doc/reference/datamodel.rst:2705
 msgid ""
@@ -5120,22 +5263,21 @@ msgid "Emulating callable objects"
 msgstr "Emulando objetos que se pueden llamar"
 
 #: ../Doc/reference/datamodel.rst:3115
-#, fuzzy
 msgid ""
 "Called when the instance is \"called\" as a function; if this method is "
 "defined, ``x(arg1, arg2, ...)`` roughly translates to ``type(x).__call__(x, "
 "arg1, ...)``. The :class:`object` class itself does not provide this method."
 msgstr ""
-"Es llamado cuando la instancia es “llamada” como una función; si este método "
-"es definido, ``x(arg1, arg2, …)`` es una clave corta para ``x.__call__(arg1, "
-"arg2, …)``."
+"Llamado cuando la instancia es “llamada” como una función; si este método "
+"está definido, ``x(arg1, arg2, ...)`` se traduce aproximadamente a "
+"``type(x).__call__(x, arg1, ...)``. La propia clase :class:`object` no "
+"proporciona este método."
 
 #: ../Doc/reference/datamodel.rst:3123
 msgid "Emulating container types"
 msgstr "Emulando tipos de contenedores"
 
 #: ../Doc/reference/datamodel.rst:3125
-#, fuzzy
 msgid ""
 "The following methods can be defined to implement container objects. None of "
 "them are provided by the :class:`object` class itself. Containers usually "
@@ -5156,39 +5298,24 @@ msgid ""
 "__setitem__`, :meth:`~object.__delitem__`, and :meth:`!keys`."
 msgstr ""
 "Se pueden definir los siguientes métodos para implementar objetos "
-"contenedores. Los contenedores suelen ser :term:`secuencias <sequence>` "
-"(como :class:`listas <list>` o :class:`tuplas <tuple>`) o :term:"
-"`asignaciones <mapping>` (como :class:`diccionarios <dict>`), pero también "
-"pueden representar otros contenedores. El primer conjunto de métodos se "
-"utiliza para emular una secuencia o para emular un mapeo; la diferencia es "
-"que para una secuencia, las claves permitidas deben ser los números enteros "
-"*k* para los cuales ``0 <= k < N`` donde *N* es la longitud de la secuencia, "
-"u objetos :class:`slice`, que definen un rango de elementos. También se "
-"recomienda que las asignaciones proporcionen los métodos :meth:`!keys`, :"
-"meth:`!values`, :meth:`!items`, :meth:`!get`, :meth:`!clear`, :meth:`!"
-"setdefault`, :meth:`!pop`, :meth:`!popitem`, :meth:`!copy` y :meth:`!update` "
-"que se comportan de manera similar a los de los objetos :class:`diccionario "
-"<dict>` estándar de Python. El módulo :mod:`collections.abc` proporciona un :"
-"class:`~collections.abc.MutableMapping` :term:`abstract base class` para "
-"ayudar a crear esos métodos a partir de un conjunto básico de :meth:`~object."
-"__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__delitem__` y :"
-"meth:`!keys`. Las secuencias mutables deben proporcionar los métodos :meth:`!"
-"append`, :meth:`!count`, :meth:`!index`, :meth:`!extend`, :meth:`!insert`, :"
-"meth:`!pop`, :meth:`!remove`, :meth:`!reverse` y :meth:`!sort`, como los "
-"objetos :class:`list` estándar de Python. Finalmente, los tipos de secuencia "
-"deben implementar la suma (es decir, concatenación) y la multiplicación (es "
-"decir, repetición) definiendo los métodos :meth:`~object.__add__`, :meth:"
-"`~object.__radd__`, :meth:`~object.__iadd__`, :meth:`~object.__mul__`, :meth:"
-"`~object.__rmul__` y :meth:`~object.__imul__` que se describen a "
-"continuación; no deben definir otros operadores numéricos. Se recomienda que "
-"tanto las asignaciones como las secuencias implementen el método :meth:"
-"`~object.__contains__` para permitir el uso eficiente del operador ``in``; "
-"para asignaciones, ``in`` debería buscar las claves de la asignación; para "
-"secuencias, debe buscar entre los valores. Se recomienda además que tanto "
-"las asignaciones como las secuencias implementen el método :meth:`~object."
-"__iter__` para permitir una iteración eficiente a través del contenedor; "
-"para asignaciones, :meth:`!__iter__` debe iterar a través de las claves del "
-"objeto; para secuencias, debe iterar a través de los valores."
+"contenedores. Ninguno de ellos es proporcionado por la propia clase "
+":class:`object`. Los contenedores suelen ser :term:`secuencias <sequence>` "
+"(como :class:`listas <list>` o :class:`tuplas <tuple>`) o "
+":term:`asignaciones <mapping>` (como :term:`diccionarios <dictionary>`), "
+"pero también pueden representar otros contenedores. El primer conjunto de "
+"métodos se utiliza para emular una secuencia o para emular una asignación; "
+"la diferencia es que para una secuencia, las claves permitidas deben ser los "
+"números enteros *k* para los cuales ``0 <= k < N`` donde *N* es la longitud "
+"de la secuencia, u objetos :class:`slice`, que definen un rango de "
+"elementos. También se recomienda que las asignaciones proporcionen los "
+"métodos :meth:`!keys`, :meth:`!values`, :meth:`!items`, :meth:`!get`, "
+":meth:`!clear`, :meth:`!setdefault`, :meth:`!pop`, :meth:`!popitem`, "
+":meth:`!copy` y :meth:`!update`, que se comporten de manera similar a los de "
+"los objetos :class:`diccionario <dict>` estándar de Python. El módulo "
+":mod:`collections.abc` proporciona una :term:`abstract base class` "
+":class:`~collections.abc.MutableMapping` para ayudar a crear esos métodos a "
+"partir de un conjunto básico de :meth:`~object.__getitem__`, "
+":meth:`~object.__setitem__`, :meth:`~object.__delitem__` y :meth:`!keys`."
 
 #: ../Doc/reference/datamodel.rst:3144
 msgid ""
@@ -5203,6 +5330,16 @@ msgid ""
 "meth:`~object.__imul__` described below; they should not define other "
 "numerical operators."
 msgstr ""
+"Las secuencias mutables deben proporcionar los métodos "
+":meth:`~sequence.append`, :meth:`~sequence.clear`, :meth:`~sequence.count`, "
+":meth:`~sequence.extend`, :meth:`~sequence.index`, :meth:`~sequence.insert`, "
+":meth:`~sequence.pop`, :meth:`~sequence.remove` y :meth:`~sequence.reverse`, "
+"como los objetos :class:`list` estándar de Python. Finalmente, los tipos de "
+"secuencia deben implementar la suma (es decir, concatenación) y la "
+"multiplicación (es decir, repetición) definiendo los métodos "
+":meth:`~object.__add__`, :meth:`~object.__radd__`, :meth:`~object.__iadd__`, "
+":meth:`~object.__mul__`, :meth:`~object.__rmul__` y :meth:`~object.__imul__` "
+"que se describen a continuación; no deben definir otros operadores numéricos."
 
 #: ../Doc/reference/datamodel.rst:3156
 msgid ""
@@ -5215,6 +5352,15 @@ msgid ""
 "__iter__` should iterate through the object's keys; for sequences, it should "
 "iterate through the values."
 msgstr ""
+"Se recomienda que tanto las asignaciones como las secuencias implementen el "
+"método :meth:`~object.__contains__` para permitir el uso eficiente del "
+"operador ``in``; para asignaciones, ``in`` debería buscar las claves de la "
+"asignación; para secuencias, debería buscar entre los valores. Se recomienda "
+"además que tanto las asignaciones como las secuencias implementen el método "
+":meth:`~object.__iter__` para permitir una iteración eficiente a través del "
+"contenedor; para asignaciones, :meth:`!__iter__` debería iterar a través de "
+"las claves del objeto; para secuencias, debería iterar a través de los "
+"valores."
 
 #: ../Doc/reference/datamodel.rst:3171
 msgid ""
@@ -5452,7 +5598,6 @@ msgstr ""
 "enteros) se deben dejar sin definir."
 
 #: ../Doc/reference/datamodel.rst:3330
-#, fuzzy
 msgid ""
 "These methods are called to implement the binary arithmetic operations "
 "(``+``, ``-``, ``*``, ``@``, ``/``, ``//``, ``%``, :func:`divmod`, :func:"
@@ -5466,15 +5611,15 @@ msgid ""
 "`pow` function is to be supported."
 msgstr ""
 "Estos métodos se llaman para implementar las operaciones aritméticas "
-"binarias (``+``, ``-``, ``*``, ``@``, ``/``, ``//``, ``%``, :func:`divmod`, :"
-"func:`pow`, ``**``, ``<<``, ``>>``, ``&``, ``^``, ``|``). Por ejemplo, para "
+"binarias (``+``, ``-``, ``*``, ``@``, ``/``, ``//``, ``%``, :func:`divmod`, "
+":func:`pow`, ``**``, ``<<``, ``>>``, ``&``, ``^``, ``|``). Por ejemplo, para "
 "evaluar la expresión ``x + y``, donde *x* es una instancia de una clase que "
 "tiene un método :meth:`__add__`, se llama a ``type(x).__add__(x, y)``. El "
-"método :meth:`__divmod__` debería ser equivalente al uso de :meth:"
-"`__floordiv__` y :meth:`__mod__`; no debería estar relacionado con :meth:"
-"`__truediv__`. Tenga en cuenta que :meth:`__pow__` debe definirse para "
-"aceptar un tercer argumento opcional si se va a admitir la versión ternaria "
-"de la función incorporada :func:`pow`."
+"método :meth:`__divmod__` debería ser equivalente al uso de "
+":meth:`__floordiv__` y :meth:`__mod__`; no debería estar relacionado con "
+":meth:`__truediv__`. Ten en cuenta que :meth:`__pow__` debe definirse para "
+"aceptar un tercer argumento opcional si se va a admitir la versión de tres "
+"argumentos de la función incorporada :func:`pow`."
 
 #: ../Doc/reference/datamodel.rst:3341
 msgid ""
@@ -5485,7 +5630,6 @@ msgstr ""
 "suministrados, debe retornar :data:`NotImplemented`."
 
 #: ../Doc/reference/datamodel.rst:3364
-#, fuzzy
 msgid ""
 "These methods are called to implement the binary arithmetic operations "
 "(``+``, ``-``, ``*``, ``@``, ``/``, ``//``, ``%``, :func:`divmod`, :func:"
@@ -5499,14 +5643,16 @@ msgid ""
 "`NotImplemented` or ``type(y)`` is a subclass of ``type(x)``. [#]_"
 msgstr ""
 "Estos métodos se llaman para implementar las operaciones aritméticas "
-"binarias (``+``, ``-``, ``*``, ``@``, ``/``, ``//``, ``%``, :func:`divmod`, :"
-"func:`pow`, ``**``, ``<<``, ``>>``, ``&``, ``^``, ``|``) con operandos "
-"reflejados (intercambiados). Estas funciones solo se llaman si el operando "
-"izquierdo no admite la operación correspondiente [#]_ y los operandos son de "
-"diferentes tipos. [#]_ Por ejemplo, para evaluar la expresión ``x - y``, "
-"donde *y* es una instancia de una clase que tiene un método :meth:"
-"`__rsub__`, se llama a ``type(y).__rsub__(y, x)`` si ``type(x).__sub__(x, "
-"y)`` retorna :data:`NotImplemented`."
+"binarias (``+``, ``-``, ``*``, ``@``, ``/``, ``//``, ``%``, :func:`divmod`, "
+":func:`pow`, ``**``, ``<<``, ``>>``, ``&``, ``^``, ``|``) con operandos "
+"reflejados (intercambiados). Estas funciones solo se llaman si los operandos "
+"son de diferentes tipos, cuando el operando izquierdo no admite la operación "
+"correspondiente [#]_, o la clase del operando derecho deriva de la clase del "
+"operando izquierdo. [#]_ Por ejemplo, para evaluar la expresión ``x - y``, "
+"donde *y* es una instancia de una clase que tiene un método "
+":meth:`__rsub__`, se llama a ``type(y).__rsub__(y, x)`` si "
+"``type(x).__sub__(x, y)`` retorna :data:`NotImplemented` o ``type(y)`` es "
+"una subclase de ``type(x)``. [#]_"
 
 #: ../Doc/reference/datamodel.rst:3375
 msgid ""
@@ -5514,6 +5660,9 @@ msgid ""
 "argument if the three-argument version of the built-in :func:`pow` function "
 "is to be supported."
 msgstr ""
+"Ten en cuenta que :meth:`__rpow__` debe definirse para aceptar un tercer "
+"argumento opcional si se va a admitir la versión de tres argumentos de la "
+"función incorporada :func:`pow`."
 
 #: ../Doc/reference/datamodel.rst:3381
 msgid ""
@@ -5521,6 +5670,9 @@ msgid ""
 "necessary. Previously it was only called in two-argument :func:`!pow` and "
 "the binary power operator."
 msgstr ""
+":func:`pow` con tres argumentos ahora intenta llamar a "
+":meth:`~object.__rpow__` si es necesario. Anteriormente solo se llamaba en "
+":func:`!pow` con dos argumentos y en el operador binario de potencia."
 
 #: ../Doc/reference/datamodel.rst:3387
 msgid ""
@@ -5625,7 +5777,7 @@ msgstr ""
 #: ../Doc/reference/datamodel.rst:3474
 msgid ""
 ":func:`int` no longer delegates to the :meth:`~object.__trunc__` method."
-msgstr ""
+msgstr ":func:`int` ya no delega en el método :meth:`~object.__trunc__`."
 
 #: ../Doc/reference/datamodel.rst:3481
 msgid "With Statement Context Managers"
@@ -5658,14 +5810,14 @@ msgstr ""
 "cerrar archivos abiertos, etc."
 
 #: ../Doc/reference/datamodel.rst:3497
-#, fuzzy
 msgid ""
 "For more information on context managers, see :ref:`typecontextmanager`. "
 "The :class:`object` class itself does not provide the context manager "
 "methods."
 msgstr ""
-"Para más información sobre gestores de contexto, ver :ref:"
-"`typecontextmanager`."
+"Para más información sobre gestores de contexto, ver "
+":ref:`typecontextmanager`. La propia clase :class:`object` no proporciona "
+"los métodos de gestor de contexto."
 
 #: ../Doc/reference/datamodel.rst:3503
 msgid ""
@@ -5852,9 +6004,8 @@ msgid "ABC for buffer types."
 msgstr "ABC para tipos de buffer."
 
 #: ../Doc/reference/datamodel.rst:3603
-#, fuzzy
 msgid "Annotations"
-msgstr "invocation"
+msgstr "Anotaciones"
 
 #: ../Doc/reference/datamodel.rst:3605
 msgid ""
@@ -5862,6 +6013,9 @@ msgid ""
 "<annotation>`, which are a way to associate information (usually :term:`type "
 "hints <type hint>`) with a symbol."
 msgstr ""
+"Las funciones, clases y módulos pueden contener :term:`anotaciones "
+"<annotation>`, que son una forma de asociar información (normalmente "
+":term:`indicadores de tipo <type hint>`) con un símbolo."
 
 #: ../Doc/reference/datamodel.rst:3611
 msgid ""
@@ -5870,16 +6024,23 @@ msgid ""
 "arbitrary code and raise exceptions. If evaluation is successful, the "
 "attribute is set to a dictionary mapping from variable names to annotations."
 msgstr ""
+"Este atributo contiene las anotaciones de un objeto. Se :ref:`evalúa de "
+"forma perezosa <lazy-evaluation>`, por lo que acceder al atributo puede "
+"ejecutar código arbitrario y lanzar excepciones. Si la evaluación es "
+"exitosa, el atributo se establece como un diccionario que asigna nombres de "
+"variables a anotaciones."
 
 #: ../Doc/reference/datamodel.rst:3616
 msgid "Annotations are now lazily evaluated."
-msgstr ""
+msgstr "Las anotaciones ahora se evalúan de forma perezosa."
 
 #: ../Doc/reference/datamodel.rst:3621
 msgid ""
 "An :term:`annotate function`. Returns a new dictionary object mapping "
 "attribute/parameter names to their annotation values."
 msgstr ""
+"Una :term:`annotate function`. Retorna un nuevo objeto diccionario que "
+"asigna nombres de atributos/parámetros a los valores de sus anotaciones."
 
 #: ../Doc/reference/datamodel.rst:3624
 msgid ""
@@ -5887,6 +6048,10 @@ msgid ""
 "should be provided. It must be a member of the :class:`annotationlib.Format` "
 "enum, or an integer with a value corresponding to a member of the enum."
 msgstr ""
+"Toma un parámetro de formato que especifica el formato en el que se deben "
+"proporcionar los valores de las anotaciones. Debe ser un miembro de la "
+"enumeración :class:`annotationlib.Format`, o un entero con un valor "
+"correspondiente a un miembro de la enumeración."
 
 #: ../Doc/reference/datamodel.rst:3628
 msgid ""
@@ -5895,6 +6060,10 @@ msgid ""
 "`~annotationlib.Format.VALUE` format; they must not raise :exc:"
 "`NotImplementedError()` when called with this format."
 msgstr ""
+"Si una función de anotación no admite el formato solicitado, debe lanzar "
+":exc:`NotImplementedError`. Las funciones de anotación siempre deben admitir "
+"el formato :attr:`~annotationlib.Format.VALUE`; no deben lanzar "
+":exc:`NotImplementedError()` cuando se llaman con este formato."
 
 #: ../Doc/reference/datamodel.rst:3633
 msgid ""
@@ -5902,6 +6071,9 @@ msgid ""
 "function may raise :exc:`NameError`; it must not raise :exc:`!NameError` "
 "when called requesting any other format."
 msgstr ""
+"Cuando se llama con el formato :attr:`~annotationlib.Format.VALUE`, una "
+"función de anotación puede lanzar :exc:`NameError`; no debe lanzar "
+":exc:`!NameError` cuando se la llama solicitando cualquier otro formato."
 
 #: ../Doc/reference/datamodel.rst:3636
 msgid ""
@@ -5909,15 +6081,20 @@ msgid ""
 "should preferably be set to ``None`` (it can’t be deleted), rather than set "
 "to a function that returns an empty dict."
 msgstr ""
+"Si un objeto no tiene ninguna anotación, es preferible establecer "
+":attr:`~object.__annotate__` como ``None`` (no se puede eliminar), en lugar "
+"de establecerlo como una función que retorna un diccionario vacío."
 
 #: ../Doc/reference/datamodel.rst:3643
 msgid ":pep:`649` --- Deferred evaluation of annotation using descriptors"
-msgstr ""
+msgstr ":pep:`649` --- Evaluación diferida de anotaciones usando descriptores"
 
 #: ../Doc/reference/datamodel.rst:3644
 msgid ""
 "Introduces lazy evaluation of annotations and the ``__annotate__`` function."
 msgstr ""
+"Introduce la evaluación perezosa de las anotaciones y la función "
+"``__annotate__``."
 
 #: ../Doc/reference/datamodel.rst:3650
 msgid "Special method lookup"
@@ -6110,7 +6287,6 @@ msgstr ""
 "meth:`~object.__await__`."
 
 #: ../Doc/reference/datamodel.rst:3745
-#, fuzzy
 msgid ""
 "Must return an :term:`iterator`.  Should be used to implement :term:"
 "`awaitable` objects.  For instance, :class:`asyncio.Future` implements this "
@@ -6119,7 +6295,8 @@ msgid ""
 msgstr ""
 "Debe retornar un :term:`iterator`. Debe ser utilizado para implementar "
 "objetos :term:`awaitable`. Por ejemplo, :class:`asyncio.Future` implementa "
-"este método para ser compatible con la expresión :keyword:`await`."
+"este método para ser compatible con la expresión :keyword:`await`. La propia "
+"clase :class:`object` no es *awaitable* y no proporciona este método."
 
 #: ../Doc/reference/datamodel.rst:3753
 msgid ""
@@ -6265,7 +6442,7 @@ msgstr ""
 
 #: ../Doc/reference/datamodel.rst:3835 ../Doc/reference/datamodel.rst:3884
 msgid "The :class:`object` class itself does not provide these methods."
-msgstr ""
+msgstr "La propia clase :class:`object` no proporciona estos métodos."
 
 #: ../Doc/reference/datamodel.rst:3840
 msgid "Must return an *asynchronous iterator* object."
@@ -6430,28 +6607,24 @@ msgstr ""
 "dicho retroceso."
 
 #: ../Doc/reference/datamodel.rst:3927
-#, fuzzy
 msgid ""
 "For operands of the same type, it is assumed that if the non-reflected "
 "method (such as :meth:`~object.__add__`) fails then the operation is not "
 "supported, which is why the reflected method is not called."
 msgstr ""
-"Para operandos del mismo tipo, se supone que si el método no reflejado "
-"(como :meth:`~object.__add__`) falla, entonces la operación general no es "
-"compatible, razón por la cual no se llama al método reflejado."
+"Para operandos del mismo tipo, se supone que si el método no reflejado (como "
+":meth:`~object.__add__`) falla, entonces la operación no es compatible, "
+"razón por la cual no se llama al método reflejado."
 
 #: ../Doc/reference/datamodel.rst:3931
-#, fuzzy
 msgid ""
 "If the right operand's type is a subclass of the left operand's type, the "
 "reflected method having precedence allows subclasses to override their "
 "ancestors' operations."
 msgstr ""
-"Si el tipo del operando de la derecha es una subclase del tipo del operando "
-"de la izquierda y esa subclase proporciona el método reflejado para la "
-"operación, este método será llamado antes del método no reflejado del "
-"operando izquierdo. Este comportamiento permite que las subclases anulen las "
-"operaciones de sus predecesores."
+"Si el tipo del operando derecho es una subclase del tipo del operando "
+"izquierdo, que el método reflejado tenga precedencia permite que las "
+"subclases anulen las operaciones de sus ancestros."
 
 #: ../Doc/reference/datamodel.rst:14 ../Doc/reference/datamodel.rst:152
 #: ../Doc/reference/datamodel.rst:163 ../Doc/reference/datamodel.rst:187
@@ -6841,9 +7014,8 @@ msgid "__annotations__ (function attribute)"
 msgstr "__annotations__ (function attribute)"
 
 #: ../Doc/reference/datamodel.rst:579
-#, fuzzy
 msgid "__annotate__ (function attribute)"
-msgstr "__annotations__ (function attribute)"
+msgstr "__annotate__ (function attribute)"
 
 #: ../Doc/reference/datamodel.rst:579
 msgid "__kwdefaults__ (function attribute)"
@@ -6918,33 +7090,28 @@ msgid "__name__ (module attribute)"
 msgstr "__name__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
-#, fuzzy
 msgid "__spec__ (module attribute)"
-msgstr "__doc__ (module attribute)"
+msgstr "__spec__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
-#, fuzzy
 msgid "__package__ (module attribute)"
-msgstr "__name__ (module attribute)"
+msgstr "__package__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
-#, fuzzy
 msgid "__loader__ (module attribute)"
-msgstr "__dir__ (module attribute)"
+msgstr "__loader__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
-#, fuzzy
 msgid "__path__ (module attribute)"
-msgstr "__name__ (module attribute)"
+msgstr "__path__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
 msgid "__file__ (module attribute)"
 msgstr "__file__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
-#, fuzzy
 msgid "__cached__ (module attribute)"
-msgstr "__name__ (module attribute)"
+msgstr "__cached__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
 msgid "__doc__ (module attribute)"
@@ -6955,9 +7122,8 @@ msgid "__annotations__ (module attribute)"
 msgstr "__annotations__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:895
-#, fuzzy
 msgid "__annotate__ (module attribute)"
-msgstr "__annotations__ (module attribute)"
+msgstr "__annotate__ (module attribute)"
 
 #: ../Doc/reference/datamodel.rst:1121
 msgid "__dict__ (module attribute)"
@@ -7008,9 +7174,8 @@ msgid "__annotations__ (class attribute)"
 msgstr "__annotations__ (class attribute)"
 
 #: ../Doc/reference/datamodel.rst:1183
-#, fuzzy
 msgid "__annotate__ (class attribute)"
-msgstr "__annotations__ (class attribute)"
+msgstr "__annotate__ (class attribute)"
 
 #: ../Doc/reference/datamodel.rst:1183
 msgid "__type_params__ (class attribute)"
@@ -7197,9 +7362,8 @@ msgid "f_builtins (frame attribute)"
 msgstr "f_builtins (frame attribute)"
 
 #: ../Doc/reference/datamodel.rst:1634
-#, fuzzy
 msgid "f_generator (frame attribute)"
-msgstr "f_lineno (frame attribute)"
+msgstr "f_generator (frame attribute)"
 
 #: ../Doc/reference/datamodel.rst:1685
 msgid "f_trace (frame attribute)"

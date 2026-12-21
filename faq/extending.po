@@ -78,6 +78,10 @@ msgid ""
 "<c-api-tools>` offer both simpler and more sophisticated approaches to "
 "creating C and C++ extensions for Python."
 msgstr ""
+"Hay varias alternativas a escribir tus propias extensiones de C, dependiendo "
+"de lo que intentes hacer. Las :ref:`herramientas de terceros recomendadas "
+"<c-api-tools>` ofrecen enfoques tanto más simples como más sofisticados para "
+"crear extensiones de C y C++ para Python."
 
 #: ../Doc/faq/extending.rst:46
 msgid "How can I execute arbitrary Python statements from C?"
@@ -118,30 +122,28 @@ msgid "How do I extract C values from a Python object?"
 msgstr "¿Cómo extraigo valores C de un objeto Python?"
 
 #: ../Doc/faq/extending.rst:67
-#, fuzzy
 msgid ""
 "That depends on the object's type.  If it's a tuple, :c:func:`PyTuple_Size` "
 "returns its length and :c:func:`PyTuple_GetItem` returns the item at a "
 "specified index.  Lists have similar functions, :c:func:`PyList_Size` and :c:"
 "func:`PyList_GetItem`."
 msgstr ""
-"Eso depende del tipo de objeto. Si es una tupla, :c:func:`PyTuple_Size` "
-"retorna su tamaño, y :c:func:`PyTuple_GetItem` retorna el ítem del índice "
-"especificado. Las listas tienen funciones similares, :c:func:`PyListSize` "
-"and :c:func:`PyList_GetItem`."
+"Eso depende del tipo del objeto. Si es una tupla, :c:func:`PyTuple_Size` "
+"retorna su longitud y :c:func:`PyTuple_GetItem` retorna el elemento en un "
+"índice especificado. Las listas tienen funciones similares, "
+":c:func:`PyList_Size` y :c:func:`PyList_GetItem`."
 
 #: ../Doc/faq/extending.rst:72
-#, fuzzy
 msgid ""
 "For bytes, :c:func:`PyBytes_Size` returns its length and :c:func:"
 "`PyBytes_AsStringAndSize` provides a pointer to its value and its length.  "
 "Note that Python bytes objects may contain null bytes so C's :c:func:`!"
 "strlen` should not be used."
 msgstr ""
-"Para bytes :c:func:`PyBytes_Size` retorna su tamaño, y :c:func:"
-"`PyBytes_AsStringAndSize` proporciona un puntero a su valor y tamaño. Nota "
-"que los objetos byte de Python pueden contener bytes *null* por lo que la "
-"función de C :c:func:`strlen` no debe ser utilizada."
+"Para bytes, :c:func:`PyBytes_Size` retorna su longitud y "
+":c:func:`PyBytes_AsStringAndSize` proporciona un puntero a su valor y su "
+"longitud. Ten en cuenta que los objetos bytes de Python pueden contener "
+"bytes nulos, por lo que no se debe usar la función :c:func:`!strlen` de C."
 
 #: ../Doc/faq/extending.rst:77
 msgid ""
@@ -200,6 +202,9 @@ msgid ""
 "PyObject_CallMethod(PyObject *object, const char *method_name,\n"
 "                    const char *arg_format, ...);"
 msgstr ""
+"PyObject *\n"
+"PyObject_CallMethod(PyObject *object, const char *method_name,\n"
+"                    const char *arg_format, ...);"
 
 #: ../Doc/faq/extending.rst:106
 msgid ""
@@ -230,6 +235,13 @@ msgid ""
 "        Py_DECREF(res);\n"
 "}"
 msgstr ""
+"res = PyObject_CallMethod(f, \"seek\", \"(ii)\", 10, 0);\n"
+"if (res == NULL) {\n"
+"        ... an exception occurred ...\n"
+"}\n"
+"else {\n"
+"        Py_DECREF(res);\n"
+"}"
 
 #: ../Doc/faq/extending.rst:120
 msgid ""
@@ -278,6 +290,13 @@ msgid ""
 "foo\n"
 "hello world!"
 msgstr ""
+">>> import io, sys\n"
+">>> sys.stdout = io.StringIO()\n"
+">>> print('foo')\n"
+">>> print('hello world!')\n"
+">>> sys.stderr.write(sys.stdout.getvalue())\n"
+"foo\n"
+"hello world!"
 
 #: ../Doc/faq/extending.rst:146
 msgid "A custom object to do the same would look like this:"
@@ -300,6 +319,20 @@ msgid ""
 "foo\n"
 "hello world!"
 msgstr ""
+">>> import io, sys\n"
+">>> class StdoutCatcher(io.TextIOBase):\n"
+"...     def __init__(self):\n"
+"...         self.data = []\n"
+"...     def write(self, stuff):\n"
+"...         self.data.append(stuff)\n"
+"...\n"
+">>> import sys\n"
+">>> sys.stdout = StdoutCatcher()\n"
+">>> print('foo')\n"
+">>> print('hello world!')\n"
+">>> sys.stderr.write(''.join(sys.stdout.data))\n"
+"foo\n"
+"hello world!"
 
 #: ../Doc/faq/extending.rst:167
 msgid "How do I access a module written in Python from C?"
@@ -311,7 +344,7 @@ msgstr "Puedes obtener un puntero al módulo objeto de esta manera:"
 
 #: ../Doc/faq/extending.rst:171
 msgid "module = PyImport_ImportModule(\"<modulename>\");"
-msgstr ""
+msgstr "module = PyImport_ImportModule(\"<modulename>\");"
 
 #: ../Doc/faq/extending.rst:173
 msgid ""
@@ -337,7 +370,7 @@ msgstr ""
 
 #: ../Doc/faq/extending.rst:182
 msgid "attr = PyObject_GetAttrString(module, \"<attrname>\");"
-msgstr ""
+msgstr "attr = PyObject_GetAttrString(module, \"<attrname>\");"
 
 #: ../Doc/faq/extending.rst:184
 msgid ""
@@ -407,7 +440,7 @@ msgstr "En tu archivo ``.gdbinit`` (o interactivamente), agrega el comando:"
 
 #: ../Doc/faq/extending.rst:216
 msgid "br _PyImport_LoadDynamicModule"
-msgstr ""
+msgstr "br _PyImport_LoadDynamicModule"
 
 #: ../Doc/faq/extending.rst:220
 msgid "Then, when you run GDB:"
@@ -422,6 +455,12 @@ msgid ""
 "gdb) br myfunction.c:50\n"
 "gdb) continue"
 msgstr ""
+"$ gdb /local/bin/python\n"
+"gdb) run myscript.py\n"
+"gdb) continue # repeat until your extension is loaded\n"
+"gdb) finish   # so that your extension is loaded\n"
+"gdb) br myfunction.c:50\n"
+"gdb) continue"
 
 #: ../Doc/faq/extending.rst:232
 msgid ""
@@ -432,26 +471,22 @@ msgstr ""
 "archivos . ¿Por qué?"
 
 #: ../Doc/faq/extending.rst:234
-#, fuzzy
 msgid ""
 "Most packaged versions of Python omit some files required for compiling "
 "Python extensions."
 msgstr ""
-"La mayoría de las versiones empaquetadas de Python no incluyen el "
-"directorio :file:`/usr/lib/python2.{x}/config/`, que contiene varios "
-"archivos que son necesarios para compilar las extensiones Python."
+"La mayoría de las versiones empaquetadas de Python omiten algunos archivos "
+"necesarios para compilar extensiones de Python."
 
 #: ../Doc/faq/extending.rst:237
-#, fuzzy
 msgid "For Red Hat, install the python3-devel RPM to get the necessary files."
 msgstr ""
-"Para *Red Hat*, instala el *python-devel RPM* para obtener los archivos "
+"Para Red Hat, instala el RPM python3-devel para obtener los archivos "
 "necesarios."
 
 #: ../Doc/faq/extending.rst:239
-#, fuzzy
 msgid "For Debian, run ``apt-get install python3-dev``."
-msgstr "Para Debian, corre ``apt-get install python-dev``."
+msgstr "Para Debian, ejecuta ``apt-get install python3-dev``."
 
 #: ../Doc/faq/extending.rst:242
 msgid "How do I tell \"incomplete input\" from \"invalid input\"?"
@@ -526,15 +561,15 @@ msgstr ""
 "class:`dict`, etc."
 
 #: ../Doc/faq/extending.rst:273
-#, fuzzy
 msgid ""
 "The Boost Python Library (BPL, https://www.boost.org/libs/python/doc/index."
 "html) provides a way of doing this from C++ (i.e. you can inherit from an "
 "extension class written in C++ using the BPL)."
 msgstr ""
-"La biblioteca *Boost Pyhton* (BPL, http://www.boost.org/libs/python/doc/"
-"index.html) provee una manera de realizar esto desde C++ (por ejemplo puedes "
-"heredar de una clase extensión escrita en C++ usando el BPL)."
+"La biblioteca Boost Python (BPL, "
+"https://www.boost.org/libs/python/doc/index.html) proporciona una forma de "
+"hacer esto desde C++ (es decir, puedes heredar de una clase de extensión "
+"escrita en C++ usando BPL)."
 
 #~ msgid ""
 #~ "There are a number of alternatives to writing your own C extensions, "

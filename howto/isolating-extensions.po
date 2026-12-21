@@ -147,7 +147,6 @@ msgid "Enter Per-Module State"
 msgstr "Ingrese al estado por módulo"
 
 #: ../Doc/howto/isolating-extensions.rst:65
-#, fuzzy
 msgid ""
 "Instead of focusing on per-interpreter state, Python's C API is evolving to "
 "better support the more granular *per-module* state. This means that C-level "
@@ -157,11 +156,12 @@ msgid ""
 "loaded in a single interpreter."
 msgstr ""
 "En lugar de centrarse en el estado por intérprete, la API C de Python está "
-"evolucionando para admitir mejor el estado *por-módulo* más granular. Esto "
-"significa que los datos de nivel C se adjuntan a un *module object*. Cada "
-"intérprete crea su propio objeto de módulo, manteniendo los datos separados. "
-"Para probar el aislamiento, se pueden cargar varios objetos de módulo "
-"correspondientes a una sola extensión en un solo intérprete."
+"evolucionando para soportar mejor el estado *por módulo*, más granular. Esto "
+"significa que los datos a nivel de C deben adjuntarse a un *objeto de "
+"módulo*. Cada intérprete crea su propio objeto de módulo, manteniendo los "
+"datos separados. Para probar el aislamiento, incluso se pueden cargar en un "
+"único intérprete varios objetos de módulo correspondientes a una sola "
+"extensión."
 
 #: ../Doc/howto/isolating-extensions.rst:72
 msgid ""
@@ -215,6 +215,13 @@ msgid ""
 ">>> old_binascii == binascii\n"
 "False"
 msgstr ""
+">>> import sys\n"
+">>> import binascii\n"
+">>> old_binascii = binascii\n"
+">>> del sys.modules['binascii']\n"
+">>> import binascii  # create a new module object\n"
+">>> old_binascii == binascii\n"
+"False"
 
 #: ../Doc/howto/isolating-extensions.rst:103
 msgid ""
@@ -275,6 +282,16 @@ msgid ""
 "  File \"<stdin>\", line 2, in <module>\n"
 "binascii.Error: Non-hexadecimal digit found"
 msgstr ""
+">>> old_binascii.Error == binascii.Error\n"
+"False\n"
+">>> try:\n"
+"...     old_binascii.unhexlify(b'qwertyuiop')\n"
+"... except binascii.Error:\n"
+"...     print('boo')\n"
+"...\n"
+"Traceback (most recent call last):\n"
+"  File \"<stdin>\", line 2, in <module>\n"
+"binascii.Error: Non-hexadecimal digit found"
 
 #: ../Doc/howto/isolating-extensions.rst:139
 msgid ""
@@ -337,17 +354,16 @@ msgstr ""
 "no es posible, considere el bloqueo explícito."
 
 #: ../Doc/howto/isolating-extensions.rst:168
-#, fuzzy
 msgid ""
 "If it is necessary to use process-global state, the simplest way to avoid "
 "issues with multiple interpreters is to explicitly prevent a module from "
 "being loaded more than once per process—see :ref:`isolating-extensions-"
 "optout`."
 msgstr ""
-"Si es necesario usar el estado global del proceso, la forma más sencilla de "
-"evitar problemas con varios intérpretes es evitar explícitamente que un "
-"módulo se cargue más de una vez por proceso; consulte `Opt-Out: Limiting to "
-"One Module Object per Process`_."
+"Si es necesario usar un estado global del proceso, la forma más sencilla de "
+"evitar problemas con varios intérpretes es impedir explícitamente que un "
+"módulo se cargue más de una vez por proceso; consulte "
+":ref:`isolating-extensions-optout`."
 
 #: ../Doc/howto/isolating-extensions.rst:175
 msgid "Managing Per-Module State"
@@ -468,6 +484,26 @@ msgid ""
 "    // ... rest of initialization\n"
 "}"
 msgstr ""
+"// A process-wide flag\n"
+"static int loaded = 0;\n"
+"\n"
+"// Mutex to provide thread safety (only needed for free-threaded Python)\n"
+"static PyMutex modinit_mutex = {0};\n"
+"\n"
+"static int\n"
+"exec_module(PyObject* module)\n"
+"{\n"
+"    PyMutex_Lock(&modinit_mutex);\n"
+"    if (loaded) {\n"
+"        PyMutex_Unlock(&modinit_mutex);\n"
+"        PyErr_SetString(PyExc_ImportError,\n"
+"                        \"cannot load module more than once per process\");\n"
+"        return -1;\n"
+"    }\n"
+"    loaded = 1;\n"
+"    PyMutex_Unlock(&modinit_mutex);\n"
+"    // ... rest of initialization\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:242
 msgid ""
@@ -477,6 +513,12 @@ msgid ""
 "but it will, for example, support being loaded after Python runtime shutdown "
 "(:c:func:`Py_FinalizeEx`) and re-initialization (:c:func:`Py_Initialize`)."
 msgstr ""
+"Si la función :c:member:`PyModuleDef.m_clear` de su módulo es capaz de "
+"prepararse para una reinicialización futura, debería limpiar la bandera "
+"``loaded``. En este caso, su módulo no soportará que existan varias "
+"instancias *concurrentemente*, pero sí soportará, por ejemplo, ser cargado "
+"después del apagado del entorno de ejecución de Python "
+"(:c:func:`Py_FinalizeEx`) y su reinicialización (:c:func:`Py_Initialize`)."
 
 #: ../Doc/howto/isolating-extensions.rst:251
 msgid "Module State Access from Functions"
@@ -504,6 +546,15 @@ msgid ""
 "    // ... rest of logic\n"
 "}"
 msgstr ""
+"static PyObject *\n"
+"func(PyObject *module, PyObject *args)\n"
+"{\n"
+"    my_struct *state = (my_struct*)PyModule_GetState(module);\n"
+"    if (state == NULL) {\n"
+"        return NULL;\n"
+"    }\n"
+"    // ... rest of logic\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:268
 msgid ""
@@ -611,26 +662,24 @@ msgstr ""
 "cuenta que esta no es una lista completa):"
 
 #: ../Doc/howto/isolating-extensions.rst:319
-#, fuzzy
 msgid ""
 "Unlike static types, heap type objects are mutable by default. Use the :c:"
 "macro:`Py_TPFLAGS_IMMUTABLETYPE` flag to prevent mutability."
 msgstr ""
 "A diferencia de los tipos estáticos, los objetos de tipo heap son mutables "
-"de forma predeterminada. Utilice el indicador :c:data:"
-"`Py_TPFLAGS_IMMUTABLETYPE` para evitar la mutabilidad."
+"de forma predeterminada. Utilice la bandera "
+":c:macro:`Py_TPFLAGS_IMMUTABLETYPE` para evitar la mutabilidad."
 
 #: ../Doc/howto/isolating-extensions.rst:321
-#, fuzzy
 msgid ""
 "Heap types inherit :c:member:`~PyTypeObject.tp_new` by default, so it may "
 "become possible to instantiate them from Python code. You can prevent this "
 "with the :c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION` flag."
 msgstr ""
 "Los tipos heap heredan :c:member:`~PyTypeObject.tp_new` de forma "
-"predeterminada, por lo que es posible crear instancias de ellos desde el "
-"código de Python. Puede evitar esto con el indicador :c:data:"
-"`Py_TPFLAGS_DISALLOW_INSTANTIATION`."
+"predeterminada, por lo que puede ser posible crear instancias de ellos desde "
+"código Python. Puede evitar esto con la bandera "
+":c:macro:`Py_TPFLAGS_DISALLOW_INSTANTIATION`."
 
 #: ../Doc/howto/isolating-extensions.rst:327
 msgid "Defining Heap Types"
@@ -690,28 +739,25 @@ msgstr ""
 "decir, los tipos heap deben:"
 
 #: ../Doc/howto/isolating-extensions.rst:355
-#, fuzzy
 msgid "Have the :c:macro:`Py_TPFLAGS_HAVE_GC` flag."
-msgstr "Tener la bandera :c:data:`Py_TPFLAGS_HAVE_GC`."
+msgstr "Tener la bandera :c:macro:`Py_TPFLAGS_HAVE_GC`."
 
 #: ../Doc/howto/isolating-extensions.rst:356
-#, fuzzy
 msgid ""
 "Define a traverse function using ``Py_tp_traverse``, which visits the type "
 "(e.g. using ``Py_VISIT(Py_TYPE(self))``)."
 msgstr ""
-"Defina una función transversal usando ``Py_tp_traverse``, que visita el tipo "
-"(por ejemplo, usando :c:expr:`Py_VISIT(Py_TYPE(self))`)."
+"Definir una función de recorrido (*traverse*) usando ``Py_tp_traverse``, que "
+"visite el tipo (por ejemplo, usando ``Py_VISIT(Py_TYPE(self))``)."
 
 #: ../Doc/howto/isolating-extensions.rst:359
-#, fuzzy
 msgid ""
 "Please refer to the documentation of :c:macro:`Py_TPFLAGS_HAVE_GC` and :c:"
 "member:`~PyTypeObject.tp_traverse` for additional considerations."
 msgstr ""
-"Consulte el :ref:`the documentation <type-structs>` de :c:data:"
-"`Py_TPFLAGS_HAVE_GC` y :c:member:`~PyTypeObject.tp_traverse` para obtener "
-"consideraciones adicionales."
+"Consulte la documentación de :c:macro:`Py_TPFLAGS_HAVE_GC` y de "
+":c:member:`~PyTypeObject.tp_traverse` para obtener consideraciones "
+"adicionales."
 
 #: ../Doc/howto/isolating-extensions.rst:363
 msgid ""
@@ -719,10 +765,13 @@ msgid ""
 "awkward to use in its current state. The following sections will guide you "
 "through common issues."
 msgstr ""
+"La API para definir tipos heap creció de forma orgánica, lo que la deja algo "
+"incómoda de usar en su estado actual. Las siguientes secciones lo guiarán a "
+"través de los problemas comunes."
 
 #: ../Doc/howto/isolating-extensions.rst:369
 msgid "``tp_traverse`` in Python 3.8 and lower"
-msgstr ""
+msgstr "``tp_traverse`` en Python 3.8 y anteriores"
 
 #: ../Doc/howto/isolating-extensions.rst:371
 msgid ""
@@ -730,6 +779,9 @@ msgid ""
 "3.9. If you support Python 3.8 and lower, the traverse function must *not* "
 "visit the type, so it must be more complicated::"
 msgstr ""
+"El requisito de visitar el tipo desde ``tp_traverse`` se agregó en Python "
+"3.9. Si soporta Python 3.8 y anteriores, la función de recorrido *no* debe "
+"visitar el tipo, por lo que debe ser más complicada::"
 
 #: ../Doc/howto/isolating-extensions.rst:375
 msgid ""
@@ -741,39 +793,49 @@ msgid ""
 "    return 0;\n"
 "}"
 msgstr ""
+"static int my_traverse(PyObject *self, visitproc visit, void *arg)\n"
+"{\n"
+"    if (Py_Version >= 0x03090000) {\n"
+"        Py_VISIT(Py_TYPE(self));\n"
+"    }\n"
+"    return 0;\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:383
 msgid ""
 "Unfortunately, :c:data:`Py_Version` was only added in Python 3.11. As a "
 "replacement, use:"
 msgstr ""
+"Lamentablemente, :c:data:`Py_Version` solo se agregó en Python 3.11. Como "
+"reemplazo, use:"
 
 #: ../Doc/howto/isolating-extensions.rst:386
 msgid ":c:macro:`PY_VERSION_HEX`, if not using the stable ABI, or"
-msgstr ""
+msgstr ":c:macro:`PY_VERSION_HEX`, si no se usa la ABI estable, o"
 
 #: ../Doc/howto/isolating-extensions.rst:387
 msgid ""
 ":py:data:`sys.version_info` (via :c:func:`PySys_GetObject` and :c:func:"
 "`PyArg_ParseTuple`)."
 msgstr ""
+":py:data:`sys.version_info` (mediante :c:func:`PySys_GetObject` y "
+":c:func:`PyArg_ParseTuple`)."
 
 #: ../Doc/howto/isolating-extensions.rst:392
 msgid "Delegating ``tp_traverse``"
-msgstr ""
+msgstr "Delegar ``tp_traverse``"
 
 #: ../Doc/howto/isolating-extensions.rst:394
-#, fuzzy
 msgid ""
 "If your traverse function delegates to the :c:member:`~PyTypeObject."
 "tp_traverse` of its base class (or another type), ensure that "
 "``Py_TYPE(self)`` is visited only once. Note that only heap type are "
 "expected to visit the type in ``tp_traverse``."
 msgstr ""
-"Si su función transversal delega al ``tp_traverse`` de su clase base (u otro "
-"tipo), asegúrese de que ``Py_TYPE(self)`` se visite solo una vez. Tenga en "
-"cuenta que solo se espera que el tipo de montón visite el tipo en "
-"``tp_traverse``."
+"Si su función de recorrido delega en el "
+":c:member:`~PyTypeObject.tp_traverse` de su clase base (u otro tipo), "
+"asegúrese de que ``Py_TYPE(self)`` se visite solo una vez. Tenga en cuenta "
+"que solo se espera que los tipos heap visiten el tipo en ``tp_traverse``."
 
 #: ../Doc/howto/isolating-extensions.rst:399
 msgid "For example, if your traverse function includes::"
@@ -781,7 +843,7 @@ msgstr "Por ejemplo, si su función poligonal incluye:"
 
 #: ../Doc/howto/isolating-extensions.rst:401
 msgid "base->tp_traverse(self, visit, arg)"
-msgstr ""
+msgstr "base->tp_traverse(self,visita,arg)"
 
 #: ../Doc/howto/isolating-extensions.rst:403
 msgid "...and ``base`` may be a static type, then it should also include::"
@@ -798,40 +860,53 @@ msgid ""
 "    }\n"
 "}"
 msgstr ""
+"if (base->tp_flags & Py_TPFLAGS_HEAPTYPE) {\n"
+"    // a heap type's tp_traverse already visited Py_TYPE(self)\n"
+"} else {\n"
+"    if (Py_Version >= 0x03090000) {\n"
+"        Py_VISIT(Py_TYPE(self));\n"
+"    }\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:413
-#, fuzzy
 msgid ""
 "It is not necessary to handle the type's reference count in :c:member:"
 "`~PyTypeObject.tp_new` and :c:member:`~PyTypeObject.tp_clear`."
 msgstr ""
-"No es necesario manejar el recuento de referencias del tipo en ``tp_new`` y "
-"``tp_clear``."
+"No es necesario manejar el contador de referencias del tipo en "
+":c:member:`~PyTypeObject.tp_new` ni en :c:member:`~PyTypeObject.tp_clear`."
 
 #: ../Doc/howto/isolating-extensions.rst:418
 msgid "Defining ``tp_dealloc``"
-msgstr ""
+msgstr "Definir ``tp_dealloc``"
 
 #: ../Doc/howto/isolating-extensions.rst:420
 msgid ""
 "If your type has a custom :c:member:`~PyTypeObject.tp_dealloc` function, it "
 "needs to:"
 msgstr ""
+"Si su tipo tiene una función :c:member:`~PyTypeObject.tp_dealloc` "
+"personalizada, esta necesita:"
 
 #: ../Doc/howto/isolating-extensions.rst:423
 msgid ""
 "call :c:func:`PyObject_GC_UnTrack` before any fields are invalidated, and"
 msgstr ""
+"llamar a :c:func:`PyObject_GC_UnTrack` antes de que se invalide cualquier "
+"campo, y"
 
 #: ../Doc/howto/isolating-extensions.rst:424
 msgid "decrement the reference count of the type."
-msgstr ""
+msgstr "disminuir el contador de referencias del tipo."
 
 #: ../Doc/howto/isolating-extensions.rst:426
 msgid ""
 "To keep the type valid while ``tp_free`` is called, the type's refcount "
 "needs to be decremented *after* the instance is deallocated. For example::"
 msgstr ""
+"Para mantener el tipo válido mientras se llama a ``tp_free``, el contador de "
+"referencias del tipo debe disminuirse *después* de que la instancia sea "
+"desasignada. Por ejemplo::"
 
 #: ../Doc/howto/isolating-extensions.rst:429
 #, python-brace-format
@@ -845,56 +920,78 @@ msgid ""
 "    Py_DECREF(type);\n"
 "}"
 msgstr ""
+"static void my_dealloc(PyObject *self)\n"
+"{\n"
+"    PyObject_GC_UnTrack(self);\n"
+"    ...\n"
+"    PyTypeObject *type = Py_TYPE(self);\n"
+"    type->tp_free(self);\n"
+"    Py_DECREF(type);\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:438
 msgid ""
 "The default ``tp_dealloc`` function does this, so if your type does *not* "
 "override ``tp_dealloc`` you don't need to add it."
 msgstr ""
+"La función ``tp_dealloc`` predeterminada hace esto, así que si su tipo *no* "
+"sobrescribe ``tp_dealloc``, no necesita agregarlo."
 
 #: ../Doc/howto/isolating-extensions.rst:444
 msgid "Not overriding ``tp_free``"
-msgstr ""
+msgstr "No sobrescribir ``tp_free``"
 
 #: ../Doc/howto/isolating-extensions.rst:446
 msgid ""
 "The :c:member:`~PyTypeObject.tp_free` slot of a heap type must be set to :c:"
 "func:`PyObject_GC_Del`. This is the default; do not override it."
 msgstr ""
+"El slot :c:member:`~PyTypeObject.tp_free` de un tipo heap debe establecerse "
+"en :c:func:`PyObject_GC_Del`. Este es el valor predeterminado; no lo "
+"sobrescriba."
 
 #: ../Doc/howto/isolating-extensions.rst:452
 msgid "Avoiding ``PyObject_New``"
-msgstr ""
+msgstr "Evitar ``PyObject_New``"
 
 #: ../Doc/howto/isolating-extensions.rst:454
 msgid "GC-tracked objects need to be allocated using GC-aware functions."
 msgstr ""
+"Los objetos rastreados por el GC deben asignarse usando funciones que "
+"soporten el GC."
 
 #: ../Doc/howto/isolating-extensions.rst:456
 msgid "If you use :c:func:`PyObject_New` or :c:func:`PyObject_NewVar`:"
-msgstr ""
+msgstr "Si usa :c:func:`PyObject_New` o :c:func:`PyObject_NewVar`:"
 
 #: ../Doc/howto/isolating-extensions.rst:458
 msgid ""
 "Get and call type's :c:member:`~PyTypeObject.tp_alloc` slot, if possible. "
 "That is, replace ``TYPE *o = PyObject_New(TYPE, typeobj)`` with::"
 msgstr ""
+"Obtenga y llame al slot :c:member:`~PyTypeObject.tp_alloc` del tipo, si es "
+"posible. Es decir, reemplace ``TYPE *o = PyObject_New(TYPE, typeobj)`` con::"
 
 #: ../Doc/howto/isolating-extensions.rst:461
 msgid "TYPE *o = typeobj->tp_alloc(typeobj, 0);"
-msgstr ""
+msgstr "TYPE *o = typeobj->tp_alloc(typeobj, 0);"
 
 #: ../Doc/howto/isolating-extensions.rst:463
 msgid ""
 "Replace ``o = PyObject_NewVar(TYPE, typeobj, size)`` with the same, but use "
 "size instead of the 0."
 msgstr ""
+"Reemplace ``o = PyObject_NewVar(TYPE, typeobj, size)`` con lo mismo, pero "
+"use *size* en lugar de 0."
 
 #: ../Doc/howto/isolating-extensions.rst:466
 msgid ""
 "If the above is not possible (e.g. inside a custom ``tp_alloc``), call :c:"
 "func:`PyObject_GC_New` or :c:func:`PyObject_GC_NewVar`::"
 msgstr ""
+"Si lo anterior no es posible (por ejemplo, dentro de un ``tp_alloc`` "
+"personalizado), llame a :c:func:`PyObject_GC_New` o "
+":c:func:`PyObject_GC_NewVar`::"
 
 #: ../Doc/howto/isolating-extensions.rst:469
 msgid ""
@@ -902,6 +999,9 @@ msgid ""
 "\n"
 "TYPE *o = PyObject_GC_NewVar(TYPE, typeobj, size);"
 msgstr ""
+"TYPE *o = PyObject_GC_New(TYPE, typeobj);\n"
+"\n"
+"TYPE *o = PyObject_GC_NewVar(TYPE, typeobj, size);"
 
 #: ../Doc/howto/isolating-extensions.rst:475
 msgid "Module State Access from Classes"
@@ -934,6 +1034,10 @@ msgid ""
 "    return NULL;\n"
 "}"
 msgstr ""
+"my_struct *state = (my_struct*)PyType_GetModuleState(type);\n"
+"if (state == NULL) {\n"
+"    return NULL;\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:491
 msgid "Module State Access from Regular Methods"
@@ -962,15 +1066,14 @@ msgstr ""
 "de definición puede tener una referencia al módulo del que forma parte."
 
 #: ../Doc/howto/isolating-extensions.rst:502
-#, fuzzy
 msgid ""
 "Do not confuse the defining class with ``Py_TYPE(self)``. If the method is "
 "called on a *subclass* of your type, ``Py_TYPE(self)`` will refer to that "
 "subclass, which may be defined in different module than yours."
 msgstr ""
-"No confunda la clase de definición con :c:expr:`Py_TYPE(self)`. Si se llama "
-"al método en una *subclase* de su tipo, ``Py_TYPE(self)`` se referirá a esa "
-"subclase, que puede estar definida en un módulo diferente al suyo."
+"No confunda la clase de definición con ``Py_TYPE(self)``. Si el método se "
+"llama sobre una *subclase* de su tipo, ``Py_TYPE(self)`` se referirá a esa "
+"subclase, que puede estar definida en un módulo distinto al suyo."
 
 #: ../Doc/howto/isolating-extensions.rst:507
 msgid ""
@@ -992,18 +1095,27 @@ msgid ""
 "class Sub(Base):\n"
 "    pass"
 msgstr ""
+"class Base:\n"
+"    def get_type_of_self(self):\n"
+"        return type(self)\n"
+"\n"
+"    def get_defining_class(self):\n"
+"        return __class__\n"
+"\n"
+"class Sub(Base):\n"
+"    pass"
 
 #: ../Doc/howto/isolating-extensions.rst:523
-#, fuzzy
 msgid ""
 "For a method to get its \"defining class\", it must use the :ref:"
 "`METH_METHOD | METH_FASTCALL | METH_KEYWORDS <METH_METHOD-METH_FASTCALL-"
 "METH_KEYWORDS>` :c:type:`calling convention <PyMethodDef>` and the "
 "corresponding :c:type:`PyCMethod` signature::"
 msgstr ""
-"Para que un método obtenga su \"clase de definición\", debe usar :data:"
-"`METH_METHOD | METH_FASTCALL | METH_KEYWORDS` :c:type:`calling convention "
-"<PyMethodDef>` y la firma :c:type:`PyCMethod` correspondiente:"
+"Para que un método obtenga su \"clase de definición\", debe usar la "
+":c:type:`convención de llamada <PyMethodDef>` :ref:`METH_METHOD | "
+"METH_FASTCALL | METH_KEYWORDS <METH_METHOD-METH_FASTCALL-METH_KEYWORDS>` y "
+"la firma :c:type:`PyCMethod` correspondiente::"
 
 #: ../Doc/howto/isolating-extensions.rst:528
 msgid ""
@@ -1014,6 +1126,12 @@ msgid ""
 "    Py_ssize_t nargs,             // length of \"args\"\n"
 "    PyObject *kwnames)            // NULL, or dict of keyword arguments"
 msgstr ""
+"PyObject *PyCMethod(\n"
+"    PyObject *self,               // object the method was called on\n"
+"    PyTypeObject *defining_class, // defining class\n"
+"    PyObject *const *args,        // C array of arguments\n"
+"    Py_ssize_t nargs,             // length of \"args\"\n"
+"    PyObject *kwnames)            // NULL, or dict of keyword arguments"
 
 #: ../Doc/howto/isolating-extensions.rst:535
 msgid ""
@@ -1053,6 +1171,29 @@ msgid ""
 "    {NULL},\n"
 "}"
 msgstr ""
+"static PyObject *\n"
+"example_method(PyObject *self,\n"
+"        PyTypeObject *defining_class,\n"
+"        PyObject *const *args,\n"
+"        Py_ssize_t nargs,\n"
+"        PyObject *kwnames)\n"
+"{\n"
+"    my_struct *state = (my_struct*)PyType_GetModuleState(defining_class);\n"
+"    if (state == NULL) {\n"
+"        return NULL;\n"
+"    }\n"
+"    ... // rest of logic\n"
+"}\n"
+"\n"
+"PyDoc_STRVAR(example_method_doc, \"...\");\n"
+"\n"
+"static PyMethodDef my_methods[] = {\n"
+"    {\"example_method\",\n"
+"      (PyCFunction)(void(*)(void))example_method,\n"
+"      METH_METHOD|METH_FASTCALL|METH_KEYWORDS,\n"
+"      example_method_doc}\n"
+"    {NULL},\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:566
 msgid "Module State Access from Slot Methods, Getters and Setters"
@@ -1063,7 +1204,6 @@ msgid "This is new in Python 3.11."
 msgstr "Esto es nuevo en Python 3.11."
 
 #: ../Doc/howto/isolating-extensions.rst:578
-#, fuzzy
 msgid ""
 "Slot methods—the fast C equivalents for special methods, such as :c:member:"
 "`~PyNumberMethods.nb_add` for :py:attr:`~object.__add__` or :c:member:"
@@ -1072,12 +1212,12 @@ msgid ""
 "`PyCMethod`. The same goes for getters and setters defined with :c:type:"
 "`PyGetSetDef`."
 msgstr ""
-"Los métodos slot, los equivalentes rápidos de C para métodos especiales, "
-"como :c:member:`~PyNumberMethods.nb_add` para :py:attr:`~object.__add__` o :"
-"c:member:`~PyType.tp_new` para la inicialización, tienen una API muy simple "
-"que no permite pasar la clase de definición, a diferencia de :c:type:"
-"`PyCMethod`. Lo mismo ocurre con los getters y setters definidos con :c:type:"
-"`PyGetSetDef`."
+"Los métodos slot (los equivalentes rápidos en C de los métodos especiales, "
+"como :c:member:`~PyNumberMethods.nb_add` para :py:attr:`~object.__add__` o "
+":c:member:`~PyTypeObject.tp_new` para la inicialización) tienen una API muy "
+"simple que no permite pasar la clase de definición, a diferencia de "
+":c:type:`PyCMethod`. Lo mismo ocurre con los getters y setters definidos con "
+":c:type:`PyGetSetDef`."
 
 #: ../Doc/howto/isolating-extensions.rst:585
 msgid ""
@@ -1098,20 +1238,23 @@ msgid ""
 "    return NULL;\n"
 "}"
 msgstr ""
+"PyObject *module = PyType_GetModuleByDef(Py_TYPE(self), &module_def);\n"
+"my_struct *state = (my_struct*)PyModule_GetState(module);\n"
+"if (state == NULL) {\n"
+"    return NULL;\n"
+"}"
 
 #: ../Doc/howto/isolating-extensions.rst:596
-#, fuzzy
 msgid ""
 ":c:func:`!PyType_GetModuleByDef` works by searching the :term:`method "
 "resolution order` (i.e. all superclasses) for the first superclass that has "
 "a corresponding module."
 msgstr ""
-"``PyType_GetModuleByDef`` funciona buscando en :term:`method resolution "
-"order` (es decir, todas las superclases) la primera superclase que tiene un "
-"módulo correspondiente."
+":c:func:`!PyType_GetModuleByDef` funciona buscando en el :term:`method "
+"resolution order` (es decir, todas las superclases) la primera superclase "
+"que tenga un módulo correspondiente."
 
 #: ../Doc/howto/isolating-extensions.rst:602
-#, fuzzy
 msgid ""
 "In very exotic cases (inheritance chains spanning multiple modules created "
 "from the same definition), :c:func:`!PyType_GetModuleByDef` might not return "
@@ -1120,9 +1263,9 @@ msgid ""
 msgstr ""
 "En casos muy exóticos (cadenas de herencia que abarcan varios módulos "
 "creados a partir de la misma definición), es posible que "
-"``PyType_GetModuleByDef`` no retorne el módulo de la verdadera clase de "
-"definición. Sin embargo, siempre retornará un módulo con la misma "
-"definición, lo que garantiza un diseño de memoria C compatible."
+":c:func:`!PyType_GetModuleByDef` no retorne el módulo de la verdadera clase "
+"de definición. Sin embargo, siempre retornará un módulo con la misma "
+"definición, lo que garantiza una disposición de memoria C compatible."
 
 #: ../Doc/howto/isolating-extensions.rst:610
 msgid "Lifetime of the Module State"
@@ -1163,14 +1306,13 @@ msgstr ""
 "todavía están abiertos."
 
 #: ../Doc/howto/isolating-extensions.rst:629
-#, fuzzy
 msgid ""
 "Discussions about improving the situation are best held on the `discuss "
 "forum under c-api tag <https://discuss.python.org/c/core-dev/c-api/30>`__."
 msgstr ""
 "Las discusiones sobre cómo mejorar la situación se llevan a cabo mejor en el "
-"`capi-sig mailing list <https://mail.python.org/mailman3/lists/capi-sig."
-"python.org/>`__."
+"`foro de discusión bajo la etiqueta c-api "
+"<https://discuss.python.org/c/core-dev/c-api/30>`__."
 
 #: ../Doc/howto/isolating-extensions.rst:633
 msgid "Per-Class Scope"

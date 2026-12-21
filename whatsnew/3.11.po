@@ -181,6 +181,14 @@ msgid ""
 "                           ^^^^^^^^^\n"
 "AttributeError: 'NoneType' object has no attribute 'x'"
 msgstr ""
+"Traceback (most recent call last):\n"
+"  File \"distance.py\", line 11, in <module>\n"
+"    print(manhattan_distance(p1, p2))\n"
+"          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"
+"  File \"distance.py\", line 6, in manhattan_distance\n"
+"    return abs(point_1.x - point_2.x) + abs(point_1.y - point_2.y)\n"
+"                           ^^^^^^^^^\n"
+"AttributeError: 'NoneType' object has no attribute 'x'"
 
 #: ../Doc/whatsnew/3.11.rst:129
 msgid ""
@@ -210,6 +218,19 @@ msgid ""
 "                               ~~~~~~~~~~~~~~~~~~^^^^^\n"
 "TypeError: 'NoneType' object is not subscriptable"
 msgstr ""
+"Traceback (most recent call last):\n"
+"  File \"query.py\", line 37, in <module>\n"
+"    magic_arithmetic('foo')\n"
+"  File \"query.py\", line 18, in magic_arithmetic\n"
+"    return add_counts(x) / 25\n"
+"           ^^^^^^^^^^^^^\n"
+"  File \"query.py\", line 24, in add_counts\n"
+"    return 25 + query_user(user1) + query_user(user2)\n"
+"                ^^^^^^^^^^^^^^^^^\n"
+"  File \"query.py\", line 32, in query_user\n"
+"    return 1 + query_count(db, response['a']['b']['c']['user'], retry=True)\n"
+"                               ~~~~~~~~~~~~~~~~~~^^^^^\n"
+"TypeError: 'NoneType' object is not subscriptable"
 
 #: ../Doc/whatsnew/3.11.rst:149
 msgid "As well as complex arithmetic expressions:"
@@ -223,6 +244,11 @@ msgid ""
 "              ~~~~~~^~~\n"
 "ZeroDivisionError: division by zero"
 msgstr ""
+"Traceback (most recent call last):\n"
+"  File \"calculation.py\", line 54, in <module>\n"
+"    result = (x / y / z) * (a / b / c)\n"
+"              ~~~~~~^~~\n"
+"ZeroDivisionError: division by zero"
 
 #: ../Doc/whatsnew/3.11.rst:159
 msgid ""
@@ -487,6 +513,13 @@ msgid ""
 "m2: Movie = {\"title\": \"Star Wars\"}  # OK (year is not required)\n"
 "m3: Movie = {\"year\": 2022}  # ERROR (missing required field title)"
 msgstr ""
+"class Movie(TypedDict):\n"
+"   title: str\n"
+"   year: NotRequired[int]\n"
+"\n"
+"m1: Movie = {\"title\": \"Black Panther\", \"year\": 2018}  # OK\n"
+"m2: Movie = {\"title\": \"Star Wars\"}  # OK (year is not required)\n"
+"m3: Movie = {\"year\": 2022}  # ERROR (missing required field title)"
 
 #: ../Doc/whatsnew/3.11.rst:299
 msgid "The following definition is equivalent::"
@@ -498,6 +531,9 @@ msgid ""
 "   title: Required[str]\n"
 "   year: int"
 msgstr ""
+"class Movie(TypedDict, total=False):\n"
+"   title: Required[str]\n"
+"   year: int"
 
 #: ../Doc/whatsnew/3.11.rst:305
 msgid "See :pep:`655` for more details."
@@ -555,6 +591,19 @@ msgid ""
 "\n"
 "    ..."
 msgstr ""
+"class MyLock:\n"
+"    def __enter__(self) -> Self:\n"
+"        self.lock()\n"
+"        return self\n"
+"\n"
+"    ...\n"
+"\n"
+"class MyInt:\n"
+"    @classmethod\n"
+"    def fromhex(cls, s: str) -> Self:\n"
+"        return cls(int(s, 16))\n"
+"\n"
+"    ..."
 
 #: ../Doc/whatsnew/3.11.rst:340
 msgid ""
@@ -624,6 +673,21 @@ msgid ""
 "        f\"SELECT * FROM students WHERE name = {arbitrary_string}\"\n"
 "    )"
 msgstr ""
+"def run_query(sql: LiteralString) -> ...\n"
+"    ...\n"
+"\n"
+"def caller(\n"
+"    arbitrary_string: str,\n"
+"    query_string: LiteralString,\n"
+"    table_name: LiteralString,\n"
+") -> None:\n"
+"    run_query(\"SELECT * FROM students\")       # ok\n"
+"    run_query(query_string)                   # ok\n"
+"    run_query(\"SELECT * FROM \" + table_name)  # ok\n"
+"    run_query(arbitrary_string)               # type checker error\n"
+"    run_query(                                # type checker error\n"
+"        f\"SELECT * FROM students WHERE name = {arbitrary_string}\"\n"
+"    )"
 
 #: ../Doc/whatsnew/3.11.rst:380
 msgid "See :pep:`675` for more details."
@@ -678,6 +742,21 @@ msgid ""
 "\n"
 "c = CustomerModel(id=327, name=\"Eric Idle\")"
 msgstr ""
+"# The create_model decorator is defined by a library.\n"
+"@typing.dataclass_transform()\n"
+"def create_model(cls: Type[T]) -> Type[T]:\n"
+"    cls.__init__ = ...\n"
+"    cls.__eq__ = ...\n"
+"    cls.__ne__ = ...\n"
+"    return cls\n"
+"\n"
+"# The create_model decorator can now be used to create new model classes:\n"
+"@create_model\n"
+"class CustomerModel:\n"
+"    id: int\n"
+"    name: str\n"
+"\n"
+"c = CustomerModel(id=327, name=\"Eric Idle\")"
 
 #: ../Doc/whatsnew/3.11.rst:415
 msgid "See :pep:`681` for more details."
@@ -926,7 +1005,6 @@ msgstr ""
 "nuevo :option:`--help-all`. (Contribución de Éric Araujo en :issue:`46142`.)"
 
 #: ../Doc/whatsnew/3.11.rst:543
-#, fuzzy
 msgid ""
 "Converting between :class:`int` and :class:`str` in bases other than 2 "
 "(binary), 4, 8 (octal), 16 (hexadecimal), or 32 such as base 10 (decimal) "
@@ -938,17 +1016,16 @@ msgid ""
 "limitation <int_max_str_digits>` documentation.  The default limit is 4300 "
 "digits in string form."
 msgstr ""
-"La conversión entre :class:`int` y :class:`str` en bases que no sean 2 "
-"(binario), 4, 8 (octal), 16 (hexadecimal) o 32 como base 10 (decimal) ahora "
-"genera un :exc:`ValueError` si el número de dígitos en forma de cadena es "
-"superior a un límite para evitar posibles ataques de denegación de servicio "
-"debido a la complejidad algorítmica. Esta es una mitigación para "
-"`CVE-2020-10735 <https://cve.mitre.org/cgi-bin/cvename.cgi?"
-"name=CVE-2020-10735>`_. Este límite se puede configurar o deshabilitar "
-"mediante la variable de entorno, el indicador de línea de comando o las API :"
-"mod:`sys`. Consulte la documentación de :ref:`integer string conversion "
-"length limitation <int_max_str_digits>`. El límite predeterminado es de 4300 "
-"dígitos en forma de cadena."
+"Convertir entre :class:`int` y :class:`str` en bases distintas de 2 "
+"(binario), 4, 8 (octal), 16 (hexadecimal) o 32, como la base 10 (decimal), "
+"ahora lanza un :exc:`ValueError` si el número de dígitos en la forma de "
+"cadena supera un límite, para evitar posibles ataques de denegación de "
+"servicio debidos a la complejidad algorítmica. Esta es una mitigación para "
+":cve:`2020-10735`. Este límite puede configurarse o deshabilitarse mediante "
+"una variable de entorno, una opción de línea de comandos o las API de "
+":mod:`sys`. Consulta la documentación sobre la :ref:`limitación de longitud "
+"de conversión de cadenas de enteros <int_max_str_digits>`. El límite por "
+"defecto es de 4300 dígitos en la forma de cadena."
 
 #: ../Doc/whatsnew/3.11.rst:557
 msgid "New Modules"
@@ -1158,7 +1235,6 @@ msgstr ""
 "(utilizados por :func:`str`, :func:`format` y :term:`f-string`\\s)."
 
 #: ../Doc/whatsnew/3.11.rst:672
-#, fuzzy
 msgid ""
 "Changed :meth:`Enum.__format__() <enum.Enum.__format__>` (the default for :"
 "func:`format`, :meth:`str.format` and :term:`f-string`\\s) to always produce "
@@ -1166,12 +1242,13 @@ msgid ""
 "inheriting from :class:`~enum.ReprEnum` it will be the member's value; for "
 "all other enums it will be the enum and member name (e.g. ``Color.RED``)."
 msgstr ""
-"Se modificó :meth:`Enum.__format__() <enum.Enum.__format__>` (el valor "
-"predeterminado para :func:`format`, :meth:`str.format` y :term:`f-"
-"string`\\s) para que siempre produzca el mismo resultado que :meth:`Enum."
-"__str__()`: para enumeraciones que heredan de :class:`~enum.ReprEnum` será "
-"el valor del miembro; para todas las demás enumeraciones será la enumeración "
-"y el nombre del miembro (por ejemplo, ``Color.RED``)."
+"Se cambió :meth:`Enum.__format__() <enum.Enum.__format__>` (el método por "
+"defecto para :func:`format`, :meth:`str.format` y las :term:`f-string`\\s) "
+"para que siempre produzca el mismo resultado que :meth:`Enum.__str__() "
+"<enum.Enum.__str__>`: para las enumeraciones que heredan de "
+":class:`~enum.ReprEnum` será el valor del miembro; para todas las demás "
+"enumeraciones será el nombre de la enumeración y del miembro (por ejemplo, "
+"``Color.RED``)."
 
 #: ../Doc/whatsnew/3.11.rst:678
 msgid ""
@@ -1300,13 +1377,12 @@ msgid "functools"
 msgstr "herramientas funcionales"
 
 #: ../Doc/whatsnew/3.11.rst:743
-#, fuzzy
 msgid ""
 ":func:`functools.singledispatch` now supports :class:`types.UnionType` and :"
 "class:`typing.Union` as annotations to the dispatch argument.::"
 msgstr ""
-":func:`functools.singledispatch` ahora admite :data:`types.UnionType` y :"
-"data:`typing.Union` como anotaciones en el argumento de envío.::"
+":func:`functools.singledispatch` ahora admite :class:`types.UnionType` y "
+":class:`typing.Union` como anotaciones del argumento de despacho.::"
 
 #: ../Doc/whatsnew/3.11.rst:746
 msgid ""
@@ -1332,6 +1408,27 @@ msgid ""
 "...         print(i, elem)\n"
 "..."
 msgstr ""
+">>> from functools import singledispatch\n"
+">>> @singledispatch\n"
+"... def fun(arg, verbose=False):\n"
+"...     if verbose:\n"
+"...         print(\"Let me just say,\", end=\" \")\n"
+"...     print(arg)\n"
+"...\n"
+">>> @fun.register\n"
+"... def _(arg: int | float, verbose=False):\n"
+"...     if verbose:\n"
+"...         print(\"Strength in numbers, eh?\", end=\" \")\n"
+"...     print(arg)\n"
+"...\n"
+">>> from typing import Union\n"
+">>> @fun.register\n"
+"... def _(arg: Union[list, set], verbose=False):\n"
+"...     if verbose:\n"
+"...         print(\"Enumerate this:\")\n"
+"...     for i, elem in enumerate(arg):\n"
+"...         print(i, elem)\n"
+"..."
 
 #: ../Doc/whatsnew/3.11.rst:768
 msgid "(Contributed by Yurii Karabas in :issue:`46014`.)"
@@ -1339,7 +1436,7 @@ msgstr "(Aportado por Yurii Karabas en :issue:`46014`.)"
 
 #: ../Doc/whatsnew/3.11.rst:774
 msgid "gzip"
-msgstr ""
+msgstr "gzip"
 
 #: ../Doc/whatsnew/3.11.rst:776
 msgid ""
@@ -1352,6 +1449,15 @@ msgid ""
 "it may be set to a different value by the underlying zlib C library Python "
 "was linked against. (See :gh:`112346` for details on the side effect.)"
 msgstr ""
+"La función :func:`gzip.compress` ahora es más rápida cuando se usa con el "
+"argumento **mtime=0**, ya que delega la compresión por completo a una única "
+"operación :func:`zlib.compress`. Este cambio tiene un efecto secundario: el "
+"encabezado de un archivo gzip contiene un byte \"OS\". Tradicionalmente, el "
+"módulo :mod:`gzip` siempre lo establecía en el valor 255, que representa "
+"\"desconocido\". Ahora, al usar :func:`~gzip.compress` con **mtime=0**, la "
+"biblioteca C zlib subyacente contra la que se enlazó Python puede "
+"establecerlo en un valor diferente. (Consulta :gh:`112346` para más detalles "
+"sobre el efecto secundario.)"
 
 #: ../Doc/whatsnew/3.11.rst:789
 msgid "hashlib"
@@ -2400,6 +2506,7 @@ msgstr "Previamente en 3.10, la ejecución del módulo de Python se veía así:"
 #: ../Doc/whatsnew/3.11.rst:1358
 msgid "Read __pycache__ -> Unmarshal -> Heap allocated code object -> Evaluate"
 msgstr ""
+"Read __pycache__ -> Unmarshal -> Heap allocated code object -> Evaluate"
 
 #: ../Doc/whatsnew/3.11.rst:1362
 msgid ""
@@ -2415,7 +2522,7 @@ msgstr ""
 
 #: ../Doc/whatsnew/3.11.rst:1367
 msgid "Statically allocated code object -> Evaluate"
-msgstr ""
+msgstr "Statically allocated code object -> Evaluate"
 
 #: ../Doc/whatsnew/3.11.rst:1371
 #, python-format
@@ -3039,13 +3146,12 @@ msgid "New opcodes"
 msgstr "Nuevos códigos de operación"
 
 #: ../Doc/whatsnew/3.11.rst:1621
-#, fuzzy
 msgid ""
 ":opcode:`!ASYNC_GEN_WRAP`, :opcode:`RETURN_GENERATOR` and :opcode:`SEND`, "
 "used in generators and co-routines."
 msgstr ""
-":opcode:`ASYNC_GEN_WRAP`, :opcode:`RETURN_GENERATOR` y :opcode:`SEND`, "
-"utilizados en generadores y co-rutinas."
+":opcode:`!ASYNC_GEN_WRAP`, :opcode:`RETURN_GENERATOR` and :opcode:`SEND`, "
+"used in generators and co-routines."
 
 #: ../Doc/whatsnew/3.11.rst:1624
 msgid ""
@@ -3068,15 +3174,14 @@ msgid ":opcode:`MAKE_CELL`, to create :ref:`cell-objects`."
 msgstr ":opcode:`MAKE_CELL`, para crear :ref:`cell-objects`."
 
 #: ../Doc/whatsnew/3.11.rst:1632
-#, fuzzy
 msgid ""
 ":opcode:`CHECK_EG_MATCH`  and  :opcode:`!PREP_RERAISE_STAR`, to handle the :"
 "ref:`new exception groups and except* <whatsnew311-pep654>` added in :pep:"
 "`654`."
 msgstr ""
-":opcode:`CHECK_EG_MATCH` y :opcode:`PREP_RERAISE_STAR`, para manejar el :ref:"
-"`new exception groups and except* <whatsnew311-pep654>` agregado en :pep:"
-"`654`."
+":opcode:`CHECK_EG_MATCH` y :opcode:`!PREP_RERAISE_STAR`, para manejar los "
+":ref:`nuevos grupos de excepciones y except* <whatsnew311-pep654>` agregados "
+"en :pep:`654`."
 
 #: ../Doc/whatsnew/3.11.rst:1636
 msgid ":opcode:`PUSH_EXC_INFO`, for use in exception handlers."
@@ -3141,14 +3246,12 @@ msgid ":opcode:`CALL`"
 msgstr ":opcode:`CALL`"
 
 #: ../Doc/whatsnew/3.11.rst
-#, fuzzy
 msgid ":opcode:`!KW_NAMES`"
-msgstr ":opcode:`KW_NAMES`"
+msgstr ":opcode:`!KW_NAMES`"
 
 #: ../Doc/whatsnew/3.11.rst
-#, fuzzy
 msgid ":opcode:`!PRECALL`"
-msgstr ":opcode:`PRECALL`"
+msgstr ":opcode:`!PRECALL`"
 
 #: ../Doc/whatsnew/3.11.rst
 msgid ":opcode:`PUSH_NULL`"
@@ -3227,14 +3330,12 @@ msgid ":opcode:`JUMP_BACKWARD`"
 msgstr ":opcode:`JUMP_BACKWARD`"
 
 #: ../Doc/whatsnew/3.11.rst
-#, fuzzy
 msgid ":opcode:`!POP_JUMP_BACKWARD_IF_*`"
-msgstr ":opcode:`JUMP_BACKWARD`"
+msgstr ":opcode:`!POP_JUMP_BACKWARD_IF_*`"
 
 #: ../Doc/whatsnew/3.11.rst
-#, fuzzy
 msgid ":opcode:`!POP_JUMP_FORWARD_IF_*`"
-msgstr ":opcode:`!POP_JUMP_IF_TRUE`"
+msgstr ":opcode:`!POP_JUMP_FORWARD_IF_*`"
 
 #: ../Doc/whatsnew/3.11.rst:1667
 msgid ""
@@ -3253,24 +3354,22 @@ msgid ":opcode:`!SETUP_ASYNC_WITH`"
 msgstr ":opcode:`!SETUP_ASYNC_WITH`"
 
 #: ../Doc/whatsnew/3.11.rst:1673
-#, fuzzy
 msgid ":opcode:`!BEFORE_WITH`"
-msgstr ":opcode:`BEFORE_WITH`"
+msgstr ":opcode:`!BEFORE_WITH`"
 
 #: ../Doc/whatsnew/3.11.rst:1673
 msgid ":keyword:`with` block setup"
 msgstr "Configuración del bloque :keyword:`with`"
 
 #: ../Doc/whatsnew/3.11.rst:1677
-#, fuzzy
 msgid ""
 "All jump opcodes are now relative, including the existing :opcode:`!"
 "JUMP_IF_TRUE_OR_POP` and :opcode:`!JUMP_IF_FALSE_OR_POP`. The argument is "
 "now an offset from the current instruction rather than an absolute location."
 msgstr ""
-"Todos los códigos de operación de salto ahora son relativos, incluidos los :"
-"opcode:`JUMP_IF_TRUE_OR_POP` y :opcode:`JUMP_IF_FALSE_OR_POP` existentes. El "
-"argumento ahora es un desplazamiento de la instrucción actual en lugar de "
+"Todos los opcodes de salto ahora son relativos, incluidos los existentes "
+":opcode:`!JUMP_IF_TRUE_OR_POP` y :opcode:`!JUMP_IF_FALSE_OR_POP`. El "
+"argumento ahora es un desplazamiento desde la instrucción actual en lugar de "
 "una ubicación absoluta."
 
 #: ../Doc/whatsnew/3.11.rst:1688
@@ -3384,99 +3483,80 @@ msgstr ""
 "para su eliminación en Python 3.13:"
 
 #: ../Doc/whatsnew/3.11.rst:1752
-#, fuzzy
 msgid ":mod:`!aifc`"
-msgstr ":mod:`aifc`"
+msgstr ":mod:`!aifc`"
 
 #: ../Doc/whatsnew/3.11.rst:1752
-#, fuzzy
 msgid ":mod:`!chunk`"
-msgstr ":mod:`chunk`"
+msgstr ":mod:`!chunk`"
 
 #: ../Doc/whatsnew/3.11.rst:1752
-#, fuzzy
 msgid ":mod:`!msilib`"
-msgstr ":mod:`msilib`"
+msgstr ":mod:`!msilib`"
 
 #: ../Doc/whatsnew/3.11.rst:1752
-#, fuzzy
 msgid ":mod:`!pipes`"
-msgstr ":mod:`pipes`"
+msgstr ":mod:`!pipes`"
 
 #: ../Doc/whatsnew/3.11.rst:1752
-#, fuzzy
 msgid ":mod:`!telnetlib`"
-msgstr ":mod:`telnetlib`"
+msgstr ":mod:`!telnetlib`"
 
 #: ../Doc/whatsnew/3.11.rst:1754
-#, fuzzy
 msgid ":mod:`!audioop`"
-msgstr ":mod:`audioop`"
+msgstr ":mod:`!audioop`"
 
 #: ../Doc/whatsnew/3.11.rst:1754
-#, fuzzy
 msgid ":mod:`!crypt`"
-msgstr ":mod:`crypt`"
+msgstr ":mod:`!crypt`"
 
 #: ../Doc/whatsnew/3.11.rst:1754
-#, fuzzy
 msgid ":mod:`!nis`"
-msgstr ":mod:`nis`"
+msgstr ":mod:`!nis`"
 
 #: ../Doc/whatsnew/3.11.rst:1754
-#, fuzzy
 msgid ":mod:`!sndhdr`"
-msgstr ":mod:`sndhdr`"
+msgstr ":mod:`!sndhdr`"
 
 #: ../Doc/whatsnew/3.11.rst:1754
-#, fuzzy
 msgid ":mod:`!uu`"
-msgstr ":mod:`uu`"
+msgstr ":mod:`!uu`"
 
 #: ../Doc/whatsnew/3.11.rst:1756
-#, fuzzy
 msgid ":mod:`!cgi`"
-msgstr ":mod:`cgi`"
+msgstr ":mod:`!cgi`"
 
 #: ../Doc/whatsnew/3.11.rst:1756
-#, fuzzy
 msgid ":mod:`!imghdr`"
-msgstr ":mod:`imghdr`"
+msgstr ":mod:`!imghdr`"
 
 #: ../Doc/whatsnew/3.11.rst:1756
-#, fuzzy
 msgid ":mod:`!nntplib`"
-msgstr ":mod:`nntplib`"
+msgstr ":mod:`!nntplib`"
 
 #: ../Doc/whatsnew/3.11.rst:1756
-#, fuzzy
 msgid ":mod:`!spwd`"
-msgstr ":mod:`spwd`"
+msgstr ":mod:`!spwd`"
 
 #: ../Doc/whatsnew/3.11.rst:1756
-#, fuzzy
 msgid ":mod:`!xdrlib`"
-msgstr ":mod:`xdrlib`"
+msgstr ":mod:`!xdrlib`"
 
 #: ../Doc/whatsnew/3.11.rst:1758
-#, fuzzy
 msgid ":mod:`!cgitb`"
-msgstr ":mod:`cgitb`"
+msgstr ":mod:`!cgitb`"
 
 #: ../Doc/whatsnew/3.11.rst:1758
-#, fuzzy
 msgid ":mod:`!mailcap`"
-msgstr ":mod:`mailcap`"
+msgstr ":mod:`!mailcap`"
 
 #: ../Doc/whatsnew/3.11.rst:1758
-#, fuzzy
 msgid ":mod:`!ossaudiodev`"
-msgstr ":mod:`ossaudiodev`"
+msgstr ":mod:`!ossaudiodev`"
 
 #: ../Doc/whatsnew/3.11.rst:1758
-#, fuzzy
 msgid ":mod:`!sunau`"
-msgstr ":mod:`sunau`"
+msgstr ":mod:`!sunau`"
 
 #: ../Doc/whatsnew/3.11.rst:1761
 msgid ""
@@ -3487,30 +3567,27 @@ msgstr ""
 "`68966`)."
 
 #: ../Doc/whatsnew/3.11.rst:1764
-#, fuzzy
 msgid ""
 "The :mod:`!asynchat`, :mod:`!asyncore` and  :mod:`!smtpd` modules have been "
 "deprecated since at least Python 3.6. Their documentation and deprecation "
 "warnings have now been updated to note they will be removed in Python 3.12. "
 "(Contributed by Hugo van Kemenade in :issue:`47022`.)"
 msgstr ""
-"Los módulos :mod:`asynchat`, :mod:`asyncore` y :mod:`smtpd` han quedado "
-"obsoletos desde al menos Python 3.6. Su documentación y advertencias de "
-"obsolescencia ahora se han actualizado para tener en cuenta que se "
-"eliminarán en Python 3.12. (Contribución de Hugo van Kemenade en :issue:"
-"`47022`.)"
+"Los módulos :mod:`!asynchat`, :mod:`!asyncore` y :mod:`!smtpd` están "
+"obsoletos desde al menos Python 3.6. Su documentación y sus advertencias de "
+"obsolescencia ahora se han actualizado para indicar que se eliminarán en "
+"Python 3.12. (Contribuido por Hugo van Kemenade en :issue:`47022`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1769
-#, fuzzy
 msgid ""
 "The :mod:`!lib2to3` package and ``2to3`` tool are now deprecated and may not "
 "be able to parse Python 3.10 or newer. See :pep:`617`, introducing the new "
 "PEG parser, for details. (Contributed by Victor Stinner in :issue:`40360`.)"
 msgstr ""
-"El paquete :mod:`lib2to3` y la herramienta :ref:`2to3 <2to3-reference>` "
-"ahora están obsoletos y es posible que no puedan analizar Python 3.10 o "
-"posterior. Consulte :pep:`617`, que presenta el nuevo analizador PEG, para "
-"obtener más información. (Aportado por Victor Stinner en :issue:`40360`.)"
+"El paquete :mod:`!lib2to3` y la herramienta ``2to3`` ahora están obsoletos y "
+"es posible que no puedan analizar Python 3.10 o posterior. Consulta "
+":pep:`617`, que introduce el nuevo analizador PEG, para más detalles. "
+"(Contribuido por Victor Stinner en :issue:`40360`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1774
 msgid ""
@@ -3545,9 +3622,8 @@ msgid "the :attr:`!configparser.ParsingError.filename` property"
 msgstr "la propiedad :attr:`!configparser.ParsingError.filename`"
 
 #: ../Doc/whatsnew/3.11.rst:1790
-#, fuzzy
 msgid "the :meth:`!configparser.RawConfigParser.readfp` method"
-msgstr "el método :meth:`configparser.RawConfigParser.readfp`"
+msgstr "the :meth:`!configparser.RawConfigParser.readfp` method"
 
 #: ../Doc/whatsnew/3.11.rst:1792
 msgid "(Contributed by Hugo van Kemenade in :issue:`45173`.)"
@@ -3582,63 +3658,54 @@ msgstr ""
 "los subdirectorios del paquete:"
 
 #: ../Doc/whatsnew/3.11.rst:1806
-#, fuzzy
 msgid ":func:`!importlib.resources.contents`"
-msgstr ":func:`importlib.resources.contents`"
+msgstr ":func:`!importlib.resources.contents`"
 
 #: ../Doc/whatsnew/3.11.rst:1807
-#, fuzzy
 msgid ":func:`!importlib.resources.is_resource`"
-msgstr ":func:`importlib.resources.is_resource`"
+msgstr ":func:`!importlib.resources.is_resource`"
 
 #: ../Doc/whatsnew/3.11.rst:1808
-#, fuzzy
 msgid ":func:`!importlib.resources.open_binary`"
-msgstr ":func:`importlib.resources.open_binary`"
+msgstr ":func:`!importlib.resources.open_binary`"
 
 #: ../Doc/whatsnew/3.11.rst:1809
-#, fuzzy
 msgid ":func:`!importlib.resources.open_text`"
-msgstr ":func:`importlib.resources.open_text`"
+msgstr ":func:`!importlib.resources.open_text`"
 
 #: ../Doc/whatsnew/3.11.rst:1810
-#, fuzzy
 msgid ":func:`!importlib.resources.read_binary`"
-msgstr ":func:`importlib.resources.read_binary`"
+msgstr ":func:`!importlib.resources.read_binary`"
 
 #: ../Doc/whatsnew/3.11.rst:1811
-#, fuzzy
 msgid ":func:`!importlib.resources.read_text`"
-msgstr ":func:`importlib.resources.read_text`"
+msgstr ":func:`!importlib.resources.read_text`"
 
 #: ../Doc/whatsnew/3.11.rst:1812
-#, fuzzy
 msgid ":func:`!importlib.resources.path`"
-msgstr ":func:`importlib.resources.path`"
+msgstr ":func:`!importlib.resources.path`"
 
 #: ../Doc/whatsnew/3.11.rst:1814
-#, fuzzy
 msgid ""
 "The :func:`locale.getdefaultlocale` function is deprecated and will be "
 "removed in Python 3.15. Use :func:`locale.setlocale`, :func:`locale."
 "getpreferredencoding(False) <locale.getpreferredencoding>` and :func:`locale."
 "getlocale` functions instead. (Contributed by Victor Stinner in :gh:`90817`.)"
 msgstr ""
-"La función :func:`locale.getdefaultlocale` está en desuso y se eliminará en "
-"Python 3.13. Utilice las funciones :func:`locale.setlocale`, :func:`locale."
-"getpreferredencoding(False) <locale.getpreferredencoding>` y :func:`locale."
-"getlocale` en su lugar. (Aportado por Victor Stinner en :gh:`90817`.)"
+"La función :func:`locale.getdefaultlocale` está obsoleta y se eliminará en "
+"Python 3.15. Usa en su lugar las funciones :func:`locale.setlocale`, "
+":func:`locale.getpreferredencoding(False) <locale.getpreferredencoding>` y "
+":func:`locale.getlocale`. (Contribuido por Victor Stinner en :gh:`90817`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1820
-#, fuzzy
 msgid ""
 "The :func:`!locale.resetlocale` function is deprecated and will be removed "
 "in Python 3.13. Use ``locale.setlocale(locale.LC_ALL, \"\")`` instead. "
 "(Contributed by Victor Stinner in :gh:`90817`.)"
 msgstr ""
-"La función :func:`locale.resetlocale` está en desuso y se eliminará en "
-"Python 3.13. Utilice ``locale.setlocale(locale.LC_ALL, \"\")`` en su lugar. "
-"(Aportado por Victor Stinner en :gh:`90817`.)"
+"La función :func:`!locale.resetlocale` está obsoleta y se eliminará en "
+"Python 3.13. Usa ``locale.setlocale(locale.LC_ALL, \"\")`` en su lugar. "
+"(Contribuido por Victor Stinner en :gh:`90817`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1824
 msgid ""
@@ -3673,7 +3740,6 @@ msgstr ""
 "`92728`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1838
-#, fuzzy
 msgid ""
 ":func:`!turtle.settiltangle` has been deprecated since Python 3.1; it now "
 "emits a deprecation warning and will be removed in Python 3.13. Use :func:"
@@ -3681,11 +3747,11 @@ msgid ""
 "and its docstring is now corrected). (Contributed by Hugo van Kemenade in :"
 "issue:`45837`.)"
 msgstr ""
-":func:`turtle.settiltangle` está en desuso desde Python 3.1; ahora emite una "
-"advertencia de desaprobación y se eliminará en Python 3.13. Utilice :func:"
-"`turtle.tiltangle` en su lugar (anteriormente se marcó incorrectamente como "
-"obsoleto y su cadena de documentación ahora está corregida). (Aportado por "
-"Hugo van Kemenade en :issue:`45837`.)"
+":func:`!turtle.settiltangle` está obsoleta desde Python 3.1; ahora emite una "
+"advertencia de obsolescencia y se eliminará en Python 3.13. Usa "
+":func:`turtle.tiltangle` en su lugar (anteriormente se había marcado "
+"incorrectamente como obsoleta, y su docstring ahora está corregido). "
+"(Contribuido por Hugo van Kemenade en :issue:`45837`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1844
 msgid ""
@@ -3771,13 +3837,12 @@ msgid "(Contributed by Erlend E. Aasland in :issue:`5846`.)"
 msgstr "(Aportado por Erlend E. Aasland en :issue:`5846`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1877
-#, fuzzy
 msgid ""
 ":meth:`!unittest.TestProgram.usageExit` is marked deprecated, to be removed "
 "in 3.13. (Contributed by Carlos Damázio in :gh:`67048`.)"
 msgstr ""
-":meth:`~!unittest.TestProgram.usageExit` está marcado como obsoleto y se "
-"eliminará en 3.13. (Contribución de Carlos Damázio en :gh:`67048`.)"
+":meth:`!unittest.TestProgram.usageExit` está marcado como obsoleto y se "
+"eliminará en 3.13. (Contribuido por Carlos Damázio en :gh:`67048`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1886 ../Doc/whatsnew/3.11.rst:2608
 msgid "Pending Removal in Python 3.12"
@@ -3800,19 +3865,16 @@ msgstr ""
 "<whatsnew311-c-api-pending-removal>`."
 
 #: ../Doc/whatsnew/3.11.rst:1894
-#, fuzzy
 msgid "The :mod:`!asynchat` module"
-msgstr "El módulo :mod:`asynchat`"
+msgstr "The :mod:`!asynchat` module"
 
 #: ../Doc/whatsnew/3.11.rst:1895
-#, fuzzy
 msgid "The :mod:`!asyncore` module"
-msgstr "El módulo :mod:`asyncore`"
+msgstr "The :mod:`!asyncore` module"
 
 #: ../Doc/whatsnew/3.11.rst:1896
-#, fuzzy
 msgid "The :ref:`entire distutils package <distutils-deprecated>`"
-msgstr "Todo el :ref:`paquete distutils <distutils-deprecated>`"
+msgstr "El :ref:`paquete distutils completo <distutils-deprecated>`"
 
 #: ../Doc/whatsnew/3.11.rst:1897
 msgid "The :mod:`!imp` module"
@@ -3903,9 +3965,8 @@ msgid ":class:`!pkgutil.ImpLoader`"
 msgstr ":class:`!pkgutil.ImpLoader`"
 
 #: ../Doc/whatsnew/3.11.rst:1919
-#, fuzzy
 msgid ":meth:`!pathlib.Path.link_to`"
-msgstr ":meth:`pathlib.Path.link_to`"
+msgstr ":meth:`!pathlib.Path.link_to`"
 
 #: ../Doc/whatsnew/3.11.rst:1920
 msgid ":func:`!sqlite3.enable_shared_cache`"
@@ -3916,9 +3977,8 @@ msgid ":func:`!sqlite3.OptimizedUnicode`"
 msgstr ":func:`!sqlite3.OptimizedUnicode`"
 
 #: ../Doc/whatsnew/3.11.rst:1922
-#, fuzzy
 msgid ":envvar:`!PYTHONTHREADDEBUG` environment variable"
-msgstr "variable de entorno :envvar:`PYTHONTHREADDEBUG`"
+msgstr ":envvar:`!PYTHONTHREADDEBUG` environment variable"
 
 #: ../Doc/whatsnew/3.11.rst:1923
 msgid "The following deprecated aliases in :mod:`unittest`:"
@@ -4143,15 +4203,14 @@ msgid "(Contributed by Victor Stinner in :issue:`45085`.)"
 msgstr "(Aportado por Victor Stinner en :issue:`45085`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1984
-#, fuzzy
 msgid ""
 "Removed the :mod:`!distutils` ``bdist_msi`` command deprecated in Python "
 "3.9. Use ``bdist_wheel`` (wheel packages) instead. (Contributed by Hugo van "
 "Kemenade in :issue:`45124`.)"
 msgstr ""
-"Se eliminó el comando :mod:`distutils` ``bdist_msi`` en desuso en Python "
-"3.9. Utilice ``bdist_wheel`` (paquetes de ruedas) en su lugar. (Aportado por "
-"Hugo van Kemenade en :issue:`45124`.)"
+"Se eliminó el comando ``bdist_msi`` de :mod:`!distutils`, obsoleto desde "
+"Python 3.9. Usa ``bdist_wheel`` (paquetes wheel) en su lugar. (Contribuido "
+"por Hugo van Kemenade en :issue:`45124`.)"
 
 #: ../Doc/whatsnew/3.11.rst:1988
 msgid ""
@@ -4231,15 +4290,14 @@ msgstr ""
 "(Aportado por Nikita Sobolev en :issue:`46483`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2024
-#, fuzzy
 msgid ""
 "Removed the :class:`!MailmanProxy` class in the :mod:`!smtpd` module, as it "
 "is unusable without the external :mod:`!mailman` package. (Contributed by "
 "Donghee Na in :issue:`35800`.)"
 msgstr ""
-"Se eliminó la clase :class:`!MailmanProxy` en el módulo :mod:`smtpd`, ya que "
-"no se puede utilizar sin el paquete externo :mod:`!mailman`. (Contribución "
-"de Donghee Na en :issue:`35800`.)"
+"Se eliminó la clase :class:`!MailmanProxy` del módulo :mod:`!smtpd`, ya que "
+"es inutilizable sin el paquete externo :mod:`!mailman`. (Contribuido por "
+"Donghee Na en :issue:`35800`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2028
 msgid ""
@@ -4260,7 +4318,6 @@ msgstr ""
 "desde Python 3.7. (Aportado por Inada Naoki en :issue:`23882`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2035
-#, fuzzy
 msgid ""
 "Removed the undocumented private :meth:`!float.__set_format__` method, "
 "previously known as :meth:`!float.__setformat__` in Python 3.7. Its "
@@ -4268,11 +4325,11 @@ msgid ""
 "mainly to be used in Python's test suite.\" (Contributed by Victor Stinner "
 "in :issue:`46852`.)"
 msgstr ""
-"Se eliminó el método :meth:`!float.__set_format__()` privado no documentado, "
-"anteriormente conocido como :meth:`!float.__setformat__()` en Python 3.7. Su "
-"cadena de documentación decía: \"Probablemente no desee utilizar esta "
-"función. Existe principalmente para ser utilizada en el conjunto de pruebas "
-"de Python\". (Aportado por Victor Stinner en :issue:`46852`.)"
+"Se eliminó el método privado no documentado :meth:`!float.__set_format__`, "
+"conocido anteriormente como :meth:`!float.__setformat__` en Python 3.7. Su "
+"docstring decía: \"Probablemente no quieras usar esta función. Existe "
+"principalmente para ser usada en el conjunto de pruebas de Python.\" "
+"(Contribuido por Victor Stinner en :issue:`46852`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2041
 msgid ""
@@ -4285,16 +4342,16 @@ msgstr ""
 "EXPERIMENTAL_ISOLATED_SUBINTERPRETERS` correspondiente) se han eliminado."
 
 #: ../Doc/whatsnew/3.11.rst:2045
-#, fuzzy
 msgid ""
 ":pypi:`Pynche` --- The Pythonically Natural Color and Hue Editor --- has "
 "been moved out of ``Tools/scripts`` and is `being developed independently "
 "<https://gitlab.com/warsaw/pynche/-/tree/main>`_ from the Python source tree."
 msgstr ""
-"`Pynche <https://pypi.org/project/pynche/>`_ --- El editor de tonos y "
-"colores naturales de Python --- se ha sacado de ``Tools/scripts`` y es "
-"`being developed independently <https://gitlab.com/warsaw/pynche/-/tree/"
-"main>`_ del árbol de fuentes de Python."
+":pypi:`Pynche` --- el editor de colores y tonos naturalmente pitónico (*The "
+"Pythonically Natural Color and Hue Editor*) --- se movió fuera de "
+"``Tools/scripts`` y `se está desarrollando de forma independiente "
+"<https://gitlab.com/warsaw/pynche/-/tree/main>`_ del árbol de código fuente "
+"de Python."
 
 #: ../Doc/whatsnew/3.11.rst:2055 ../Doc/whatsnew/3.11.rst:2277
 msgid "Porting to Python 3.11"
@@ -4478,13 +4535,13 @@ msgstr ""
 "por Victor Stinner en :issue:`46656`, :issue:`45440` y :issue:`46640`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2140
-#, fuzzy
 msgid ""
 "Support for `IEEE 754 <https://en.wikipedia.org/wiki/IEEE_754>`_ floating-"
 "point numbers. (Contributed by Victor Stinner in :issue:`46917`.)"
 msgstr ""
-"Compatibilidad con números de punto flotante `IEEE 754 <https://en.wikipedia."
-"org/wiki/IEEE_754>`_. (Aportado por Victor Stinner en :issue:`46917`.)"
+"Soporte para números de punto flotante `IEEE 754 "
+"<https://en.wikipedia.org/wiki/IEEE_754>`_. (Contribuido por Victor Stinner "
+"en :issue:`46917`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2144
 msgid ""
@@ -4547,16 +4604,16 @@ msgstr ""
 "`44340`)."
 
 #: ../Doc/whatsnew/3.11.rst:2170
-#, fuzzy
 msgid ""
 "Freelists for object structs can now be disabled. A new :program:`configure` "
 "option ``--without-freelists`` can be used to disable all freelists except "
 "empty tuple singleton. (Contributed by Christian Heimes in :issue:`45522`.)"
 msgstr ""
-"Ahora se pueden desactivar las listas libres para estructuras de objetos. Se "
-"puede utilizar una nueva opción :program:`configure`, :option:`--without-"
-"freelists`, para deshabilitar todas las listas libres excepto la tupla única "
-"vacía. (Aportado por Christian Heimes en :issue:`45522`.)"
+"Ahora se pueden deshabilitar las listas libres (*freelists*) de las "
+"estructuras de objetos. Se puede usar la nueva opción "
+"``--without-freelists`` de :program:`configure` para deshabilitar todas las "
+"listas libres excepto el singleton de la tupla vacía. (Contribuido por "
+"Christian Heimes en :issue:`45522`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2175
 msgid ""
@@ -4850,7 +4907,6 @@ msgstr ""
 "obtener más detalles sobre cómo usar este tipo de puntero de función."
 
 #: ../Doc/whatsnew/3.11.rst:2312
-#, fuzzy
 msgid ""
 ":c:func:`!PyCode_New` and :c:func:`!PyCode_NewWithPosOnlyArgs` now take an "
 "additional ``exception_table`` argument. Using these functions should be "
@@ -4858,11 +4914,11 @@ msgid ""
 "object using the compiler, then get a modified version with the ``replace`` "
 "method."
 msgstr ""
-":c:func:`PyCode_New` y :c:func:`PyCode_NewWithPosOnlyArgs` ahora toman un "
-"argumento ``exception_table`` adicional. Debe evitarse el uso de estas "
-"funciones, en la medida de lo posible. Para obtener un objeto de código "
-"personalizado: cree un objeto de código usando el compilador, luego obtenga "
-"una versión modificada con el método ``replace``."
+":c:func:`!PyCode_New` y :c:func:`!PyCode_NewWithPosOnlyArgs` ahora toman un "
+"argumento adicional ``exception_table``. Se debe evitar el uso de estas "
+"funciones, si es posible. Para obtener un objeto de código personalizado: "
+"crea un objeto de código usando el compilador y luego obtén una versión "
+"modificada con el método ``replace``."
 
 #: ../Doc/whatsnew/3.11.rst:2318
 msgid ""
@@ -4906,6 +4962,14 @@ msgid ""
 "    Py_TRASHCAN_SAFE_END\n"
 "}"
 msgstr ""
+"static void\n"
+"mytype_dealloc(mytype *p)\n"
+"{\n"
+"    PyObject_GC_UnTrack(p);\n"
+"    Py_TRASHCAN_SAFE_BEGIN(p);\n"
+"    ...\n"
+"    Py_TRASHCAN_SAFE_END\n"
+"}"
 
 #: ../Doc/whatsnew/3.11.rst:2341
 msgid "should migrate to the new macros as follows::"
@@ -4923,6 +4987,14 @@ msgid ""
 "    Py_TRASHCAN_END\n"
 "}"
 msgstr ""
+"static void\n"
+"mytype_dealloc(mytype *p)\n"
+"{\n"
+"    PyObject_GC_UnTrack(p);\n"
+"    Py_TRASHCAN_BEGIN(p, mytype_dealloc)\n"
+"    ...\n"
+"    Py_TRASHCAN_END\n"
+"}"
 
 #: ../Doc/whatsnew/3.11.rst:2352
 msgid ""
@@ -4952,6 +5024,13 @@ msgid ""
 "#  define CPy_TRASHCAN_END(op) Py_TRASHCAN_SAFE_END(op)\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX >= 0x03080000\n"
+"#  define CPy_TRASHCAN_BEGIN(op, dealloc) Py_TRASHCAN_BEGIN(op, dealloc)\n"
+"#  define CPy_TRASHCAN_END(op) Py_TRASHCAN_END\n"
+"#else\n"
+"#  define CPy_TRASHCAN_BEGIN(op, dealloc) Py_TRASHCAN_SAFE_BEGIN(op)\n"
+"#  define CPy_TRASHCAN_END(op) Py_TRASHCAN_SAFE_END(op)\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2367
 msgid ""
@@ -4999,6 +5078,11 @@ msgid ""
 "#define Py_SET_TYPE(ob, type) _Py_SET_TYPE((PyObject*)(ob), type)\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX < 0x030900A4 && !defined(Py_SET_TYPE)\n"
+"static inline void _Py_SET_TYPE(PyObject *ob, PyTypeObject *type)\n"
+"{ ob->ob_type = type; }\n"
+"#define Py_SET_TYPE(ob, type) _Py_SET_TYPE((PyObject*)(ob), type)\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2389 ../Doc/whatsnew/3.11.rst:2403
 msgid "(Contributed by Victor Stinner in :issue:`39573`.)"
@@ -5026,6 +5110,11 @@ msgid ""
 "#define Py_SET_SIZE(ob, size) _Py_SET_SIZE((PyVarObject*)(ob), size)\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX < 0x030900A4 && !defined(Py_SET_SIZE)\n"
+"static inline void _Py_SET_SIZE(PyVarObject *ob, Py_ssize_t size)\n"
+"{ ob->ob_size = size; }\n"
+"#define Py_SET_SIZE(ob, size) _Py_SET_SIZE((PyVarObject*)(ob), size)\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2405
 msgid ""
@@ -5061,17 +5150,16 @@ msgstr ""
 "(Aportado por Victor Stinner en :issue:`35134`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2419
-#, fuzzy
 msgid ""
 "The :c:func:`!PyUnicode_CHECK_INTERNED` macro has been excluded from the "
 "limited C API. It was never usable there, because it used internal "
 "structures which are not available in the limited C API. (Contributed by "
 "Victor Stinner in :issue:`46007`.)"
 msgstr ""
-"La macro :c:func:`PyUnicode_CHECK_INTERNED` se ha excluido de la API de C "
-"limitada. Nunca se pudo usar allí, porque usaba estructuras internas que no "
-"están disponibles en la API de C limitada. (Aportado por Victor Stinner en :"
-"issue:`46007`.)"
+"La macro :c:func:`!PyUnicode_CHECK_INTERNED` se excluyó de la API C "
+"limitada. Nunca fue utilizable allí, porque usaba estructuras internas que "
+"no están disponibles en la API C limitada. (Contribuido por Victor Stinner "
+"en :issue:`46007`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2424
 msgid ""
@@ -5235,7 +5323,6 @@ msgid "``f_valuestack``: removed."
 msgstr "``f_valuestack``: eliminado."
 
 #: ../Doc/whatsnew/3.11.rst:2474
-#, fuzzy
 msgid ""
 "The Python frame object is now created lazily. A side effect is that the :"
 "attr:`~frame.f_back` member must not be accessed directly, since its value "
@@ -5243,12 +5330,11 @@ msgid ""
 "called instead."
 msgstr ""
 "El objeto marco de Python ahora se crea de forma perezosa. Un efecto "
-"secundario es que no se debe acceder directamente al miembro ``f_back``, ya "
-"que su valor ahora también se calcula de forma diferida. En su lugar, se "
-"debe llamar a la función :c:func:`PyFrame_GetBack`."
+"secundario es que no se debe acceder directamente al miembro "
+":attr:`~frame.f_back`, ya que su valor ahora también se calcula de forma "
+"perezosa. En su lugar, se debe llamar a la función :c:func:`PyFrame_GetBack`."
 
 #: ../Doc/whatsnew/3.11.rst:2480
-#, fuzzy
 msgid ""
 "Debuggers that accessed the :attr:`~frame.f_locals` directly *must* call :c:"
 "func:`PyFrame_GetLocals` instead. They no longer need to call :c:func:`!"
@@ -5256,11 +5342,12 @@ msgid ""
 "they should not call those functions. The necessary updating of the frame is "
 "now managed by the virtual machine."
 msgstr ""
-"Los depuradores que accedieron a ``f_locals`` directamente *must* llaman a :"
-"c:func:`PyFrame_GetLocals` en su lugar. Ya no necesitan llamar a :c:func:"
-"`PyFrame_FastToLocalsWithError` o :c:func:`PyFrame_LocalsToFast`, de hecho, "
-"no deberían llamar a esas funciones. La actualización necesaria del marco "
-"ahora es administrada por la máquina virtual."
+"Los depuradores que accedían directamente a :attr:`~frame.f_locals` *deben* "
+"llamar a :c:func:`PyFrame_GetLocals` en su lugar. Ya no necesitan llamar a "
+":c:func:`!PyFrame_FastToLocalsWithError` ni a "
+":c:func:`!PyFrame_LocalsToFast`; de hecho, no deberían llamar a esas "
+"funciones. La actualización necesaria del marco ahora la gestiona la máquina "
+"virtual."
 
 #: ../Doc/whatsnew/3.11.rst:2486
 msgid "Code defining ``PyFrame_GetCode()`` on Python 3.8 and older::"
@@ -5277,6 +5364,13 @@ msgid ""
 "}\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX < 0x030900B1\n"
+"static inline PyCodeObject* PyFrame_GetCode(PyFrameObject *frame)\n"
+"{\n"
+"    Py_INCREF(frame->f_code);\n"
+"    return frame->f_code;\n"
+"}\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2496
 msgid "Code defining ``PyFrame_GetBack()`` on Python 3.8 and older::"
@@ -5293,6 +5387,13 @@ msgid ""
 "}\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX < 0x030900B1\n"
+"static inline PyFrameObject* PyFrame_GetBack(PyFrameObject *frame)\n"
+"{\n"
+"    Py_XINCREF(frame->f_back);\n"
+"    return frame->f_back;\n"
+"}\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2506
 msgid ""
@@ -5355,6 +5456,13 @@ msgid ""
 "}\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX < 0x030900B1\n"
+"static inline PyFrameObject* PyThreadState_GetFrame(PyThreadState *tstate)\n"
+"{\n"
+"    Py_XINCREF(tstate->frame);\n"
+"    return tstate->frame;\n"
+"}\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2533
 msgid ""
@@ -5390,6 +5498,29 @@ msgid ""
 "}\n"
 "#endif"
 msgstr ""
+"#if PY_VERSION_HEX < 0x030B00A2\n"
+"static inline void PyThreadState_EnterTracing(PyThreadState *tstate)\n"
+"{\n"
+"    tstate->tracing++;\n"
+"#if PY_VERSION_HEX >= 0x030A00A1\n"
+"    tstate->cframe->use_tracing = 0;\n"
+"#else\n"
+"    tstate->use_tracing = 0;\n"
+"#endif\n"
+"}\n"
+"\n"
+"static inline void PyThreadState_LeaveTracing(PyThreadState *tstate)\n"
+"{\n"
+"    int use_tracing = (tstate->c_tracefunc != NULL || tstate->c_profilefunc "
+"!= NULL);\n"
+"    tstate->tracing--;\n"
+"#if PY_VERSION_HEX >= 0x030A00A1\n"
+"    tstate->cframe->use_tracing = use_tracing;\n"
+"#else\n"
+"    tstate->use_tracing = use_tracing;\n"
+"#endif\n"
+"}\n"
+"#endif"
 
 #: ../Doc/whatsnew/3.11.rst:2559
 msgid ""
@@ -5548,14 +5679,12 @@ msgid ":c:func:`!PyUnicode_GetSize`"
 msgstr ":c:func:`!PyUnicode_GetSize`"
 
 #: ../Doc/whatsnew/3.11.rst:2621
-#, fuzzy
 msgid ":c:func:`!PyUnicode_IS_COMPACT`"
-msgstr ":c:func:`PyUnicode_IS_COMPACT`"
+msgstr ":c:func:`!PyUnicode_IS_COMPACT`"
 
 #: ../Doc/whatsnew/3.11.rst:2622
-#, fuzzy
 msgid ":c:func:`!PyUnicode_IS_READY`"
-msgstr ":c:func:`PyUnicode_IS_READY`"
+msgstr ":c:func:`!PyUnicode_IS_READY`"
 
 #: ../Doc/whatsnew/3.11.rst:2623
 msgid ":c:func:`PyUnicode_READY`"
@@ -5685,15 +5814,14 @@ msgid "(Contributed by Victor Stinner in :issue:`45474`.)"
 msgstr "(Aportado por Victor Stinner en :issue:`45474`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2676
-#, fuzzy
 msgid ""
 "Exclude :c:func:`PyWeakref_GET_OBJECT` from the limited C API. It never "
 "worked since the :c:type:`!PyWeakReference` structure is opaque in the "
 "limited C API. (Contributed by Victor Stinner in :issue:`35134`.)"
 msgstr ""
-"Excluya :c:func:`PyWeakref_GET_OBJECT` de la API de C limitada. Nunca "
-"funcionó ya que la estructura :c:type:`PyWeakReference` es opaca en la API "
-"de C limitada. (Aportado por Victor Stinner en :issue:`35134`.)"
+"Se excluyó :c:func:`PyWeakref_GET_OBJECT` de la API C limitada. Nunca "
+"funcionó, ya que la estructura :c:type:`!PyWeakReference` es opaca en la API "
+"C limitada. (Contribuido por Victor Stinner en :issue:`35134`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2681
 msgid ""
@@ -5791,12 +5919,11 @@ msgstr ""
 
 #: ../Doc/whatsnew/3.11.rst:2719
 msgid "Notable changes in 3.11.4"
-msgstr ""
+msgstr "Cambios notables en 3.11.4"
 
 #: ../Doc/whatsnew/3.11.rst:2722
-#, fuzzy
 msgid "tarfile"
-msgstr "archivo temporal"
+msgstr "tarfile"
 
 #: ../Doc/whatsnew/3.11.rst:2724
 msgid ""
@@ -5808,16 +5935,25 @@ msgid ""
 "Python 3.14, the default will switch to ``'data'``. (Contributed by Petr "
 "Viktorin in :pep:`706`.)"
 msgstr ""
+"Los métodos de extracción de :mod:`tarfile` y :func:`shutil.unpack_archive` "
+"tienen un nuevo argumento *filter* que permite limitar características de "
+"tar que pueden ser sorprendentes o peligrosas, como crear archivos fuera del "
+"directorio de destino. Consulta :ref:`tarfile-extraction-filter` para más "
+"detalles. En Python 3.12, el uso sin el argumento *filter* mostrará un "
+":exc:`DeprecationWarning`. En Python 3.14, el valor por defecto cambiará a "
+"``'data'``. (Contribuido por Petr Viktorin en :pep:`706`.)"
 
 #: ../Doc/whatsnew/3.11.rst:2736
 msgid "Notable changes in 3.11.5"
-msgstr ""
+msgstr "Cambios notables en 3.11.5"
 
 #: ../Doc/whatsnew/3.11.rst:2739
 msgid "OpenSSL"
-msgstr ""
+msgstr "OpenSSL"
 
 #: ../Doc/whatsnew/3.11.rst:2741
 msgid ""
 "Windows builds and macOS installers from python.org now use OpenSSL 3.0."
 msgstr ""
+"Las compilaciones de Windows y los instaladores de macOS de python.org ahora "
+"usan OpenSSL 3.0."
