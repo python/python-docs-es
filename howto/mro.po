@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../Doc/howto/mro.rst:4
 msgid "The Python 2.3 Method Resolution Order"
-msgstr ""
+msgstr "El orden de resolución de métodos de Python 2.3"
 
 #: ../Doc/howto/mro.rst:8
 msgid ""
@@ -30,14 +30,18 @@ msgid ""
 "documentation. The Method Resolution Order discussed here was *introduced* "
 "in Python 2.3, but it is still used in later versions -- including Python 3."
 msgstr ""
+"Este es un documento histórico, incluido como apéndice de la documentación "
+"oficial. El orden de resolución de métodos que se discute aquí fue "
+"*introducido* en Python 2.3, pero todavía se usa en versiones posteriores, "
+"incluido Python 3."
 
 #: ../Doc/howto/mro.rst:13
 msgid "By `Michele Simionato <https://www.phyast.pitt.edu/~micheles/>`__."
-msgstr ""
+msgstr "Por `Michele Simionato <https://www.phyast.pitt.edu/~micheles/>`__."
 
 #: ../Doc/howto/mro.rst
 msgid "Abstract"
-msgstr ""
+msgstr "Resumen"
 
 #: ../Doc/howto/mro.rst:17
 msgid ""
@@ -47,10 +51,15 @@ msgid ""
 "not aware of other publicly available documents with the same scope, "
 "therefore it should be useful.*"
 msgstr ""
+"*Este documento está dirigido a programadores de Python que quieran entender "
+"el orden de resolución de métodos C3 usado en Python 2.3. Aunque no está "
+"pensado para principiantes, es bastante pedagógico y contiene muchos "
+"ejemplos resueltos. No tengo conocimiento de otros documentos disponibles "
+"públicamente con el mismo alcance, por lo que debería ser útil.*"
 
 #: ../Doc/howto/mro.rst:23
 msgid "Disclaimer:"
-msgstr ""
+msgstr "Descargo de responsabilidad:"
 
 #: ../Doc/howto/mro.rst:25
 msgid ""
@@ -59,10 +68,14 @@ msgid ""
 "follows* should *be correct, but I don't give any warranty.  Use it at your "
 "own risk and peril!*"
 msgstr ""
+"*Dono este documento a la Python Software Foundation, bajo la licencia de "
+"Python 2.3. Como es habitual en estas circunstancias, advierto al lector que "
+"lo que sigue* debería *ser correcto, pero no doy ninguna garantía. ¡Úsalo "
+"bajo tu propio riesgo y peligro!*"
 
 #: ../Doc/howto/mro.rst:30
 msgid "Acknowledgments:"
-msgstr ""
+msgstr "Agradecimientos:"
 
 #: ../Doc/howto/mro.rst:32
 msgid ""
@@ -73,14 +86,20 @@ msgid ""
 "Rossum who enthusiastically added this document to the official Python 2.3 "
 "home-page.*"
 msgstr ""
+"*A todas las personas de la lista de correo de Python que me enviaron su "
+"apoyo. A Paul Foley, quien señaló varias imprecisiones y me hizo añadir la "
+"parte sobre el orden de precedencia local. A David Goodger por su ayuda con "
+"el formato en reStructuredText. A David Mertz por su ayuda con la edición. Y "
+"finalmente a Guido van Rossum, quien añadió con entusiasmo este documento a "
+"la página oficial de Python 2.3.*"
 
 #: ../Doc/howto/mro.rst:40
 msgid "The beginning"
-msgstr ""
+msgstr "El comienzo"
 
 #: ../Doc/howto/mro.rst:42
 msgid "*Felix qui potuit rerum cognoscere causas* -- Virgilius"
-msgstr ""
+msgstr "*Felix qui potuit rerum cognoscere causas* -- Virgilio"
 
 #: ../Doc/howto/mro.rst:44
 msgid ""
@@ -94,6 +113,15 @@ msgid ""
 "readable discussion of the C3 algorithm for Pythonistas who want to "
 "understand the reasons for the change."
 msgstr ""
+"Todo comenzó con un mensaje de Samuele Pedroni en la lista de correo de "
+"desarrollo de Python [#]_. En su mensaje, Samuele mostró que el orden de "
+"resolución de métodos de Python 2.2 no es monótono y propuso reemplazarlo "
+"por el orden de resolución de métodos C3. Guido estuvo de acuerdo con sus "
+"argumentos y por eso ahora Python 2.3 usa C3. El método C3 en sí no tiene "
+"nada que ver con Python, ya que fue inventado por gente que trabajaba en "
+"Dylan y está descrito en un artículo pensado para programadores de Lisp "
+"[#]_. Este documento ofrece una discusión (con suerte) legible del algoritmo "
+"C3 para pythonistas que quieran entender las razones del cambio."
 
 #: ../Doc/howto/mro.rst:55
 msgid ""
@@ -106,10 +134,19 @@ msgid ""
 "differs from the Python 2.2 method resolution order are so rare that no real "
 "breaking of code is expected.  Therefore:"
 msgstr ""
+"En primer lugar, permíteme señalar que lo que voy a decir solo se aplica a "
+"las *clases de nuevo estilo* introducidas en Python 2.2: las *clases "
+"clásicas* mantienen su antiguo orden de resolución de métodos, primero en "
+"profundidad y luego de izquierda a derecha. Por lo tanto, no se rompe el "
+"código antiguo con las clases clásicas; e incluso si en principio podría "
+"romperse código con clases de nuevo estilo de Python 2.2, en la práctica los "
+"casos en que el orden de resolución C3 difiere del orden de resolución de "
+"métodos de Python 2.2 son tan raros que no se espera que se rompa código "
+"real. Por lo tanto:"
 
 #: ../Doc/howto/mro.rst:64
 msgid "*Don't be scared!*"
-msgstr ""
+msgstr "*¡No te asustes!*"
 
 #: ../Doc/howto/mro.rst:66
 msgid ""
@@ -119,10 +156,16 @@ msgid ""
 "know how multiple inheritance works, then this paper is for you.  The good "
 "news is that things are not as complicated as you might expect."
 msgstr ""
+"Además, a menos que hagas un uso intensivo de la herencia múltiple y tengas "
+"jerarquías no triviales, no necesitas entender el algoritmo C3 y puedes "
+"saltarte este documento sin problemas. Por otro lado, si realmente quieres "
+"saber cómo funciona la herencia múltiple, entonces este documento es para "
+"ti. La buena noticia es que las cosas no son tan complicadas como podrías "
+"esperar."
 
 #: ../Doc/howto/mro.rst:73
 msgid "Let me begin with some basic definitions."
-msgstr ""
+msgstr "Permíteme comenzar con algunas definiciones básicas."
 
 #: ../Doc/howto/mro.rst:75
 msgid ""
@@ -130,6 +173,9 @@ msgid ""
 "trivial task to specify the order in which methods are overridden, i.e. to "
 "specify the order of the ancestors of C."
 msgstr ""
+"Dada una clase C en una jerarquía de herencia múltiple complicada, "
+"especificar el orden en que se sobrescriben los métodos, es decir, el orden "
+"de los ancestros de C, es una tarea no trivial."
 
 #: ../Doc/howto/mro.rst:79
 msgid ""
@@ -137,6 +183,9 @@ msgid ""
 "from the nearest ancestor to the furthest, is called the class precedence "
 "list or the *linearization* of C."
 msgstr ""
+"La lista de los ancestros de una clase C, incluida la propia clase, ordenada "
+"desde el ancestro más cercano hasta el más lejano, se llama la lista de "
+"precedencia de clases o la *linearización* de C."
 
 #: ../Doc/howto/mro.rst:83
 msgid ""
@@ -144,6 +193,10 @@ msgid ""
 "linearization.  In the Python literature, the idiom \"the MRO of C\" is also "
 "used as a synonymous for the linearization of the class C."
 msgstr ""
+"El *orden de resolución de métodos* (MRO, por las siglas de *Method "
+"Resolution Order*) es el conjunto de reglas que construyen la linearización. "
+"En la literatura de Python, la expresión «el MRO de C» también se usa como "
+"sinónimo de la linearización de la clase C."
 
 #: ../Doc/howto/mro.rst:88
 msgid ""
@@ -154,6 +207,12 @@ msgid ""
 "it is more difficult to construct a linearization that respects *local "
 "precedence ordering* and *monotonicity*."
 msgstr ""
+"Por ejemplo, en el caso de una jerarquía de herencia simple, si C es una "
+"subclase de C1 y C1 es una subclase de C2, entonces la linearización de C es "
+"simplemente la lista [C, C1, C2]. Sin embargo, con jerarquías de herencia "
+"múltiple, la construcción de la linearización es más engorrosa, ya que es "
+"más difícil construir una linearización que respete el *orden de precedencia "
+"local* y la *monotonía*."
 
 #: ../Doc/howto/mro.rst:96
 msgid ""
@@ -165,6 +224,13 @@ msgid ""
 "potentially introducing very subtle bugs.  Examples where this happens will "
 "be shown later."
 msgstr ""
+"Discutiré el orden de precedencia local más adelante, pero puedo dar aquí la "
+"definición de monotonía. Un MRO es monótono cuando se cumple lo siguiente: "
+"*si C1 precede a C2 en la linearización de C, entonces C1 precede a C2 en la "
+"linearización de cualquier subclase de C*. De lo contrario, la inocua "
+"operación de derivar una nueva clase podría cambiar el orden de resolución "
+"de los métodos, introduciendo potencialmente errores muy sutiles. Más "
+"adelante se mostrarán ejemplos en los que esto ocurre."
 
 #: ../Doc/howto/mro.rst:104
 msgid ""
@@ -172,10 +238,13 @@ msgid ""
 "hierarchies, where it is not possible to derive a class such that its "
 "linearization respects all the desired properties."
 msgstr ""
+"No todas las clases admiten una linearización. Hay casos, en jerarquías "
+"complicadas, en los que no es posible derivar una clase de modo que su "
+"linearización respete todas las propiedades deseadas."
 
 #: ../Doc/howto/mro.rst:108
 msgid "Here I give an example of this situation. Consider the hierarchy"
-msgstr ""
+msgstr "Aquí doy un ejemplo de esta situación. Considera la jerarquía"
 
 #: ../Doc/howto/mro.rst:116
 msgid ""
@@ -183,6 +252,9 @@ msgid ""
 "denoted with O the ``object`` class, which is the beginning of any hierarchy "
 "for new style classes:"
 msgstr ""
+"que puede representarse con el siguiente grafo de herencia, donde he "
+"denotado con O la clase ``object``, que es el comienzo de cualquier "
+"jerarquía de clases de nuevo estilo:"
 
 #: ../Doc/howto/mro.rst:120
 msgid ""
@@ -197,6 +269,16 @@ msgid ""
 "   \\   /\n"
 "     ?"
 msgstr ""
+" -----------\n"
+"|           |\n"
+"|    O      |\n"
+"|  /   \\    |\n"
+" - X    Y  /\n"
+"   |  / | /\n"
+"   | /  |/\n"
+"   A    B\n"
+"   \\   /\n"
+"     ?"
 
 #: ../Doc/howto/mro.rst:133
 msgid ""
@@ -204,6 +286,9 @@ msgid ""
 "X precedes Y in A, but Y precedes X in B, therefore the method resolution "
 "order would be ambiguous in C."
 msgstr ""
+"En este caso no es posible derivar una nueva clase C a partir de A y B, ya "
+"que X precede a Y en A, pero Y precede a X en B, por lo que el orden de "
+"resolución de métodos sería ambiguo en C."
 
 #: ../Doc/howto/mro.rst:137
 msgid ""
@@ -212,56 +297,62 @@ msgid ""
 "hierarchies.  Python 2.2 instead does not raise an exception, but chooses an "
 "*ad hoc* ordering (CABXYO in this case)."
 msgstr ""
+"Python 2.3 lanza una excepción en esta situación (TypeError: MRO conflict "
+"among bases Y, X), lo que impide al programador ingenuo crear jerarquías "
+"ambiguas. Python 2.2, en cambio, no lanza una excepción, sino que elige un "
+"orden *ad hoc* (CABXYO en este caso)."
 
 #: ../Doc/howto/mro.rst:143
 msgid "The C3 Method Resolution Order"
-msgstr ""
+msgstr "El orden de resolución de métodos C3"
 
 #: ../Doc/howto/mro.rst:145
 msgid ""
 "Let me introduce a few simple notations which will be useful for the "
 "following discussion.  I will use the shortcut notation::"
 msgstr ""
+"Permíteme introducir algunas notaciones sencillas que serán útiles para la "
+"discusión siguiente. Usaré la notación abreviada::"
 
 #: ../Doc/howto/mro.rst:148
 msgid "C1 C2 ... CN"
-msgstr ""
+msgstr "C1 C2 ... CN"
 
 #: ../Doc/howto/mro.rst:150
 msgid "to indicate the list of classes [C1, C2, ... , CN]."
-msgstr ""
+msgstr "para indicar la lista de clases [C1, C2, ... , CN]."
 
 #: ../Doc/howto/mro.rst:152
 msgid "The *head* of the list is its first element::"
-msgstr ""
+msgstr "La *cabeza* de la lista es su primer elemento::"
 
 #: ../Doc/howto/mro.rst:154
 msgid "head = C1"
-msgstr ""
+msgstr "head = C1"
 
 #: ../Doc/howto/mro.rst:156
 msgid "whereas the *tail* is the rest of the list::"
-msgstr ""
+msgstr "mientras que la *cola* es el resto de la lista::"
 
 #: ../Doc/howto/mro.rst:158
 msgid "tail = C2 ... CN."
-msgstr ""
+msgstr "tail = C2 ... CN."
 
 #: ../Doc/howto/mro.rst:160
 msgid "I shall also use the notation::"
-msgstr ""
+msgstr "También usaré la notación::"
 
 #: ../Doc/howto/mro.rst:162
 msgid "C + (C1 C2 ... CN) = C C1 C2 ... CN"
-msgstr ""
+msgstr "C + (C1 C2 ... CN) = C C1 C2 ... CN"
 
 #: ../Doc/howto/mro.rst:164
 msgid "to denote the sum of the lists [C] + [C1, C2, ... ,CN]."
-msgstr ""
+msgstr "para denotar la suma de las listas [C] + [C1, C2, ... ,CN]."
 
 #: ../Doc/howto/mro.rst:166
 msgid "Now I can explain how the MRO works in Python 2.3."
-msgstr ""
+msgstr "Ahora puedo explicar cómo funciona el MRO en Python 2.3."
 
 #: ../Doc/howto/mro.rst:168
 msgid ""
@@ -269,36 +360,45 @@ msgid ""
 "from the base classes B1, B2, ...  , BN.  We want to compute the "
 "linearization L[C] of the class C. The rule is the following:"
 msgstr ""
+"Considera una clase C en una jerarquía de herencia múltiple, donde C hereda "
+"de las clases base B1, B2, ..., BN. Queremos calcular la linearización L[C] "
+"de la clase C. La regla es la siguiente:"
 
 #: ../Doc/howto/mro.rst:173
 msgid ""
 "*the linearization of C is the sum of C plus the merge of the linearizations "
 "of the parents and the list of the parents.*"
 msgstr ""
+"*la linearización de C es la suma de C más la mezcla de las linearizaciones "
+"de los padres y la lista de los padres.*"
 
 #: ../Doc/howto/mro.rst:176
 msgid "In symbolic notation::"
-msgstr ""
+msgstr "En notación simbólica::"
 
 #: ../Doc/howto/mro.rst:178
 msgid "L[C(B1 ... BN)] = C + merge(L[B1] ... L[BN], B1 ... BN)"
-msgstr ""
+msgstr "L[C(B1 ... BN)] = C + merge(L[B1] ... L[BN], B1 ... BN)"
 
 #: ../Doc/howto/mro.rst:180
 msgid ""
 "In particular, if C is the ``object`` class, which has no parents, the "
 "linearization is trivial::"
 msgstr ""
+"En particular, si C es la clase ``object``, que no tiene padres, la "
+"linearización es trivial::"
 
 #: ../Doc/howto/mro.rst:183
 msgid "L[object] = object."
-msgstr ""
+msgstr "L[object] = object."
 
 #: ../Doc/howto/mro.rst:185
 msgid ""
 "However, in general one has to compute the merge according to the following "
 "prescription:"
 msgstr ""
+"Sin embargo, en general hay que calcular la mezcla (*merge*) según la "
+"siguiente prescripción:"
 
 #: ../Doc/howto/mro.rst:188
 msgid ""
@@ -310,6 +410,14 @@ msgid ""
 "this case, it is impossible to construct the merge, Python 2.3 will refuse "
 "to create the class C and will raise an exception.*"
 msgstr ""
+"*toma la cabeza de la primera lista, es decir, L[B1][0]; si esta cabeza no "
+"está en la cola de ninguna de las otras listas, entonces agrégala a la "
+"linearización de C y elimínala de las listas de la mezcla; en caso "
+"contrario, mira la cabeza de la siguiente lista y tómala, si es una buena "
+"cabeza. Luego repite la operación hasta que se hayan eliminado todas las "
+"clases o sea imposible encontrar buenas cabezas. En este caso, es imposible "
+"construir la mezcla: Python 2.3 se negará a crear la clase C y lanzará una "
+"excepción.*"
 
 #: ../Doc/howto/mro.rst:197
 msgid ""
@@ -318,34 +426,42 @@ msgid ""
 "preserved (as in the example of serious order disagreement discussed above) "
 "then the merge cannot be computed."
 msgstr ""
+"Esta prescripción asegura que la operación de mezcla *preserva* el orden, si "
+"el orden puede preservarse. Por otro lado, si el orden no puede preservarse "
+"(como en el ejemplo de desacuerdo grave de orden discutido arriba), entonces "
+"la mezcla no puede calcularse."
 
 #: ../Doc/howto/mro.rst:202
 msgid ""
 "The computation of the merge is trivial if C has only one parent (single "
 "inheritance); in this case::"
 msgstr ""
+"El cálculo de la mezcla es trivial si C tiene un solo padre (herencia "
+"simple); en este caso::"
 
 #: ../Doc/howto/mro.rst:205
 msgid "L[C(B)] = C + merge(L[B],B) = C + L[B]"
-msgstr ""
+msgstr "L[C(B)] = C + merge(L[B],B) = C + L[B]"
 
 #: ../Doc/howto/mro.rst:207
 msgid ""
 "However, in the case of multiple inheritance things are more cumbersome and "
 "I don't expect you can understand the rule without a couple of examples ;-)"
 msgstr ""
+"Sin embargo, en el caso de la herencia múltiple las cosas son más engorrosas "
+"y no espero que puedas entender la regla sin un par de ejemplos ;-)"
 
 #: ../Doc/howto/mro.rst:212
 msgid "Examples"
-msgstr ""
+msgstr "Ejemplos"
 
 #: ../Doc/howto/mro.rst:214
 msgid "First example. Consider the following hierarchy:"
-msgstr ""
+msgstr "Primer ejemplo. Considera la siguiente jerarquía:"
 
 #: ../Doc/howto/mro.rst:224
 msgid "In this case the inheritance graph can be drawn as:"
-msgstr ""
+msgstr "En este caso el grafo de herencia puede dibujarse como:"
 
 #: ../Doc/howto/mro.rst:226
 msgid ""
@@ -371,10 +487,31 @@ msgid ""
 "Level 0                 0 | A |                (more specialized)\n"
 "                           ---"
 msgstr ""
+"                          6\n"
+"                         ---\n"
+"Level 3                 | O |                  (more general)\n"
+"                      /  ---  \\\n"
+"                     /    |    \\                      |\n"
+"                    /     |     \\                     |\n"
+"                   /      |      \\                    |\n"
+"                  ---    ---    ---                   |\n"
+"Level 2        3 | D | 4| E |  | F | 5                |\n"
+"                  ---    ---    ---                   |\n"
+"                   \\  \\ _ /       |                   |\n"
+"                    \\    / \\ _    |                   |\n"
+"                     \\  /      \\  |                   |\n"
+"                      ---      ---                    |\n"
+"Level 1            1 | B |    | C | 2                 |\n"
+"                      ---      ---                    |\n"
+"                        \\      /                      |\n"
+"                         \\    /                      \\ /\n"
+"                           ---\n"
+"Level 0                 0 | A |                (more specialized)\n"
+"                           ---"
 
 #: ../Doc/howto/mro.rst:251
 msgid "The linearizations of O,D,E and F are trivial::"
-msgstr ""
+msgstr "Las linearizaciones de O, D, E y F son triviales::"
 
 #: ../Doc/howto/mro.rst:253
 msgid ""
@@ -383,14 +520,18 @@ msgid ""
 "L[E] = E O\n"
 "L[F] = F O"
 msgstr ""
+"L[O] = O\n"
+"L[D] = D O\n"
+"L[E] = E O\n"
+"L[F] = F O"
 
 #: ../Doc/howto/mro.rst:258
 msgid "The linearization of B can be computed as::"
-msgstr ""
+msgstr "La linearización de B puede calcularse como::"
 
 #: ../Doc/howto/mro.rst:260
 msgid "L[B] = B + merge(DO, EO, DE)"
-msgstr ""
+msgstr "L[B] = B + merge(DO, EO, DE)"
 
 #: ../Doc/howto/mro.rst:262
 msgid ""
@@ -400,14 +541,19 @@ msgid ""
 "the next sequence.  Then we see that E is a good head; we take it and we are "
 "reduced to compute ``merge(O,O)`` which gives O. Therefore::"
 msgstr ""
+"Vemos que D es una buena cabeza, por lo tanto la tomamos y nos queda "
+"calcular ``merge(O,EO,E)``. Ahora O no es una buena cabeza, ya que está en "
+"la cola de la secuencia EO. En este caso la regla dice que hay que saltar a "
+"la siguiente secuencia. Entonces vemos que E es una buena cabeza; la tomamos "
+"y nos queda calcular ``merge(O,O)``, que da O. Por lo tanto::"
 
 #: ../Doc/howto/mro.rst:268
 msgid "L[B] =  B D E O"
-msgstr ""
+msgstr "L[B] =  B D E O"
 
 #: ../Doc/howto/mro.rst:270
 msgid "Using the same procedure one finds::"
-msgstr ""
+msgstr "Usando el mismo procedimiento se encuentra::"
 
 #: ../Doc/howto/mro.rst:272
 msgid ""
@@ -416,10 +562,14 @@ msgid ""
 "     = C + D + F + merge(O,O)\n"
 "     = C D F O"
 msgstr ""
+"L[C] = C + merge(DO,FO,DF)\n"
+"     = C + D + merge(O,FO,F)\n"
+"     = C + D + F + merge(O,O)\n"
+"     = C D F O"
 
 #: ../Doc/howto/mro.rst:277
 msgid "Now we can compute::"
-msgstr ""
+msgstr "Ahora podemos calcular::"
 
 #: ../Doc/howto/mro.rst:279
 msgid ""
@@ -431,6 +581,13 @@ msgid ""
 "     = A + B + C + D + E + F + merge(O,O)\n"
 "     = A B C D E F O"
 msgstr ""
+"L[A] = A + merge(BDEO,CDFO,BC)\n"
+"     = A + B + merge(DEO,CDFO,C)\n"
+"     = A + B + C + merge(DEO,DFO)\n"
+"     = A + B + C + D + merge(EO,FO)\n"
+"     = A + B + C + D + E + merge(O,FO)\n"
+"     = A + B + C + D + E + F + merge(O,O)\n"
+"     = A B C D E F O"
 
 #: ../Doc/howto/mro.rst:287
 msgid ""
@@ -439,12 +596,18 @@ msgid ""
 "specialized classes) have higher precedence (see the inheritance graph).  "
 "However, this is not the general case."
 msgstr ""
+"En este ejemplo, la linearización está ordenada de forma bastante agradable "
+"según el nivel de herencia, en el sentido de que los niveles inferiores (es "
+"decir, las clases más especializadas) tienen mayor precedencia (véase el "
+"grafo de herencia). Sin embargo, este no es el caso general."
 
 #: ../Doc/howto/mro.rst:292
 msgid ""
 "I leave as an exercise for the reader to compute the linearization for my "
 "second example:"
 msgstr ""
+"Dejo como ejercicio al lector calcular la linearización de mi segundo "
+"ejemplo:"
 
 #: ../Doc/howto/mro.rst:303
 msgid ""
@@ -452,6 +615,9 @@ msgid ""
 "D); however even such a little modification completely changes the ordering "
 "of the hierarchy:"
 msgstr ""
+"La única diferencia con el ejemplo anterior es el cambio B(D,E) --> B(E,D); "
+"sin embargo, incluso una modificación tan pequeña cambia por completo el "
+"orden de la jerarquía:"
 
 #: ../Doc/howto/mro.rst:307
 msgid ""
@@ -477,6 +643,27 @@ msgid ""
 "Level 0                0 | A |\n"
 "                          ---"
 msgstr ""
+"                           6\n"
+"                          ---\n"
+"Level 3                  | O |\n"
+"                       /  ---  \\\n"
+"                      /    |    \\\n"
+"                     /     |     \\\n"
+"                    /      |      \\\n"
+"                  ---     ---    ---\n"
+"Level 2        2 | E | 4 | D |  | F | 5\n"
+"                  ---     ---    ---\n"
+"                   \\      / \\     /\n"
+"                    \\    /   \\   /\n"
+"                     \\  /     \\ /\n"
+"                      ---     ---\n"
+"Level 1            1 | B |   | C | 3\n"
+"                      ---     ---\n"
+"                       \\       /\n"
+"                        \\     /\n"
+"                          ---\n"
+"Level 0                0 | A |\n"
+"                          ---"
 
 #: ../Doc/howto/mro.rst:332
 msgid ""
@@ -484,6 +671,9 @@ msgid ""
 "precedes the class C, which is in the first level of the hierarchy, i.e. E "
 "is more specialized than C, even if it is in a higher level."
 msgstr ""
+"Observa que la clase E, que está en el segundo nivel de la jerarquía, "
+"precede a la clase C, que está en el primer nivel de la jerarquía, es decir, "
+"E es más especializada que C, aunque esté en un nivel superior."
 
 #: ../Doc/howto/mro.rst:336
 msgid ""
@@ -491,6 +681,9 @@ msgid ""
 "case it coincides with the Python 2.3 linearization.  It is enough to invoke "
 "the :meth:`~type.mro` method of class A:"
 msgstr ""
+"Un programador perezoso puede obtener el MRO directamente de Python 2.2, ya "
+"que en este caso coincide con la linearización de Python 2.3. Basta con "
+"invocar el método :meth:`~type.mro` de la clase A:"
 
 #: ../Doc/howto/mro.rst:345
 msgid ""
@@ -498,6 +691,9 @@ msgid ""
 "involving a serious order disagreement.  In this case, it is straightforward "
 "to compute the linearizations of O, X, Y, A and B:"
 msgstr ""
+"Por último, consideremos el ejemplo discutido en la primera sección, que "
+"involucra un desacuerdo grave de orden. En este caso, es directo calcular "
+"las linearizaciones de O, X, Y, A y B:"
 
 #: ../Doc/howto/mro.rst:349
 msgid ""
@@ -507,12 +703,19 @@ msgid ""
 "L[A] = A X Y O\n"
 "L[B] = B Y X O"
 msgstr ""
+"L[O] = 0\n"
+"L[X] = X O\n"
+"L[Y] = Y O\n"
+"L[A] = A X Y O\n"
+"L[B] = B Y X O"
 
 #: ../Doc/howto/mro.rst:357
 msgid ""
 "However, it is impossible to compute the linearization for a class C that "
 "inherits from A and B::"
 msgstr ""
+"Sin embargo, es imposible calcular la linearización de una clase C que "
+"herede de A y B::"
 
 #: ../Doc/howto/mro.rst:360
 msgid ""
@@ -520,6 +723,9 @@ msgid ""
 "     = C + A + merge(XYO, BYXO, B)\n"
 "     = C + A + B + merge(XYO, YXO)"
 msgstr ""
+"L[C] = C + merge(AXYO, BYXO, AB)\n"
+"     = C + A + merge(XYO, BYXO, B)\n"
+"     = C + A + B + merge(XYO, YXO)"
 
 #: ../Doc/howto/mro.rst:364
 msgid ""
@@ -528,10 +734,14 @@ msgid ""
 "and the C3 algorithm stops.  Python 2.3 raises an error and refuses to "
 "create the class C."
 msgstr ""
+"En este punto no podemos mezclar las listas XYO e YXO, ya que X está en la "
+"cola de YXO mientras que Y está en la cola de XYO: por lo tanto no hay "
+"buenas cabezas y el algoritmo C3 se detiene. Python 2.3 lanza un error y se "
+"niega a crear la clase C."
 
 #: ../Doc/howto/mro.rst:370
 msgid "Bad Method Resolution Orders"
-msgstr ""
+msgstr "Órdenes de resolución de métodos malos"
 
 #: ../Doc/howto/mro.rst:372
 msgid ""
@@ -540,16 +750,22 @@ msgid ""
 "both the MRO for classic classes and the MRO for new style classes in Python "
 "2.2 are bad."
 msgstr ""
+"Un MRO es *malo* cuando rompe propiedades tan fundamentales como el orden de "
+"precedencia local y la monotonía. En esta sección mostraré que tanto el MRO "
+"de las clases clásicas como el de las clases de nuevo estilo de Python 2.2 "
+"son malos."
 
 #: ../Doc/howto/mro.rst:377
 msgid ""
 "It is easier to start with the local precedence ordering.  Consider the "
 "following example:"
 msgstr ""
+"Es más fácil comenzar con el orden de precedencia local. Considera el "
+"siguiente ejemplo:"
 
 #: ../Doc/howto/mro.rst:384
 msgid "with inheritance diagram"
-msgstr ""
+msgstr "con el diagrama de herencia"
 
 #: ../Doc/howto/mro.rst:386
 msgid ""
@@ -563,6 +779,15 @@ msgid ""
 "\n"
 "      (buy eggs or spam ?)"
 msgstr ""
+"             O\n"
+"             |\n"
+"(buy spam)   F\n"
+"             | \\\n"
+"             | E   (buy eggs)\n"
+"             | /\n"
+"             G\n"
+"\n"
+"      (buy eggs or spam ?)"
 
 #: ../Doc/howto/mro.rst:399
 msgid ""
@@ -570,6 +795,9 @@ msgid ""
 "would expect the attribute *G.remember2buy* to be inherited by *F."
 "remember2buy* and not by *E.remember2buy*:  nevertheless Python 2.2 gives"
 msgstr ""
+"Vemos que la clase G hereda de F y E, con F *antes* que E: por lo tanto "
+"esperaríamos que el atributo *G.remember2buy* fuera heredado de "
+"*F.remember2buy* y no de *E.remember2buy*; sin embargo, Python 2.2 da"
 
 #: ../Doc/howto/mro.rst:407
 msgid ""
@@ -577,10 +805,13 @@ msgid ""
 "precedence list, i.e. the list of the parents of G, is not preserved in the "
 "Python 2.2 linearization of G::"
 msgstr ""
+"Esto es una ruptura del orden de precedencia local, ya que el orden en la "
+"lista de precedencia local, es decir, la lista de los padres de G, no se "
+"preserva en la linearización de G de Python 2.2::"
 
 #: ../Doc/howto/mro.rst:411
 msgid "L[G,P22]= G E F object   # F *follows* E"
-msgstr ""
+msgstr "L[G,P22]= G E F object   # F *follows* E"
 
 #: ../Doc/howto/mro.rst:413
 msgid ""
@@ -590,11 +821,17 @@ msgid ""
 "quite non-intuitive and error prone.  This is particularly true since it is "
 "a different from old style classes:"
 msgstr ""
+"Se podría argumentar que la razón por la que F sigue a E en la linearización "
+"de Python 2.2 es que F es menos especializada que E, ya que F es la "
+"superclase de E; sin embargo, la ruptura del orden de precedencia local es "
+"bastante poco intuitiva y propensa a errores. Esto es particularmente cierto "
+"porque es diferente de lo que ocurre con las clases de estilo antiguo:"
 
 #: ../Doc/howto/mro.rst:425
 msgid ""
 "In this case the MRO is GFEF and the local precedence ordering is preserved."
 msgstr ""
+"En este caso el MRO es GFEF y se preserva el orden de precedencia local."
 
 #: ../Doc/howto/mro.rst:428
 msgid ""
@@ -604,16 +841,23 @@ msgid ""
 "effectively stopping the programmer from generating ambiguous hierarchies.  "
 "The reason for that is that the C3 algorithm fails when the merge::"
 msgstr ""
+"Como regla general, deben evitarse jerarquías como la anterior, ya que no "
+"está claro si F debería sobrescribir a E o viceversa. Python 2.3 resuelve la "
+"ambigüedad lanzando una excepción en la creación de la clase G, lo que "
+"efectivamente impide que el programador genere jerarquías ambiguas. La razón "
+"es que el algoritmo C3 falla cuando la mezcla::"
 
 #: ../Doc/howto/mro.rst:435
 msgid "merge(FO,EFO,FE)"
-msgstr ""
+msgstr "merge(FO,EFO,FE)"
 
 #: ../Doc/howto/mro.rst:437
 msgid ""
 "cannot be computed, because F is in the tail of EFO and E is in the tail of "
 "FE."
 msgstr ""
+"no puede calcularse, porque F está en la cola de EFO y E está en la cola de "
+"FE."
 
 #: ../Doc/howto/mro.rst:440
 msgid ""
@@ -621,6 +865,9 @@ msgid ""
 "from E and F (the more specific first) and not from F and E; in this case "
 "the MRO is GEF without any doubt."
 msgstr ""
+"La verdadera solución es diseñar una jerarquía no ambigua, es decir, derivar "
+"G de E y F (la más específica primero) y no de F y E; en este caso el MRO es "
+"GEF sin ninguna duda."
 
 #: ../Doc/howto/mro.rst:444
 msgid ""
@@ -633,12 +880,22 @@ msgid ""
 "           G\n"
 "             (eggs, no doubt)"
 msgstr ""
+"           O\n"
+"           |\n"
+"           F (spam)\n"
+"         / |\n"
+"(eggs)   E |\n"
+"         \\ |\n"
+"           G\n"
+"             (eggs, no doubt)"
 
 #: ../Doc/howto/mro.rst:456
 msgid ""
 "Python 2.3 forces the programmer to write good hierarchies (or, at least, "
 "less error-prone ones)."
 msgstr ""
+"Python 2.3 obliga al programador a escribir buenas jerarquías (o, al menos, "
+"jerarquías menos propensas a errores)."
 
 #: ../Doc/howto/mro.rst:459
 msgid ""
@@ -646,29 +903,40 @@ msgid ""
 "enough to recognize obvious mistakes, as the duplication of classes in the "
 "list of parents:"
 msgstr ""
+"En una nota relacionada, señalo que el algoritmo de Python 2.3 es lo "
+"bastante inteligente como para reconocer errores evidentes, como la "
+"duplicación de clases en la lista de padres:"
 
 #: ../Doc/howto/mro.rst:469
 msgid ""
 "Python 2.2 (both for classic classes and new style classes) in this "
 "situation, would not raise any exception."
 msgstr ""
+"Python 2.2 (tanto para clases clásicas como para clases de nuevo estilo) no "
+"lanzaría ninguna excepción en esta situación."
 
 #: ../Doc/howto/mro.rst:472
 msgid ""
 "Finally, I would like to point out two lessons we have learned from this "
 "example:"
 msgstr ""
+"Por último, quisiera señalar dos lecciones que hemos aprendido de este "
+"ejemplo:"
 
 #: ../Doc/howto/mro.rst:475
 msgid ""
 "despite the name, the MRO determines the resolution order of attributes, not "
 "only of methods;"
 msgstr ""
+"a pesar del nombre, el MRO determina el orden de resolución de los "
+"atributos, no solo de los métodos;"
 
 #: ../Doc/howto/mro.rst:478
 msgid ""
 "the default food for Pythonistas is spam !  (but you already knew that ;-)"
 msgstr ""
+"¡la comida por defecto de los pythonistas es el spam! (pero eso ya lo sabías "
+";-)"
 
 #: ../Doc/howto/mro.rst:481
 msgid ""
@@ -676,12 +944,18 @@ msgid ""
 "the issue of monotonicity.  My goal is to show that neither the MRO for "
 "classic classes nor that for Python 2.2 new style classes is monotonic."
 msgstr ""
+"Tras discutir el problema del orden de precedencia local, consideremos ahora "
+"el problema de la monotonía. Mi objetivo es mostrar que ni el MRO de las "
+"clases clásicas ni el de las clases de nuevo estilo de Python 2.2 es "
+"monótono."
 
 #: ../Doc/howto/mro.rst:486
 msgid ""
 "To prove that the MRO for classic classes is non-monotonic is rather "
 "trivial, it is enough to look at the diamond diagram:"
 msgstr ""
+"Demostrar que el MRO de las clases clásicas no es monótono es bastante "
+"trivial; basta con mirar el diagrama de diamante:"
 
 #: ../Doc/howto/mro.rst:489
 msgid ""
@@ -693,26 +967,36 @@ msgid ""
 "  \\ /\n"
 "   D"
 msgstr ""
+"   C\n"
+"  / \\\n"
+" /   \\\n"
+"A     B\n"
+" \\   /\n"
+"  \\ /\n"
+"   D"
 
 #: ../Doc/howto/mro.rst:500
 msgid "One easily discerns the inconsistency::"
-msgstr ""
+msgstr "Se distingue fácilmente la inconsistencia::"
 
 #: ../Doc/howto/mro.rst:502
 msgid ""
 "L[B,P21] = B C        # B precedes C : B's methods win\n"
 "L[D,P21] = D A C B C  # B follows C  : C's methods win!"
 msgstr ""
+"L[B,P21] = B C        # B precedes C : B's methods win\n"
+"L[D,P21] = D A C B C  # B follows C  : C's methods win!"
 
 #: ../Doc/howto/mro.rst:505
 msgid ""
 "On the other hand, there are no problems with the Python 2.2 and 2.3 MROs, "
 "they give both::"
 msgstr ""
+"Por otro lado, no hay problemas con los MRO de Python 2.2 y 2.3; ambos dan::"
 
 #: ../Doc/howto/mro.rst:508
 msgid "L[D] = D A B C"
-msgstr ""
+msgstr "L[D] = D A B C"
 
 #: ../Doc/howto/mro.rst:510
 msgid ""
@@ -721,6 +1005,11 @@ msgid ""
 "all new style classes inherit from ``object``, therefore diamonds are "
 "unavoidable and inconsistencies shows up in every multiple inheritance graph."
 msgstr ""
+"Guido señala en su ensayo [#]_ que el MRO clásico no es tan malo en la "
+"práctica, ya que normalmente se pueden evitar los diamantes con las clases "
+"clásicas. Pero todas las clases de nuevo estilo heredan de ``object``, por "
+"lo que los diamantes son inevitables y las inconsistencias aparecen en todo "
+"grafo de herencia múltiple."
 
 #: ../Doc/howto/mro.rst:516
 msgid ""
@@ -728,6 +1017,9 @@ msgid ""
 "impossible.  The following example, originally provided by Samuele Pedroni, "
 "shows that the MRO of Python 2.2 is non-monotonic:"
 msgstr ""
+"El MRO de Python 2.2 hace difícil, pero no imposible, romper la monotonía. "
+"El siguiente ejemplo, proporcionado originalmente por Samuele Pedroni, "
+"muestra que el MRO de Python 2.2 no es monótono:"
 
 #: ../Doc/howto/mro.rst:530
 msgid ""
@@ -735,6 +1027,8 @@ msgid ""
 "verify these linearizations as an exercise and draw the inheritance "
 "diagram ;-) ::"
 msgstr ""
+"Estas son las linearizaciones según el MRO C3 (el lector debería verificar "
+"estas linearizaciones como ejercicio y dibujar el diagrama de herencia ;-) ::"
 
 #: ../Doc/howto/mro.rst:534
 msgid ""
@@ -748,16 +1042,27 @@ msgid ""
 "L[K3]= K3 D A O\n"
 "L[Z] = Z K1 K2 K3 D A B C E O"
 msgstr ""
+"L[A] = A O\n"
+"L[B] = B O\n"
+"L[C] = C O\n"
+"L[D] = D O\n"
+"L[E] = E O\n"
+"L[K1]= K1 A B C O\n"
+"L[K2]= K2 D B E O\n"
+"L[K3]= K3 D A O\n"
+"L[Z] = Z K1 K2 K3 D A B C E O"
 
 #: ../Doc/howto/mro.rst:544
 msgid ""
 "Python 2.2 gives exactly the same linearizations for A, B, C, D, E, K1, K2 "
 "and K3, but a different linearization for Z::"
 msgstr ""
+"Python 2.2 da exactamente las mismas linearizaciones para A, B, C, D, E, K1, "
+"K2 y K3, pero una linearización diferente para Z::"
 
 #: ../Doc/howto/mro.rst:547
 msgid "L[Z,P22] = Z K1 K3 A K2 D B C E O"
-msgstr ""
+msgstr "L[Z,P22] = Z K1 K3 A K2 D B C E O"
 
 #: ../Doc/howto/mro.rst:549
 msgid ""
@@ -771,10 +1076,20 @@ msgid ""
 "the linearization of Z K2 *follows* K3.  These problems explain why the 2.2 "
 "rule has been dismissed in favor of the C3 rule."
 msgstr ""
+"Está claro que esta linearización es *incorrecta*, ya que A viene antes que "
+"D, mientras que en la linearización de K3 A viene *después* de D. En otras "
+"palabras, en K3 los métodos derivados de D sobrescriben los métodos "
+"derivados de A, ¡pero en Z, que sigue siendo una subclase de K3, los métodos "
+"derivados de A sobrescriben los derivados de D! Esto es una violación de la "
+"monotonía. Además, la linearización de Z en Python 2.2 también es "
+"inconsistente con el orden de precedencia local, ya que la lista de "
+"precedencia local de la clase Z es [K1, K2, K3] (K2 precede a K3), mientras "
+"que en la linearización de Z K2 *sigue* a K3. Estos problemas explican por "
+"qué la regla de 2.2 fue descartada en favor de la regla C3."
 
 #: ../Doc/howto/mro.rst:561
 msgid "The end"
-msgstr ""
+msgstr "El final"
 
 #: ../Doc/howto/mro.rst:563
 msgid ""
@@ -789,6 +1104,16 @@ msgid ""
 "the last line to play with the various examples I have discussed in this "
 "paper.::"
 msgstr ""
+"Esta sección es para el lector impaciente, que se saltó todas las secciones "
+"anteriores y saltó inmediatamente al final. Esta sección también es para el "
+"programador perezoso, que no quiso ejercitar su cerebro. Finalmente, es para "
+"el programador con algo de soberbia, pues de otro modo no estaría leyendo un "
+"artículo sobre el orden de resolución de métodos C3 en jerarquías de "
+"herencia múltiple ;-) Estas tres virtudes tomadas en conjunto (y *no* por "
+"separado) merecen un premio: el premio es un breve script de Python 2.2 que "
+"te permite calcular el MRO de 2.3 sin riesgo para tu cerebro. Simplemente "
+"cambia la última línea para jugar con los distintos ejemplos que he "
+"discutido en este documento.::"
 
 #: ../Doc/howto/mro.rst:574
 #, python-format
@@ -876,30 +1201,116 @@ msgid ""
 "\n"
 "#</mro.py>"
 msgstr ""
+"#<mro.py>\n"
+"\n"
+"\"\"\"C3 algorithm by Samuele Pedroni (with readability enhanced by "
+"me).\"\"\"\n"
+"\n"
+"class __metaclass__(type):\n"
+"    \"All classes are metamagically modified to be nicely printed\"\n"
+"    __repr__ = lambda cls: cls.__name__\n"
+"\n"
+"class ex_2:\n"
+"    \"Serious order disagreement\" #From Guido\n"
+"    class O: pass\n"
+"    class X(O): pass\n"
+"    class Y(O): pass\n"
+"    class A(X,Y): pass\n"
+"    class B(Y,X): pass\n"
+"    try:\n"
+"        class Z(A,B): pass #creates Z(A,B) in Python 2.2\n"
+"    except TypeError:\n"
+"        pass # Z(A,B) cannot be created in Python 2.3\n"
+"\n"
+"class ex_5:\n"
+"    \"My first example\"\n"
+"    class O: pass\n"
+"    class F(O): pass\n"
+"    class E(O): pass\n"
+"    class D(O): pass\n"
+"    class C(D,F): pass\n"
+"    class B(D,E): pass\n"
+"    class A(B,C): pass\n"
+"\n"
+"class ex_6:\n"
+"    \"My second example\"\n"
+"    class O: pass\n"
+"    class F(O): pass\n"
+"    class E(O): pass\n"
+"    class D(O): pass\n"
+"    class C(D,F): pass\n"
+"    class B(E,D): pass\n"
+"    class A(B,C): pass\n"
+"\n"
+"class ex_9:\n"
+"    \"Difference between Python 2.2 MRO and C3\" #From Samuele\n"
+"    class O: pass\n"
+"    class A(O): pass\n"
+"    class B(O): pass\n"
+"    class C(O): pass\n"
+"    class D(O): pass\n"
+"    class E(O): pass\n"
+"    class K1(A,B,C): pass\n"
+"    class K2(D,B,E): pass\n"
+"    class K3(D,A): pass\n"
+"    class Z(K1,K2,K3): pass\n"
+"\n"
+"def merge(seqs):\n"
+"    print '\\n\\nCPL[%s]=%s' % (seqs[0][0],seqs),\n"
+"    res = []; i=0\n"
+"    while 1:\n"
+"      nonemptyseqs=[seq for seq in seqs if seq]\n"
+"      if not nonemptyseqs: return res\n"
+"      i+=1; print '\\n',i,'round: candidates...',\n"
+"      for seq in nonemptyseqs: # find merge candidates among seq heads\n"
+"          cand = seq[0]; print ' ',cand,\n"
+"          nothead=[s for s in nonemptyseqs if cand in s[1:]]\n"
+"          if nothead: cand=None #reject candidate\n"
+"          else: break\n"
+"      if not cand: raise \"Inconsistent hierarchy\"\n"
+"      res.append(cand)\n"
+"      for seq in nonemptyseqs: # remove cand\n"
+"          if seq[0] == cand: del seq[0]\n"
+"\n"
+"def mro(C):\n"
+"    \"Compute the class precedence list (mro) according to C3\"\n"
+"    return merge([[C]]+map(mro,C.__bases__)+[list(C.__bases__)])\n"
+"\n"
+"def print_mro(C):\n"
+"    print '\\nMRO[%s]=%s' % (C,mro(C))\n"
+"    print '\\nP22 MRO[%s]=%s' % (C,C.mro())\n"
+"\n"
+"print_mro(ex_9.Z)\n"
+"\n"
+"#</mro.py>"
 
 #: ../Doc/howto/mro.rst:656
 msgid "That's all folks,"
-msgstr ""
+msgstr "Eso es todo, amigos,"
 
 #: ../Doc/howto/mro.rst:658
 msgid "enjoy !"
-msgstr ""
+msgstr "¡disfruten!"
 
 #: ../Doc/howto/mro.rst:662
 msgid "Resources"
-msgstr ""
+msgstr "Recursos"
 
 #: ../Doc/howto/mro.rst:664
 msgid ""
 "The thread on python-dev started by Samuele Pedroni: https://mail.python.org/"
 "pipermail/python-dev/2002-October/029035.html"
 msgstr ""
+"El hilo en python-dev iniciado por Samuele Pedroni: "
+"https://mail.python.org/pipermail/python-dev/2002-October/029035.html"
 
 #: ../Doc/howto/mro.rst:667
 msgid ""
 "The paper *A Monotonic Superclass Linearization for Dylan*: https://doi."
 "org/10.1145/236337.236343"
 msgstr ""
+"El artículo *A Monotonic Superclass Linearization for Dylan*: "
+"https://doi.org/10.1145/236337.236343"
 
 #: ../Doc/howto/mro.rst:670
 msgid ""
@@ -907,3 +1318,5 @@ msgid ""
 "https://web.archive.org/web/20140210194412/http://www.python.org/download/"
 "releases/2.2.2/descrintro"
 msgstr ""
+"El ensayo de Guido van Rossum, *Unifying types and classes in Python 2.2*: "
+"https://web.archive.org/web/20140210194412/http://www.python.org/download/releases/2.2.2/descrintro"

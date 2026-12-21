@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../Doc/howto/free-threading-extensions.rst:7
 msgid "C API Extension Support for Free Threading"
-msgstr ""
+msgstr "Soporte de extensiones de la API C para hilos libres"
 
 #: ../Doc/howto/free-threading-extensions.rst:9
 msgid ""
@@ -31,10 +31,15 @@ msgid ""
 "term:`free threading`.  This document describes how to adapt C API "
 "extensions to support free threading."
 msgstr ""
+"A partir de la versión 3.13, CPython soporta la ejecución con el "
+":term:`bloqueo global del intérprete` (GIL) deshabilitado, en una "
+"configuración llamada :term:`hilos libres <free threading>`. Este documento "
+"describe cómo adaptar las extensiones de la API C para que soporten hilos "
+"libres."
 
 #: ../Doc/howto/free-threading-extensions.rst:16
 msgid "Identifying the Free-Threaded Build in C"
-msgstr ""
+msgstr "Identificar la compilación con hilos libres en C"
 
 #: ../Doc/howto/free-threading-extensions.rst:18
 msgid ""
@@ -43,6 +48,10 @@ msgid ""
 "defined. You can use it to enable code that only runs under the free-"
 "threaded build::"
 msgstr ""
+"La API C de CPython expone la macro ``Py_GIL_DISABLED``: en la compilación "
+"con hilos libres está definida como ``1``, y en la compilación normal no "
+"está definida. Puedes usarla para habilitar código que solo se ejecuta en la "
+"compilación con hilos libres::"
 
 #: ../Doc/howto/free-threading-extensions.rst:22
 msgid ""
@@ -50,6 +59,9 @@ msgid ""
 "/* code that only runs in the free-threaded build */\n"
 "#endif"
 msgstr ""
+"#ifdef Py_GIL_DISABLED\n"
+"/* code that only runs in the free-threaded build */\n"
+"#endif"
 
 #: ../Doc/howto/free-threading-extensions.rst:28
 msgid ""
@@ -58,10 +70,14 @@ msgid ""
 "can be used to determine whether the current running interpreter had the "
 "macro defined."
 msgstr ""
+"En Windows, esta macro no se define automáticamente, sino que debe "
+"especificarse al compilador durante la compilación. La función "
+":func:`sysconfig.get_config_var` puede usarse para determinar si el "
+"intérprete en ejecución tenía la macro definida."
 
 #: ../Doc/howto/free-threading-extensions.rst:35
 msgid "Module Initialization"
-msgstr ""
+msgstr "Inicialización de módulos"
 
 #: ../Doc/howto/free-threading-extensions.rst:37
 msgid ""
@@ -69,6 +85,10 @@ msgid ""
 "the GIL disabled; otherwise importing the extension will raise a warning and "
 "enable the GIL at runtime."
 msgstr ""
+"Los módulos de extensión deben indicar explícitamente que soportan la "
+"ejecución con el GIL deshabilitado; de lo contrario, al importar la "
+"extensión se lanzará una advertencia y se habilitará el GIL en tiempo de "
+"ejecución."
 
 #: ../Doc/howto/free-threading-extensions.rst:41
 msgid ""
@@ -76,10 +96,13 @@ msgid ""
 "with the GIL disabled depending on whether the extension uses multi-phase or "
 "single-phase initialization."
 msgstr ""
+"Hay dos formas de indicar que un módulo de extensión soporta la ejecución "
+"con el GIL deshabilitado, según si la extensión usa inicialización multifase "
+"o monofase."
 
 #: ../Doc/howto/free-threading-extensions.rst:46
 msgid "Multi-Phase Initialization"
-msgstr ""
+msgstr "Inicialización multifase"
 
 #: ../Doc/howto/free-threading-extensions.rst:48
 msgid ""
@@ -88,6 +111,11 @@ msgid ""
 "definition.  If your extension supports older versions of CPython, you "
 "should guard the slot with a :c:data:`PY_VERSION_HEX` check."
 msgstr ""
+"Las extensiones que usan inicialización multifase (es decir, "
+":c:func:`PyModuleDef_Init`) deben agregar un espacio (*slot*) "
+":c:data:`Py_mod_gil` en la definición del módulo. Si tu extensión soporta "
+"versiones anteriores de CPython, debes proteger el *slot* con una "
+"comprobación de :c:data:`PY_VERSION_HEX`."
 
 #: ../Doc/howto/free-threading-extensions.rst:55
 msgid ""
@@ -105,10 +133,23 @@ msgid ""
 "    ...\n"
 "};"
 msgstr ""
+"static struct PyModuleDef_Slot module_slots[] = {\n"
+"    ...\n"
+"#if PY_VERSION_HEX >= 0x030D0000\n"
+"    {Py_mod_gil, Py_MOD_GIL_NOT_USED},\n"
+"#endif\n"
+"    {0, NULL}\n"
+"};\n"
+"\n"
+"static struct PyModuleDef moduledef = {\n"
+"    PyModuleDef_HEAD_INIT,\n"
+"    .m_slots = module_slots,\n"
+"    ...\n"
+"};"
 
 #: ../Doc/howto/free-threading-extensions.rst:71
 msgid "Single-Phase Initialization"
-msgstr ""
+msgstr "Inicialización monofase"
 
 #: ../Doc/howto/free-threading-extensions.rst:73
 msgid ""
@@ -118,6 +159,12 @@ msgid ""
 "only defined in the free-threaded build, so you should guard the call with "
 "``#ifdef Py_GIL_DISABLED`` to avoid compilation errors in the regular build."
 msgstr ""
+"Las extensiones que usan inicialización monofase (es decir, "
+":c:func:`PyModule_Create`) deben llamar a :c:func:`PyUnstable_Module_SetGIL` "
+"para indicar que soportan la ejecución con el GIL deshabilitado. La función "
+"solo está definida en la compilación con hilos libres, por lo que debes "
+"proteger la llamada con ``#ifdef Py_GIL_DISABLED`` para evitar errores de "
+"compilación en la compilación normal."
 
 #: ../Doc/howto/free-threading-extensions.rst:81
 msgid ""
@@ -139,20 +186,42 @@ msgid ""
 "    return m;\n"
 "}"
 msgstr ""
+"static struct PyModuleDef moduledef = {\n"
+"    PyModuleDef_HEAD_INIT,\n"
+"    ...\n"
+"};\n"
+"\n"
+"PyMODINIT_FUNC\n"
+"PyInit_mymodule(void)\n"
+"{\n"
+"    PyObject *m = PyModule_Create(&moduledef);\n"
+"    if (m == NULL) {\n"
+"        return NULL;\n"
+"    }\n"
+"#ifdef Py_GIL_DISABLED\n"
+"    PyUnstable_Module_SetGIL(m, Py_MOD_GIL_NOT_USED);\n"
+"#endif\n"
+"    return m;\n"
+"}"
 
 #: ../Doc/howto/free-threading-extensions.rst:101
 msgid "General API Guidelines"
-msgstr ""
+msgstr "Pautas generales de la API"
 
 #: ../Doc/howto/free-threading-extensions.rst:103
 msgid "Most of the C API is thread-safe, but there are some exceptions."
 msgstr ""
+"La mayor parte de la API C es segura entre hilos (*thread-safe*), pero hay "
+"algunas excepciones."
 
 #: ../Doc/howto/free-threading-extensions.rst:105
 msgid ""
 "**Struct Fields**: Accessing fields in Python C API objects or structs "
 "directly is not thread-safe if the field may be concurrently modified."
 msgstr ""
+"**Campos de estructuras**: acceder directamente a campos de objetos o "
+"estructuras de la API C de Python no es seguro entre hilos si el campo puede "
+"ser modificado de forma concurrente."
 
 #: ../Doc/howto/free-threading-extensions.rst:107
 msgid ""
@@ -162,6 +231,12 @@ msgid ""
 "error checking or locking. These macros are not thread-safe if the container "
 "object may be modified concurrently."
 msgstr ""
+"**Macros**: las macros de acceso como :c:macro:`PyList_GET_ITEM`, "
+":c:macro:`PyList_SET_ITEM`, y macros como "
+":c:macro:`PySequence_Fast_GET_SIZE` que usan el objeto retornado por "
+":c:func:`PySequence_Fast` no realizan ninguna comprobación de errores ni "
+"bloqueo. Estas macros no son seguras entre hilos si el objeto contenedor "
+"puede ser modificado de forma concurrente."
 
 #: ../Doc/howto/free-threading-extensions.rst:113
 msgid ""
@@ -170,10 +245,15 @@ msgid ""
 "object is modified concurrently.  See the section on :ref:`borrowed "
 "references <borrowed-references>` for more information."
 msgstr ""
+"**Referencias prestadas**: las funciones de la API C que retornan "
+":term:`referencias prestadas <borrowed reference>` pueden no ser seguras "
+"entre hilos si el objeto contenedor se modifica de forma concurrente. "
+"Consulta la sección sobre :ref:`referencias prestadas <borrowed-references>` "
+"para más información."
 
 #: ../Doc/howto/free-threading-extensions.rst:120
 msgid "Container Thread Safety"
-msgstr ""
+msgstr "Seguridad de los contenedores entre hilos"
 
 #: ../Doc/howto/free-threading-extensions.rst:122
 msgid ""
@@ -182,10 +262,14 @@ msgid ""
 "For example, the :c:func:`PyList_Append` will lock the list before appending "
 "an item."
 msgstr ""
+"Los contenedores como :c:struct:`PyListObject`, :c:struct:`PyDictObject` y "
+":c:struct:`PySetObject` realizan bloqueos internos en la compilación con "
+"hilos libres. Por ejemplo, :c:func:`PyList_Append` bloqueará la lista antes "
+"de agregar un elemento."
 
 #: ../Doc/howto/free-threading-extensions.rst:130
 msgid "``PyDict_Next``"
-msgstr ""
+msgstr "``PyDict_Next``"
 
 #: ../Doc/howto/free-threading-extensions.rst:132
 msgid ""
@@ -194,6 +278,10 @@ msgid ""
 "the dictionary while iterating over it if the dictionary may be concurrently "
 "modified::"
 msgstr ""
+"Una excepción notable es :c:func:`PyDict_Next`, que no bloquea el "
+"diccionario. Debes usar :c:macro:`Py_BEGIN_CRITICAL_SECTION` para proteger "
+"el diccionario mientras iteras sobre él, si el diccionario puede ser "
+"modificado de forma concurrente::"
 
 #: ../Doc/howto/free-threading-extensions.rst:137
 #, python-brace-format
@@ -206,10 +294,17 @@ msgid ""
 "}\n"
 "Py_END_CRITICAL_SECTION();"
 msgstr ""
+"Py_BEGIN_CRITICAL_SECTION(dict);\n"
+"PyObject *key, *value;\n"
+"Py_ssize_t pos = 0;\n"
+"while (PyDict_Next(dict, &pos, &key, &value)) {\n"
+"    ...\n"
+"}\n"
+"Py_END_CRITICAL_SECTION();"
 
 #: ../Doc/howto/free-threading-extensions.rst:147
 msgid "Borrowed References"
-msgstr ""
+msgstr "Referencias prestadas"
 
 #: ../Doc/howto/free-threading-extensions.rst:151
 msgid ""
@@ -218,99 +313,106 @@ msgid ""
 "modified concurrently.  For example, it's not safe to use :c:func:"
 "`PyList_GetItem` if the list may be modified concurrently."
 msgstr ""
+"Algunas funciones de la API C retornan :term:`referencias prestadas "
+"<borrowed reference>`. Estas APIs no son seguras entre hilos si el objeto "
+"contenedor se modifica de forma concurrente. Por ejemplo, no es seguro usar "
+":c:func:`PyList_GetItem` si la lista puede ser modificada de forma "
+"concurrente."
 
 #: ../Doc/howto/free-threading-extensions.rst:156
 msgid ""
 "The following table lists some borrowed reference APIs and their "
 "replacements that return :term:`strong references <strong reference>`."
 msgstr ""
+"La siguiente tabla lista algunas APIs de referencias prestadas y sus "
+"reemplazos que retornan :term:`referencias fuertes <strong reference>`."
 
 #: ../Doc/howto/free-threading-extensions.rst:160
 msgid "Borrowed reference API"
-msgstr ""
+msgstr "API de referencia prestada"
 
 #: ../Doc/howto/free-threading-extensions.rst:160
 msgid "Strong reference API"
-msgstr ""
+msgstr "API de referencia fuerte"
 
 #: ../Doc/howto/free-threading-extensions.rst:162
 msgid ":c:func:`PyList_GetItem`"
-msgstr ""
+msgstr ":c:func:`PyList_GetItem`"
 
 #: ../Doc/howto/free-threading-extensions.rst:162
 #: ../Doc/howto/free-threading-extensions.rst:164
 msgid ":c:func:`PyList_GetItemRef`"
-msgstr ""
+msgstr ":c:func:`PyList_GetItemRef`"
 
 #: ../Doc/howto/free-threading-extensions.rst:164
 msgid ":c:func:`PyList_GET_ITEM`"
-msgstr ""
+msgstr ":c:func:`PyList_GET_ITEM`"
 
 #: ../Doc/howto/free-threading-extensions.rst:166
 msgid ":c:func:`PyDict_GetItem`"
-msgstr ""
+msgstr ":c:func:`PyDict_GetItem`"
 
 #: ../Doc/howto/free-threading-extensions.rst:166
 #: ../Doc/howto/free-threading-extensions.rst:168
 msgid ":c:func:`PyDict_GetItemRef`"
-msgstr ""
+msgstr ":c:func:`PyDict_GetItemRef`"
 
 #: ../Doc/howto/free-threading-extensions.rst:168
 msgid ":c:func:`PyDict_GetItemWithError`"
-msgstr ""
+msgstr ":c:func:`PyDict_GetItemWithError`"
 
 #: ../Doc/howto/free-threading-extensions.rst:170
 msgid ":c:func:`PyDict_GetItemString`"
-msgstr ""
+msgstr ":c:func:`PyDict_GetItemString`"
 
 #: ../Doc/howto/free-threading-extensions.rst:170
 msgid ":c:func:`PyDict_GetItemStringRef`"
-msgstr ""
+msgstr ":c:func:`PyDict_GetItemStringRef`"
 
 #: ../Doc/howto/free-threading-extensions.rst:172
 msgid ":c:func:`PyDict_SetDefault`"
-msgstr ""
+msgstr ":c:func:`PyDict_SetDefault`"
 
 #: ../Doc/howto/free-threading-extensions.rst:172
 msgid ":c:func:`PyDict_SetDefaultRef`"
-msgstr ""
+msgstr ":c:func:`PyDict_SetDefaultRef`"
 
 #: ../Doc/howto/free-threading-extensions.rst:174
 msgid ":c:func:`PyDict_Next`"
-msgstr ""
+msgstr ":c:func:`PyDict_Next`"
 
 #: ../Doc/howto/free-threading-extensions.rst:174
 msgid "none (see :ref:`PyDict_Next`)"
-msgstr ""
+msgstr "ninguna (consulta :ref:`PyDict_Next`)"
 
 #: ../Doc/howto/free-threading-extensions.rst:176
 msgid ":c:func:`PyWeakref_GetObject`"
-msgstr ""
+msgstr ":c:func:`PyWeakref_GetObject`"
 
 #: ../Doc/howto/free-threading-extensions.rst:176
 #: ../Doc/howto/free-threading-extensions.rst:178
 msgid ":c:func:`PyWeakref_GetRef`"
-msgstr ""
+msgstr ":c:func:`PyWeakref_GetRef`"
 
 #: ../Doc/howto/free-threading-extensions.rst:178
 msgid ":c:func:`PyWeakref_GET_OBJECT`"
-msgstr ""
+msgstr ":c:func:`PyWeakref_GET_OBJECT`"
 
 #: ../Doc/howto/free-threading-extensions.rst:180
 msgid ":c:func:`PyImport_AddModule`"
-msgstr ""
+msgstr ":c:func:`PyImport_AddModule`"
 
 #: ../Doc/howto/free-threading-extensions.rst:180
 msgid ":c:func:`PyImport_AddModuleRef`"
-msgstr ""
+msgstr ":c:func:`PyImport_AddModuleRef`"
 
 #: ../Doc/howto/free-threading-extensions.rst:182
 msgid ":c:func:`PyCell_GET`"
-msgstr ""
+msgstr ":c:func:`PyCell_GET`"
 
 #: ../Doc/howto/free-threading-extensions.rst:182
 msgid ":c:func:`PyCell_Get`"
-msgstr ""
+msgstr ":c:func:`PyCell_Get`"
 
 #: ../Doc/howto/free-threading-extensions.rst:185
 msgid ""
@@ -322,6 +424,14 @@ msgid ""
 "(not accessible by other threads), so using borrowed references in that "
 "context is safe."
 msgstr ""
+"No todas las APIs que retornan referencias prestadas son problemáticas. Por "
+"ejemplo, :c:func:`PyTuple_GetItem` es segura porque las tuplas son "
+"inmutables. De manera similar, no todos los usos de las APIs anteriores son "
+"problemáticos. Por ejemplo, :c:func:`PyDict_GetItem` se usa a menudo para "
+"analizar los diccionarios de argumentos con nombre en las llamadas a "
+"funciones; esos diccionarios de argumentos con nombre son efectivamente "
+"privados (no accesibles por otros hilos), por lo que usar referencias "
+"prestadas en ese contexto es seguro."
 
 #: ../Doc/howto/free-threading-extensions.rst:193
 msgid ""
@@ -329,10 +439,14 @@ msgid ""
 "`pythoncapi-compat <https://github.com/python/pythoncapi-compat>`_ package "
 "to provide implementations of these functions for older Python versions."
 msgstr ""
+"Algunas de estas funciones se agregaron en Python 3.13. Puedes usar el "
+"paquete `pythoncapi-compat <https://github.com/python/pythoncapi-compat>`_ "
+"para obtener implementaciones de estas funciones para versiones anteriores "
+"de Python."
 
 #: ../Doc/howto/free-threading-extensions.rst:201
 msgid "Memory Allocation APIs"
-msgstr ""
+msgstr "APIs de asignación de memoria"
 
 #: ../Doc/howto/free-threading-extensions.rst:203
 msgid ""
@@ -343,6 +457,13 @@ msgid ""
 "allocated using that domain.  This differs from the prior Python versions, "
 "where this was only a best practice and not a hard requirement."
 msgstr ""
+"La API C de gestión de memoria de Python ofrece funciones en tres "
+":ref:`dominios de asignación <allocator-domains>` distintos: \"raw\", "
+"\"mem\" y \"object\". Por seguridad entre hilos, la compilación con hilos "
+"libres requiere que solo se asignen objetos de Python usando el dominio de "
+"objetos, y que todos los objetos de Python se asignen usando ese dominio. "
+"Esto difiere de las versiones anteriores de Python, donde esto era solo una "
+"buena práctica y no un requisito estricto."
 
 #: ../Doc/howto/free-threading-extensions.rst:212
 msgid ""
@@ -350,28 +471,33 @@ msgid ""
 "that the allocated memory is used for Python objects. Use :c:func:"
 "`PyMem_Malloc` to allocate buffers instead of :c:func:`PyObject_Malloc`."
 msgstr ""
+"Busca usos de :c:func:`PyObject_Malloc` en tu extensión y comprueba que la "
+"memoria asignada se use para objetos de Python. Usa :c:func:`PyMem_Malloc` "
+"para asignar búferes en lugar de :c:func:`PyObject_Malloc`."
 
 #: ../Doc/howto/free-threading-extensions.rst:219
 msgid "Thread State and GIL APIs"
-msgstr ""
+msgstr "APIs de estado de hilo y GIL"
 
 #: ../Doc/howto/free-threading-extensions.rst:221
 msgid ""
 "Python provides a set of functions and macros to manage thread state and the "
 "GIL, such as:"
 msgstr ""
+"Python ofrece un conjunto de funciones y macros para gestionar el estado de "
+"hilo y el GIL, tales como:"
 
 #: ../Doc/howto/free-threading-extensions.rst:224
 msgid ":c:func:`PyGILState_Ensure` and :c:func:`PyGILState_Release`"
-msgstr ""
+msgstr ":c:func:`PyGILState_Ensure` y :c:func:`PyGILState_Release`"
 
 #: ../Doc/howto/free-threading-extensions.rst:225
 msgid ":c:func:`PyEval_SaveThread` and :c:func:`PyEval_RestoreThread`"
-msgstr ""
+msgstr ":c:func:`PyEval_SaveThread` y :c:func:`PyEval_RestoreThread`"
 
 #: ../Doc/howto/free-threading-extensions.rst:226
 msgid ":c:macro:`Py_BEGIN_ALLOW_THREADS` and :c:macro:`Py_END_ALLOW_THREADS`"
-msgstr ""
+msgstr ":c:macro:`Py_BEGIN_ALLOW_THREADS` y :c:macro:`Py_END_ALLOW_THREADS`"
 
 #: ../Doc/howto/free-threading-extensions.rst:228
 msgid ""
@@ -381,6 +507,11 @@ msgid ""
 "before calling into the Python API to ensure that the thread has a valid "
 "Python thread state."
 msgstr ""
+"Estas funciones aún deben usarse en la compilación con hilos libres para "
+"gestionar el estado de hilo, incluso cuando el :term:`GIL` está "
+"deshabilitado. Por ejemplo, si creas un hilo fuera de Python, debes llamar a "
+":c:func:`PyGILState_Ensure` antes de llamar a la API de Python para asegurar "
+"que el hilo tenga un estado de hilo de Python válido."
 
 #: ../Doc/howto/free-threading-extensions.rst:234
 msgid ""
@@ -389,10 +520,14 @@ msgid ""
 "acquisitions, to allow other threads to run the :term:`cyclic garbage "
 "collector <garbage collection>`."
 msgstr ""
+"Debes seguir llamando a :c:func:`PyEval_SaveThread` o "
+":c:macro:`Py_BEGIN_ALLOW_THREADS` alrededor de operaciones bloqueantes, como "
+"E/S o adquisiciones de bloqueos, para permitir que otros hilos ejecuten el "
+":term:`recolector de basura cíclico <garbage collection>`."
 
 #: ../Doc/howto/free-threading-extensions.rst:241
 msgid "Protecting Internal Extension State"
-msgstr ""
+msgstr "Proteger el estado interno de la extensión"
 
 #: ../Doc/howto/free-threading-extensions.rst:243
 msgid ""
@@ -400,6 +535,9 @@ msgid ""
 "GIL.  You may need to add locking to protect this state.  The approach will "
 "depend on your extension, but some common patterns include:"
 msgstr ""
+"Tu extensión puede tener estado interno que antes estaba protegido por el "
+"GIL. Puede que necesites agregar bloqueos para proteger este estado. El "
+"enfoque dependerá de tu extensión, pero algunos patrones comunes incluyen:"
 
 #: ../Doc/howto/free-threading-extensions.rst:247
 msgid ""
@@ -407,6 +545,10 @@ msgid ""
 "using a lock to protect the cache or disabling it in the free-threaded build "
 "if the cache is not critical for performance."
 msgstr ""
+"**Cachés**: las cachés globales son una fuente común de estado compartido. "
+"Considera usar un bloqueo para proteger la caché o deshabilitar la caché en "
+"la compilación con hilos libres si la caché no es crítica para el "
+"rendimiento."
 
 #: ../Doc/howto/free-threading-extensions.rst:250
 msgid ""
@@ -415,10 +557,14 @@ msgid ""
 "``_Thread_local`` for `thread-local storage <https://en.cppreference.com/w/c/"
 "language/storage_duration>`_."
 msgstr ""
+"**Estado global**: el estado global puede necesitar ser protegido por un "
+"bloqueo o movido a almacenamiento local de hilo. C11 y C++11 proporcionan "
+"``thread_local`` o ``_Thread_local`` para el `almacenamiento local de hilo "
+"<https://en.cppreference.com/w/c/language/storage_duration>`_."
 
 #: ../Doc/howto/free-threading-extensions.rst:257
 msgid "Critical Sections"
-msgstr ""
+msgstr "Secciones críticas"
 
 #: ../Doc/howto/free-threading-extensions.rst:261
 msgid ""
@@ -428,10 +574,16 @@ msgid ""
 "implementation directly, understanding their behavior is crucial when using "
 "certain C API functions or managing shared state in the free-threaded build."
 msgstr ""
+"En la compilación con hilos libres, CPython ofrece un mecanismo llamado "
+"«secciones críticas» para proteger datos que de otro modo estarían "
+"protegidos por el GIL. Aunque los autores de extensiones quizás no "
+"interactúen directamente con la implementación interna de las secciones "
+"críticas, entender su comportamiento es crucial al usar ciertas funciones de "
+"la API C o al gestionar estado compartido en la compilación con hilos libres."
 
 #: ../Doc/howto/free-threading-extensions.rst:268
 msgid "What Are Critical Sections?"
-msgstr ""
+msgstr "¿Qué son las secciones críticas?"
 
 #: ../Doc/howto/free-threading-extensions.rst:270
 msgid ""
@@ -442,26 +594,37 @@ msgid ""
 "func:`PyDict_SetItem`, or explicitly using macros), it attempts to acquire "
 "the underlying mutex."
 msgstr ""
+"Conceptualmente, las secciones críticas actúan como una capa de evitación de "
+"interbloqueos (*deadlocks*) construida sobre mutexes simples. Cada hilo "
+"mantiene una pila de secciones críticas activas. Cuando un hilo necesita "
+"adquirir un bloqueo asociado a una sección crítica (por ejemplo, "
+"implícitamente al llamar a una función segura entre hilos de la API C como "
+":c:func:`PyDict_SetItem`, o explícitamente usando macros), intenta adquirir "
+"el mutex subyacente."
 
 #: ../Doc/howto/free-threading-extensions.rst:278
 msgid "Using Critical Sections"
-msgstr ""
+msgstr "Uso de las secciones críticas"
 
 #: ../Doc/howto/free-threading-extensions.rst:280
 msgid "The primary APIs for using critical sections are:"
-msgstr ""
+msgstr "Las APIs principales para usar secciones críticas son:"
 
 #: ../Doc/howto/free-threading-extensions.rst:282
 msgid ""
 ":c:macro:`Py_BEGIN_CRITICAL_SECTION` and :c:macro:`Py_END_CRITICAL_SECTION` "
 "- For locking a single object"
 msgstr ""
+":c:macro:`Py_BEGIN_CRITICAL_SECTION` y :c:macro:`Py_END_CRITICAL_SECTION`: "
+"para bloquear un solo objeto"
 
 #: ../Doc/howto/free-threading-extensions.rst:285
 msgid ""
 ":c:macro:`Py_BEGIN_CRITICAL_SECTION2` and :c:macro:"
 "`Py_END_CRITICAL_SECTION2` - For locking two objects simultaneously"
 msgstr ""
+":c:macro:`Py_BEGIN_CRITICAL_SECTION2` y :c:macro:`Py_END_CRITICAL_SECTION2`: "
+"para bloquear dos objetos simultáneamente"
 
 #: ../Doc/howto/free-threading-extensions.rst:288
 msgid ""
@@ -470,6 +633,11 @@ msgid ""
 "non-free-threaded builds, so they can be safely added to code that needs to "
 "support both build types."
 msgstr ""
+"Estas macros deben usarse en pares coincidentes y deben aparecer en el mismo "
+"ámbito de C, ya que establecen un nuevo ámbito local. Estas macros no hacen "
+"nada (*no-ops*) en las compilaciones sin hilos libres, por lo que pueden "
+"agregarse con seguridad al código que necesita soportar ambos tipos de "
+"compilación."
 
 #: ../Doc/howto/free-threading-extensions.rst:293
 msgid ""
@@ -478,6 +646,10 @@ msgid ""
 "has an internal count field, you could use a critical section while reading "
 "or writing that field::"
 msgstr ""
+"Un uso común de una sección crítica sería bloquear un objeto mientras se "
+"accede a un atributo interno suyo. Por ejemplo, si un tipo de extensión "
+"tiene un campo interno de contador, podrías usar una sección crítica al leer "
+"o escribir ese campo::"
 
 #: ../Doc/howto/free-threading-extensions.rst:298
 msgid ""
@@ -493,10 +665,21 @@ msgid ""
 "obj->count = new_count;\n"
 "Py_END_CRITICAL_SECTION();"
 msgstr ""
+"// read the count, returns new reference to internal count value\n"
+"PyObject *result;\n"
+"Py_BEGIN_CRITICAL_SECTION(obj);\n"
+"result = Py_NewRef(obj->count);\n"
+"Py_END_CRITICAL_SECTION();\n"
+"return result;\n"
+"\n"
+"// write the count, consumes reference from new_count\n"
+"Py_BEGIN_CRITICAL_SECTION(obj);\n"
+"obj->count = new_count;\n"
+"Py_END_CRITICAL_SECTION();"
 
 #: ../Doc/howto/free-threading-extensions.rst:312
 msgid "How Critical Sections Work"
-msgstr ""
+msgstr "Cómo funcionan las secciones críticas"
 
 #: ../Doc/howto/free-threading-extensions.rst:314
 msgid ""
@@ -506,16 +689,24 @@ msgid ""
 "O), the critical section is temporarily suspended—all locks are released—and "
 "then resumed when the blocking operation completes."
 msgstr ""
+"A diferencia de los bloqueos tradicionales, las secciones críticas no "
+"garantizan acceso exclusivo durante toda su duración. Si un hilo se "
+"bloqueara mientras mantiene una sección crítica (por ejemplo, al adquirir "
+"otro bloqueo o realizar E/S), la sección crítica se suspende temporalmente "
+"(se liberan todos los bloqueos) y luego se reanuda cuando la operación "
+"bloqueante se completa."
 
 #: ../Doc/howto/free-threading-extensions.rst:320
 msgid ""
 "This behavior is similar to what happens with the GIL when a thread makes a "
 "blocking call. The key differences are:"
 msgstr ""
+"Este comportamiento es similar a lo que ocurre con el GIL cuando un hilo "
+"hace una llamada bloqueante. Las diferencias clave son:"
 
 #: ../Doc/howto/free-threading-extensions.rst:323
 msgid "Critical sections operate on a per-object basis rather than globally"
-msgstr ""
+msgstr "Las secciones críticas operan por objeto en lugar de globalmente"
 
 #: ../Doc/howto/free-threading-extensions.rst:325
 msgid ""
@@ -523,20 +714,25 @@ msgid ""
 "\"begin\" and \"end\" macros enforce this since they must be paired and "
 "within the same scope)"
 msgstr ""
+"Las secciones críticas siguen una disciplina de pila dentro de cada hilo "
+"(las macros «begin» y «end» lo imponen, ya que deben ir en pares y dentro "
+"del mismo ámbito)"
 
 #: ../Doc/howto/free-threading-extensions.rst:328
 msgid ""
 "Critical sections automatically release and reacquire locks around potential "
 "blocking operations"
 msgstr ""
+"Las secciones críticas liberan y vuelven a adquirir automáticamente los "
+"bloqueos alrededor de posibles operaciones bloqueantes"
 
 #: ../Doc/howto/free-threading-extensions.rst:332
 msgid "Deadlock Avoidance"
-msgstr ""
+msgstr "Evitación de interbloqueos"
 
 #: ../Doc/howto/free-threading-extensions.rst:334
 msgid "Critical sections help avoid deadlocks in two ways:"
-msgstr ""
+msgstr "Las secciones críticas ayudan a evitar interbloqueos de dos maneras:"
 
 #: ../Doc/howto/free-threading-extensions.rst:336
 msgid ""
@@ -544,12 +740,17 @@ msgid ""
 "it first suspends all of its active critical sections, temporarily releasing "
 "their locks"
 msgstr ""
+"Si un hilo intenta adquirir un bloqueo que ya tiene otro hilo, primero "
+"suspende todas sus secciones críticas activas, liberando temporalmente sus "
+"bloqueos"
 
 #: ../Doc/howto/free-threading-extensions.rst:340
 msgid ""
 "When the blocking operation completes, only the top-most critical section is "
 "reacquired first"
 msgstr ""
+"Cuando la operación bloqueante se completa, solo se vuelve a adquirir "
+"primero la sección crítica más externa de la pila (la que está en la cima)"
 
 #: ../Doc/howto/free-threading-extensions.rst:343
 msgid ""
@@ -558,6 +759,11 @@ msgid ""
 "Instead, use :c:macro:`Py_BEGIN_CRITICAL_SECTION2` to lock two objects "
 "simultaneously."
 msgstr ""
+"Esto significa que no puedes depender de secciones críticas anidadas para "
+"bloquear varios objetos a la vez, ya que la sección crítica interna puede "
+"suspender las externas. En su lugar, usa "
+":c:macro:`Py_BEGIN_CRITICAL_SECTION2` para bloquear dos objetos "
+"simultáneamente."
 
 #: ../Doc/howto/free-threading-extensions.rst:347
 msgid ""
@@ -569,10 +775,18 @@ msgid ""
 "released.  If :c:type:`!PyMutex` is used without a critical section, it will "
 "not be released and therefore does not get the same deadlock avoidance."
 msgstr ""
+"Ten en cuenta que los bloqueos descritos arriba son solo bloqueos basados en "
+":c:type:`!PyMutex`. La implementación de las secciones críticas no conoce ni "
+"afecta a otros mecanismos de bloqueo que puedan estar en uso, como los "
+"mutexes de POSIX. Ten en cuenta también que, aunque bloquearse en cualquier "
+":c:type:`!PyMutex` hace que las secciones críticas se suspendan, solo se "
+"liberan los mutexes que forman parte de las secciones críticas. Si se usa "
+":c:type:`!PyMutex` sin una sección crítica, no se liberará y, por lo tanto, "
+"no obtiene la misma evitación de interbloqueos."
 
 #: ../Doc/howto/free-threading-extensions.rst:356
 msgid "Important Considerations"
-msgstr ""
+msgstr "Consideraciones importantes"
 
 #: ../Doc/howto/free-threading-extensions.rst:358
 msgid ""
@@ -580,6 +794,10 @@ msgid ""
 "threads to modify the protected data. Be careful about making assumptions "
 "about the state of the data after operations that might block."
 msgstr ""
+"Las secciones críticas pueden liberar temporalmente sus bloqueos, "
+"permitiendo que otros hilos modifiquen los datos protegidos. Ten cuidado al "
+"hacer suposiciones sobre el estado de los datos después de operaciones que "
+"puedan bloquearse."
 
 #: ../Doc/howto/free-threading-extensions.rst:362
 msgid ""
@@ -590,6 +808,13 @@ msgid ""
 "I/O), all locks held by the thread via critical sections will be released. "
 "This is similar to how the GIL can be released during blocking calls."
 msgstr ""
+"Dado que los bloqueos pueden liberarse (suspenderse) temporalmente, entrar "
+"en una sección crítica no garantiza acceso exclusivo al recurso protegido "
+"durante toda la duración de la sección. Si el código dentro de una sección "
+"crítica llama a otra función que se bloquea (por ejemplo, adquiere otro "
+"bloqueo o realiza E/S bloqueante), todos los bloqueos mantenidos por el hilo "
+"mediante secciones críticas serán liberados. Esto es similar a cómo el GIL "
+"puede liberarse durante las llamadas bloqueantes."
 
 #: ../Doc/howto/free-threading-extensions.rst:369
 msgid ""
@@ -597,12 +822,18 @@ msgid ""
 "critical section are guaranteed to be held at any given time. Locks for "
 "outer, nested critical sections might have been suspended."
 msgstr ""
+"Solo se garantiza que se mantengan, en un momento dado, los bloqueos "
+"asociados a la sección crítica entrada más recientemente (la de la cima). "
+"Los bloqueos de las secciones críticas externas anidadas podrían haberse "
+"suspendido."
 
 #: ../Doc/howto/free-threading-extensions.rst:373
 msgid ""
 "You can lock at most two objects simultaneously with these APIs. If you need "
 "to lock more objects, you'll need to restructure your code."
 msgstr ""
+"Puedes bloquear como máximo dos objetos simultáneamente con estas APIs. Si "
+"necesitas bloquear más objetos, tendrás que reestructurar tu código."
 
 #: ../Doc/howto/free-threading-extensions.rst:376
 msgid ""
@@ -610,6 +841,9 @@ msgid ""
 "object twice, they are less efficient than purpose-built reentrant locks for "
 "this use case."
 msgstr ""
+"Aunque las secciones críticas no producirán un interbloqueo si intentas "
+"bloquear el mismo objeto dos veces, son menos eficientes que los bloqueos "
+"reentrantes diseñados específicamente para este caso de uso."
 
 #: ../Doc/howto/free-threading-extensions.rst:380
 msgid ""
@@ -617,6 +851,10 @@ msgid ""
 "doesn't affect correctness (the implementation handles deadlock avoidance), "
 "but it's good practice to always lock objects in a consistent order."
 msgstr ""
+"Al usar :c:macro:`Py_BEGIN_CRITICAL_SECTION2`, el orden de los objetos no "
+"afecta la corrección (la implementación se encarga de evitar interbloqueos), "
+"pero es una buena práctica bloquear siempre los objetos en un orden "
+"consistente."
 
 #: ../Doc/howto/free-threading-extensions.rst:384
 msgid ""
@@ -626,22 +864,33 @@ msgid ""
 "protecting purely internal extension state, standard mutexes or other "
 "synchronization primitives might be more appropriate."
 msgstr ""
+"Recuerda que las macros de secciones críticas sirven principalmente para "
+"proteger el acceso a *objetos de Python* que podrían estar involucrados en "
+"operaciones internas de CPython susceptibles a los escenarios de "
+"interbloqueo descritos arriba. Para proteger estado puramente interno de la "
+"extensión, los mutexes estándar u otras primitivas de sincronización pueden "
+"ser más adecuados."
 
 #: ../Doc/howto/free-threading-extensions.rst:392
 msgid "Building Extensions for the Free-Threaded Build"
-msgstr ""
+msgstr "Compilar extensiones para la compilación con hilos libres"
 
 #: ../Doc/howto/free-threading-extensions.rst:394
 msgid ""
 "C API extensions need to be built specifically for the free-threaded build. "
 "The wheels, shared libraries, and binaries are indicated by a ``t`` suffix."
 msgstr ""
+"Las extensiones de la API C deben compilarse específicamente para la "
+"compilación con hilos libres. Los *wheels*, bibliotecas compartidas y "
+"binarios se indican con el sufijo ``t``."
 
 #: ../Doc/howto/free-threading-extensions.rst:397
 msgid ""
 "`pypa/manylinux <https://github.com/pypa/manylinux>`_ supports the free-"
 "threaded build, with the ``t`` suffix, such as ``python3.13t``."
 msgstr ""
+"`pypa/manylinux <https://github.com/pypa/manylinux>`_ soporta la compilación "
+"con hilos libres, con el sufijo ``t``, como en ``python3.13t``."
 
 #: ../Doc/howto/free-threading-extensions.rst:399
 msgid ""
@@ -649,10 +898,14 @@ msgid ""
 "free-threaded build if you set `CIBW_ENABLE to cpython-freethreading "
 "<https://cibuildwheel.pypa.io/en/stable/options/#enable>`_."
 msgstr ""
+"`pypa/cibuildwheel <https://github.com/pypa/cibuildwheel>`_ soporta la "
+"compilación con hilos libres si estableces `CIBW_ENABLE en "
+"cpython-freethreading "
+"<https://cibuildwheel.pypa.io/en/stable/options/#enable>`_."
 
 #: ../Doc/howto/free-threading-extensions.rst:404
 msgid "Limited C API and Stable ABI"
-msgstr ""
+msgstr "API C limitada y ABI estable"
 
 #: ../Doc/howto/free-threading-extensions.rst:406
 msgid ""
@@ -663,6 +916,12 @@ msgid ""
 "sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` to opt out of the limited "
 "API when building with the free-threaded build."
 msgstr ""
+"La compilación con hilos libres actualmente no soporta la :ref:`API C "
+"limitada <limited-c-api>` ni la ABI estable. Si usas `setuptools "
+"<https://setuptools.pypa.io/en/latest/setuptools.html>`_ para compilar tu "
+"extensión y actualmente estableces ``py_limited_api=True``, puedes usar "
+"``py_limited_api=not sysconfig.get_config_var(\"Py_GIL_DISABLED\")`` para "
+"excluirte de la API limitada al compilar con la compilación con hilos libres."
 
 #: ../Doc/howto/free-threading-extensions.rst:414
 msgid ""
@@ -670,16 +929,22 @@ msgid ""
 "build.  If you currently use the stable ABI, you can continue to build a "
 "single wheel for multiple non-free-threaded Python versions."
 msgstr ""
+"Deberás compilar *wheels* separados específicamente para la compilación con "
+"hilos libres. Si actualmente usas la ABI estable, puedes seguir compilando "
+"un único *wheel* para múltiples versiones de Python sin hilos libres."
 
 #: ../Doc/howto/free-threading-extensions.rst:420
 msgid "Windows"
-msgstr ""
+msgstr "Windows"
 
 #: ../Doc/howto/free-threading-extensions.rst:422
 msgid ""
 "Due to a limitation of the official Windows installer, you will need to "
 "manually define ``Py_GIL_DISABLED=1`` when building extensions from source."
 msgstr ""
+"Debido a una limitación del instalador oficial de Windows, tendrás que "
+"definir manualmente ``Py_GIL_DISABLED=1`` al compilar extensiones desde el "
+"código fuente."
 
 #: ../Doc/howto/free-threading-extensions.rst:427
 msgid ""
@@ -687,3 +952,6 @@ msgid ""
 "threading.github.io/porting/>`_: A community-maintained porting guide for "
 "extension authors."
 msgstr ""
+"`Porting Extension Modules to Support Free-Threading "
+"<https://py-free-threading.github.io/porting/>`_: Una guía de portado "
+"mantenida por la comunidad para autores de extensiones."
