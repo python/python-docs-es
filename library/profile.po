@@ -121,6 +121,9 @@ msgid ""
 "import re\n"
 "cProfile.run('re.compile(\"foo|bar\")')"
 msgstr ""
+"import cProfile\n"
+"import re\n"
+"cProfile.run('re.compile(\"foo|bar\")')"
 
 #: ../Doc/library/profile.rst:63
 msgid ""
@@ -155,20 +158,32 @@ msgid ""
 "     1    0.000    0.000    0.000    0.000 _compiler.py:598(_code)\n"
 "     1    0.000    0.000    0.000    0.000 _parser.py:435(_parse_sub)"
 msgstr ""
+"      214 function calls (207 primitive calls) in 0.002 seconds\n"
+"\n"
+"Ordered by: cumulative time\n"
+"\n"
+"ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n"
+"     1    0.000    0.000    0.002    0.002 {built-in method builtins.exec}\n"
+"     1    0.000    0.000    0.001    0.001 <string>:1(<module>)\n"
+"     1    0.000    0.000    0.001    0.001 __init__.py:250(compile)\n"
+"     1    0.000    0.000    0.001    0.001 __init__.py:289(_compile)\n"
+"     1    0.000    0.000    0.000    0.000 _compiler.py:759(compile)\n"
+"     1    0.000    0.000    0.000    0.000 _parser.py:937(parse)\n"
+"     1    0.000    0.000    0.000    0.000 _compiler.py:598(_code)\n"
+"     1    0.000    0.000    0.000    0.000 _parser.py:435(_parse_sub)"
 
 #: ../Doc/library/profile.rst:83
-#, fuzzy
 msgid ""
 "The first line indicates that 214 calls were monitored.  Of those calls, 207 "
 "were :dfn:`primitive`, meaning that the call was not induced via recursion. "
 "The next line: ``Ordered by: cumulative time`` indicates the output is "
 "sorted by the ``cumtime`` values. The column headings include:"
 msgstr ""
-"La primera línea indica que 214 llamadas fueron monitoreadas. De esas "
-"llamadas, 207 fueron :dfn:`primitive`, lo cual significa que la llamada no "
-"fue inducida vía recursión. La siguiente línea: ``Ordered by: cumulative "
-"time``, indica que la cadena de texto en la columna más a la derecha fue "
-"utilizada para ordenar la salida. Las cabeceras de la columna incluyen:"
+"La primera línea indica que se monitorearon 214 llamadas. De esas llamadas, "
+"207 fueron :dfn:`primitivas`, lo que significa que la llamada no fue "
+"inducida por recursión. La siguiente línea: ``Ordered by: cumulative time`` "
+"indica que la salida está ordenada por los valores de ``cumtime``. Los "
+"encabezados de columna incluyen:"
 
 #: ../Doc/library/profile.rst:88
 msgid "ncalls"
@@ -252,6 +267,9 @@ msgid ""
 "import re\n"
 "cProfile.run('re.compile(\"foo|bar\")', 'restats')"
 msgstr ""
+"import cProfile\n"
+"import re\n"
+"cProfile.run('re.compile(\"foo|bar\")', 'restats')"
 
 #: ../Doc/library/profile.rst:121
 msgid ""
@@ -273,29 +291,27 @@ msgstr ""
 msgid ""
 "python -m cProfile [-o output_file] [-s sort_order] (-m module | myscript.py)"
 msgstr ""
+"python -m cProfile [-o output_file] [-s sort_order] (-m module | myscript.py)"
 
 #: ../Doc/library/profile.rst:135
-#, fuzzy
 msgid "Writes the profile results to a file instead of to stdout."
 msgstr ""
-"``-o`` escribe los resultados del perfil en un archivo en lugar de stdout"
+"Escribe los resultados del perfilado en un archivo en lugar de la salida "
+"estándar."
 
 #: ../Doc/library/profile.rst:139
-#, fuzzy
 msgid ""
 "Specifies one of the :func:`~pstats.Stats.sort_stats` sort values to sort "
 "the output by. This only applies when :option:`-o <cProfile -o>` is not "
 "supplied."
 msgstr ""
-"``-s`` especifica uno de los valores de clasificación :func:`~pstats.Stats."
-"sort_stats` para ordenar la salida. Esto solo se aplica cuando ``-o`` no se "
-"suministra."
+"Especifica uno de los valores de ordenamiento de "
+":func:`~pstats.Stats.sort_stats` para ordenar la salida. Esto solo se aplica "
+"cuando no se proporciona :option:`-o <cProfile -o>`."
 
 #: ../Doc/library/profile.rst:145
-#, fuzzy
 msgid "Specifies that a module is being profiled instead of a script."
-msgstr ""
-"``-m`` especifica que se está perfilando un módulo en lugar de un script."
+msgstr "Especifica que se está perfilando un módulo en lugar de un script."
 
 #: ../Doc/library/profile.rst:147
 msgid "Added the ``-m`` option to :mod:`cProfile`."
@@ -322,6 +338,10 @@ msgid ""
 "p = pstats.Stats('restats')\n"
 "p.strip_dirs().sort_stats(-1).print_stats()"
 msgstr ""
+"import pstats\n"
+"from pstats import SortKey\n"
+"p = pstats.Stats('restats')\n"
+"p.strip_dirs().sort_stats(-1).print_stats()"
 
 #: ../Doc/library/profile.rst:161
 msgid ""
@@ -343,6 +363,8 @@ msgid ""
 "p.sort_stats(SortKey.NAME)\n"
 "p.print_stats()"
 msgstr ""
+"p.sort_stats(SortKey.NAME)\n"
+"p.print_stats()"
 
 #: ../Doc/library/profile.rst:170
 msgid ""
@@ -356,7 +378,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:174
 msgid "p.sort_stats(SortKey.CUMULATIVE).print_stats(10)"
-msgstr ""
+msgstr "p.sort_stats(SortKey.CUMULATIVE).print_stats(10)"
 
 #: ../Doc/library/profile.rst:176
 msgid ""
@@ -378,7 +400,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:183
 msgid "p.sort_stats(SortKey.TIME).print_stats(10)"
-msgstr ""
+msgstr "p.sort_stats(SortKey.TIME).print_stats(10)"
 
 #: ../Doc/library/profile.rst:185
 msgid ""
@@ -394,7 +416,7 @@ msgstr "También puedes probar::"
 
 #: ../Doc/library/profile.rst:190
 msgid "p.sort_stats(SortKey.FILENAME).print_stats('__init__')"
-msgstr ""
+msgstr "p.sort_stats(SortKey.FILENAME).print_stats('__init__')"
 
 #: ../Doc/library/profile.rst:192
 msgid ""
@@ -408,7 +430,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:196
 msgid "p.sort_stats(SortKey.TIME, SortKey.CUMULATIVE).print_stats(.5, 'init')"
-msgstr ""
+msgstr "p.sort_stats(SortKey.TIME, SortKey.CUMULATIVE).print_stats(.5, 'init')"
 
 #: ../Doc/library/profile.rst:198
 msgid ""
@@ -434,7 +456,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:206
 msgid "p.print_callers(.5, 'init')"
-msgstr ""
+msgstr "p.print_callers(.5, 'init')"
 
 #: ../Doc/library/profile.rst:208
 msgid "and you would get a list of callers for each of the listed functions."
@@ -454,6 +476,8 @@ msgid ""
 "p.print_callees()\n"
 "p.add('restats')"
 msgstr ""
+"p.print_callees()\n"
+"p.add('restats')"
 
 #: ../Doc/library/profile.rst:216
 msgid ""
@@ -489,7 +513,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:235
 msgid "exec(command, __main__.__dict__, __main__.__dict__)"
-msgstr ""
+msgstr "exec(command, __main__.__dict__, __main__.__dict__)"
 
 #: ../Doc/library/profile.rst:237
 msgid ""
@@ -506,18 +530,17 @@ msgstr ""
 "controlar cómo se ordenan los resultados."
 
 #: ../Doc/library/profile.rst:245
-#, fuzzy
 msgid ""
 "This function is similar to :func:`run`, with added arguments to supply the "
 "globals and locals mappings for the *command* string. This routine executes::"
 msgstr ""
-"Esta función es similar a :func:`run`, con argumentos agregados para "
-"proporcionar los diccionarios globales y locales para la cadena de "
-"caracteres *command*. Esta rutina ejecuta::"
+"Esta función es similar a :func:`run`, con argumentos adicionales para "
+"proporcionar los mapeos de globales y locales para la cadena de caracteres "
+"*command*. Esta rutina ejecuta::"
 
 #: ../Doc/library/profile.rst:249
 msgid "exec(command, globals, locals)"
-msgstr ""
+msgstr "exec(command, globals, locals)"
 
 #: ../Doc/library/profile.rst:251
 msgid "and gathers profiling statistics as in the :func:`run` function above."
@@ -572,6 +595,17 @@ msgid ""
 "ps.print_stats()\n"
 "print(s.getvalue())"
 msgstr ""
+"import cProfile, pstats, io\n"
+"from pstats import SortKey\n"
+"pr = cProfile.Profile()\n"
+"pr.enable()\n"
+"# ... do something ...\n"
+"pr.disable()\n"
+"s = io.StringIO()\n"
+"sortby = SortKey.CUMULATIVE\n"
+"ps = pstats.Stats(pr, stream=s).sort_stats(sortby)\n"
+"ps.print_stats()\n"
+"print(s.getvalue())"
 
 #: ../Doc/library/profile.rst:280
 msgid ""
@@ -591,6 +625,12 @@ msgid ""
 "\n"
 "    pr.print_stats()"
 msgstr ""
+"import cProfile\n"
+"\n"
+"with cProfile.Profile() as pr:\n"
+"    # ... do something ...\n"
+"\n"
+"    pr.print_stats()"
 
 #: ../Doc/library/profile.rst:290
 msgid "Added context manager support."
@@ -626,10 +666,14 @@ msgid ""
 "statistics. It accepts a single key or a tuple of keys to enable multi-level "
 "sorting, as in :func:`Stats.sort_stats <pstats.Stats.sort_stats>`."
 msgstr ""
+"El parámetro *sort* especifica el orden en que se muestran las estadísticas. "
+"Acepta una sola clave o una tupla de claves para habilitar el ordenamiento "
+"de varios niveles, como en :func:`Stats.sort_stats "
+"<pstats.Stats.sort_stats>`."
 
 #: ../Doc/library/profile.rst:315
 msgid ":meth:`~Profile.print_stats` now accepts a tuple of keys."
-msgstr ""
+msgstr ":meth:`~Profile.print_stats` ahora acepta una tupla de claves."
 
 #: ../Doc/library/profile.rst:320
 msgid "Write the results of the current profile to *filename*."
@@ -1038,7 +1082,6 @@ msgstr ""
 "Stats.add` y :meth:`~pstats.Stats.strip_dirs`)."
 
 #: ../Doc/library/profile.rst:498
-#, fuzzy
 msgid ""
 "The arguments provided (if any) can be used to limit the list down to the "
 "significant entries.  Initially, the list is taken to be the complete set of "
@@ -1050,17 +1093,17 @@ msgid ""
 "example::"
 msgstr ""
 "Los argumentos proporcionados (si los hay) se pueden usar para limitar la "
-"lista a las entradas significativas. Inicialmente, se considera que la lista "
-"es el conjunto completo de funciones perfiladas. Cada restricción es un "
-"número entero (para seleccionar un recuento de líneas), o una fracción "
-"decimal entre 0.0 y 1.0 inclusive (para seleccionar un porcentaje de "
-"líneas), o una cadena que se interpretará como una expresión regular (para "
-"que el patrón coincida con el nombre estándar eso está impreso). Si se "
-"proporcionan varias restricciones, se aplican secuencialmente. Por ejemplo::"
+"lista a las entradas significativas. Inicialmente, se toma la lista como el "
+"conjunto completo de funciones perfiladas. Cada restricción es un entero "
+"(para seleccionar una cantidad de líneas), una fracción decimal entre 0.0 y "
+"1.0 inclusive (para seleccionar un porcentaje de líneas), o una cadena de "
+"caracteres que se interpretará como una expresión regular (para hacer "
+"coincidir el nombre estándar que se imprime). Si se proporcionan varias "
+"restricciones, se aplican secuencialmente. Por ejemplo::"
 
 #: ../Doc/library/profile.rst:507
 msgid "print_stats(.1, 'foo:')"
-msgstr ""
+msgstr "print_stats(.1, 'foo:')"
 
 #: ../Doc/library/profile.rst:509
 #, python-format
@@ -1075,7 +1118,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:513
 msgid "print_stats('foo:', .1)"
-msgstr ""
+msgstr "print_stats('foo:', .1)"
 
 #: ../Doc/library/profile.rst:515
 #, python-format
@@ -1325,6 +1368,10 @@ msgid ""
 "for i in range(5):\n"
 "    print(pr.calibrate(10000))"
 msgstr ""
+"import profile\n"
+"pr = profile.Profile()\n"
+"for i in range(5):\n"
+"    print(pr.calibrate(10000))"
 
 #: ../Doc/library/profile.rst:641
 msgid ""
@@ -1372,6 +1419,17 @@ msgid ""
 "# 3. Specify computed bias in instance constructor.\n"
 "pr = profile.Profile(bias=your_computed_bias)"
 msgstr ""
+"import profile\n"
+"\n"
+"# 1. Apply computed bias to all Profile instances created hereafter.\n"
+"profile.Profile.bias = your_computed_bias\n"
+"\n"
+"# 2. Apply computed bias to a specific Profile instance.\n"
+"pr = profile.Profile()\n"
+"pr.bias = your_computed_bias\n"
+"\n"
+"# 3. Specify computed bias in instance constructor.\n"
+"pr = profile.Profile(bias=your_computed_bias)"
 
 #: ../Doc/library/profile.rst:665
 msgid ""
@@ -1400,7 +1458,7 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:677
 msgid "pr = profile.Profile(your_time_func)"
-msgstr ""
+msgstr "pr = profile.Profile(your_time_func)"
 
 #: ../Doc/library/profile.rst:679
 msgid ""
@@ -1432,7 +1490,6 @@ msgstr ""
 "rutina de envío."
 
 #: ../Doc/library/profile.rst:690
-#, fuzzy
 msgid ""
 "Be warned that you should calibrate the profiler class for the timer "
 "function that you choose (see :ref:`profile-calibration`).  For most "
@@ -1443,15 +1500,15 @@ msgid ""
 "hardwire a replacement dispatch method that best handles your timer call, "
 "along with the appropriate calibration constant."
 msgstr ""
-"Tenga en cuenta que debe calibrar la clase de generador de perfiles para la "
-"función de temporizador que elija (consulte :ref:`profile-calibration`). "
-"Para la mayoría de las máquinas, un temporizador que retorna un valor entero "
-"solitario proporcionará los mejores resultados en términos de baja "
-"sobrecarga durante la creación de perfiles. (:func:`os.times` es *bastante* "
-"malo, ya que retorna una tupla de valores de coma flotante). Si desea "
-"sustituir un temporizador mejor de la manera más limpia, obtenga una clase y "
-"conecte un método de envío de reemplazo que maneje mejor su llamada de "
-"temporizador, junto con la constante de calibración adecuada."
+"Ten en cuenta que debes calibrar la clase del perfilador para la función de "
+"temporizador que elijas (consulta :ref:`profile-calibration`). Para la "
+"mayoría de las máquinas, un temporizador que retorna un único valor entero "
+"proporcionará los mejores resultados en términos de baja sobrecarga durante "
+"el perfilado. (:func:`os.times` es *bastante* malo, ya que retorna una tupla "
+"de valores de punto flotante). Si quieres sustituir un temporizador mejor de "
+"la manera más limpia, deriva una clase y fija un método de despacho de "
+"reemplazo que maneje mejor la llamada a tu temporizador, junto con la "
+"constante de calibración apropiada."
 
 #: ../Doc/library/profile.rst:699
 msgid ":class:`cProfile.Profile`"
@@ -1473,10 +1530,9 @@ msgstr ""
 
 #: ../Doc/library/profile.rst:706
 msgid "pr = cProfile.Profile(your_integer_time_func, 0.001)"
-msgstr ""
+msgstr "pr = cProfile.Profile(your_integer_time_func, 0.001)"
 
 #: ../Doc/library/profile.rst:708
-#, fuzzy
 msgid ""
 "As the :class:`cProfile.Profile` class cannot be calibrated, custom timer "
 "functions should be used with care and should be as fast as possible.  For "
@@ -1486,8 +1542,8 @@ msgstr ""
 "Como la clase :class:`cProfile.Profile` no se puede calibrar, las funciones "
 "de temporizador personalizadas deben usarse con cuidado y deben ser lo más "
 "rápidas posible. Para obtener los mejores resultados con un temporizador "
-"personalizado, puede ser necesario codificarlo en la fuente C del módulo "
-"interno :mod:`_lsprof`."
+"personalizado, puede ser necesario codificarlo directamente en el código "
+"fuente en C del módulo interno :mod:`!_lsprof`."
 
 #: ../Doc/library/profile.rst:713
 msgid ""

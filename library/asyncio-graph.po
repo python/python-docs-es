@@ -22,11 +22,11 @@ msgstr ""
 
 #: ../Doc/library/asyncio-graph.rst:8
 msgid "Call Graph Introspection"
-msgstr ""
+msgstr "Introspección del grafo de llamadas"
 
 #: ../Doc/library/asyncio-graph.rst:10
 msgid "**Source code:** :source:`Lib/asyncio/graph.py`"
-msgstr ""
+msgstr "**Código fuente:** :source:`Lib/asyncio/graph.py`"
 
 #: ../Doc/library/asyncio-graph.rst:14
 msgid ""
@@ -35,24 +35,35 @@ msgid ""
 "*future*.  These utilities and the underlying machinery can be used from "
 "within a Python program or by external profilers and debuggers."
 msgstr ""
+"asyncio tiene potentes utilidades de introspección del grafo de llamadas en "
+"tiempo de ejecución para rastrear el grafo de llamadas completo de una "
+"*corrutina* o *tarea* en ejecución, o de un *futuro* suspendido. Estas "
+"utilidades y la maquinaria subyacente se pueden usar desde dentro de un "
+"programa de Python o desde perfiladores y depuradores externos."
 
 #: ../Doc/library/asyncio-graph.rst:25
 msgid ""
 "Print the async call graph for the current task or the provided :class:"
 "`Task` or :class:`Future`."
 msgstr ""
+"Imprime el grafo de llamadas asíncronas de la tarea actual o de la "
+":class:`Task` o :class:`Future` proporcionada."
 
 #: ../Doc/library/asyncio-graph.rst:28
 msgid ""
 "This function prints entries starting from the top frame and going down "
 "towards the invocation point."
 msgstr ""
+"Esta función imprime las entradas comenzando desde el marco superior y "
+"descendiendo hacia el punto de invocación."
 
 #: ../Doc/library/asyncio-graph.rst:31
 msgid ""
 "The function receives an optional *future* argument. If not passed, the "
 "current running task will be used."
 msgstr ""
+"La función recibe un argumento opcional *future*. Si no se pasa, se usará la "
+"tarea en ejecución actual."
 
 #: ../Doc/library/asyncio-graph.rst:34 ../Doc/library/asyncio-graph.rst:93
 msgid ""
@@ -60,6 +71,9 @@ msgid ""
 "*depth* argument can be used to skip the specified number of frames from top "
 "of the stack."
 msgstr ""
+"Si la función se llama sobre *la tarea actual*, se puede usar el argumento "
+"opcional *depth*, de solo palabra clave, para omitir la cantidad "
+"especificada de marcos desde la parte superior de la pila."
 
 #: ../Doc/library/asyncio-graph.rst:38
 msgid ""
@@ -71,20 +85,29 @@ msgid ""
 "``0``, the call stack is not printed at all, only \"awaited by\" information "
 "is printed."
 msgstr ""
+"Si se proporciona el argumento opcional *limit*, de solo palabra clave, cada "
+"pila de llamadas del grafo resultante se trunca para incluir como máximo "
+"``abs(limit)`` entradas. Si *limit* es positivo, las entradas que quedan son "
+"las más cercanas al punto de invocación. Si *limit* es negativo, quedan las "
+"entradas más superiores. Si se omite *limit* o es ``None``, todas las "
+"entradas están presentes. Si *limit* es ``0``, la pila de llamadas no se "
+"imprime en absoluto y solo se imprime la información de las tareas que "
+"esperan."
 
 #: ../Doc/library/asyncio-graph.rst:46
 msgid ""
 "If *file* is omitted or ``None``, the function will print to :data:`sys."
 "stdout`."
 msgstr ""
+"Si se omite *file* o es ``None``, la función imprimirá en :data:`sys.stdout`."
 
 #: ../Doc/library/asyncio-graph.rst:49
 msgid "**Example:**"
-msgstr ""
+msgstr "**Ejemplo:**"
 
 #: ../Doc/library/asyncio-graph.rst:51
 msgid "The following Python code:"
-msgstr ""
+msgstr "El siguiente código de Python:"
 
 #: ../Doc/library/asyncio-graph.rst:53
 msgid ""
@@ -99,10 +122,20 @@ msgid ""
 "\n"
 "asyncio.run(main())"
 msgstr ""
+"import asyncio\n"
+"\n"
+"async def test():\n"
+"    asyncio.print_call_graph()\n"
+"\n"
+"async def main():\n"
+"    async with asyncio.TaskGroup() as g:\n"
+"        g.create_task(test(), name='test')\n"
+"\n"
+"asyncio.run(main())"
 
 #: ../Doc/library/asyncio-graph.rst:66
 msgid "will print::"
-msgstr ""
+msgstr "mostrará en pantalla:"
 
 #: ../Doc/library/asyncio-graph.rst:68
 msgid ""
@@ -115,18 +148,31 @@ msgid ""
 "      |   File 'taskgroups.py', line 107, in async TaskGroup.__aexit__()\n"
 "      |   File 't2.py', line 7, in async main()"
 msgstr ""
+"* Task(name='test', id=0x1039f0fe0)\n"
+"+ Call stack:\n"
+"|   File 't2.py', line 4, in async test()\n"
+"+ Awaited by:\n"
+"   * Task(name='Task-1', id=0x103a5e060)\n"
+"      + Call stack:\n"
+"      |   File 'taskgroups.py', line 107, in async TaskGroup.__aexit__()\n"
+"      |   File 't2.py', line 7, in async main()"
 
 #: ../Doc/library/asyncio-graph.rst:79
 msgid ""
 "Like :func:`print_call_graph`, but returns a string. If *future* is ``None`` "
 "and there's no current task, the function returns an empty string."
 msgstr ""
+"Como :func:`print_call_graph`, pero retorna una cadena de caracteres. Si "
+"*future* es ``None`` y no hay una tarea actual, la función retorna una "
+"cadena de caracteres vacía."
 
 #: ../Doc/library/asyncio-graph.rst:86
 msgid ""
 "Capture the async call graph for the current task or the provided :class:"
 "`Task` or :class:`Future`."
 msgstr ""
+"Captura el grafo de llamadas asíncronas de la tarea actual o de la "
+":class:`Task` o :class:`Future` proporcionada."
 
 #: ../Doc/library/asyncio-graph.rst:89
 msgid ""
@@ -134,42 +180,49 @@ msgid ""
 "current running task will be used. If there's no current task, the function "
 "returns ``None``."
 msgstr ""
+"La función recibe un argumento opcional *future*. Si no se pasa, se usará la "
+"tarea en ejecución actual. Si no hay una tarea actual, la función retorna "
+"``None``."
 
 #: ../Doc/library/asyncio-graph.rst:97
 msgid "Returns a ``FutureCallGraph`` data class object:"
-msgstr ""
+msgstr "Retorna un objeto de clase de datos ``FutureCallGraph``:"
 
 #: ../Doc/library/asyncio-graph.rst:99
 msgid "``FutureCallGraph(future, call_stack, awaited_by)``"
-msgstr ""
+msgstr "``FutureCallGraph(future, call_stack, awaited_by)``"
 
 #: ../Doc/library/asyncio-graph.rst:101
 msgid ""
 "Where *future* is a reference to a :class:`Future` or a :class:`Task` (or "
 "their subclasses.)"
 msgstr ""
+"Donde *future* es una referencia a un :class:`Future` o a una :class:`Task` "
+"(o a sus subclases)."
 
 #: ../Doc/library/asyncio-graph.rst:104
 msgid "``call_stack`` is a tuple of ``FrameCallGraphEntry`` objects."
-msgstr ""
+msgstr "``call_stack`` es una tupla de objetos ``FrameCallGraphEntry``."
 
 #: ../Doc/library/asyncio-graph.rst:106
 msgid "``awaited_by`` is a tuple of ``FutureCallGraph`` objects."
-msgstr ""
+msgstr "``awaited_by`` es una tupla de objetos ``FutureCallGraph``."
 
 #: ../Doc/library/asyncio-graph.rst:108
 msgid "``FrameCallGraphEntry(frame)``"
-msgstr ""
+msgstr "``FrameCallGraphEntry(frame)``"
 
 #: ../Doc/library/asyncio-graph.rst:110
 msgid ""
 "Where *frame* is a frame object of a regular Python function in the call "
 "stack."
 msgstr ""
+"Donde *frame* es un objeto de marco de una función regular de Python en la "
+"pila de llamadas."
 
 #: ../Doc/library/asyncio-graph.rst:115
 msgid "Low level utility functions"
-msgstr ""
+msgstr "Funciones de utilidad de bajo nivel"
 
 #: ../Doc/library/asyncio-graph.rst:117
 msgid ""
@@ -181,16 +234,26 @@ msgid ""
 "such intermediate future objects are connected with the tasks they wrap or "
 "control."
 msgstr ""
+"Para introspeccionar un grafo de llamadas asíncronas, asyncio requiere la "
+"cooperación de las estructuras de flujo de control, como :func:`shield` o "
+":class:`TaskGroup`. Cada vez que interviene un objeto :class:`Future` "
+"intermedio con APIs de bajo nivel como :meth:`Future.add_done_callback() "
+"<asyncio.Future.add_done_callback>`, se deben usar las siguientes dos "
+"funciones para informar a asyncio cómo se conectan exactamente dichos "
+"objetos futuros intermedios con las tareas que envuelven o controlan."
 
 #: ../Doc/library/asyncio-graph.rst:128
 msgid "Record that *future* is awaited on by *waiter*."
-msgstr ""
+msgstr "Registra que *waiter* está esperando a *future*."
 
 #: ../Doc/library/asyncio-graph.rst:130 ../Doc/library/asyncio-graph.rst:143
 msgid ""
 "Both *future* and *waiter* must be instances of :class:`Future` or :class:"
 "`Task` or their subclasses, otherwise the call would have no effect."
 msgstr ""
+"Tanto *future* como *waiter* deben ser instancias de :class:`Future` o "
+":class:`Task`, o de sus subclases; de lo contrario, la llamada no tendría "
+"ningún efecto."
 
 #: ../Doc/library/asyncio-graph.rst:134
 msgid ""
@@ -198,7 +261,10 @@ msgid ""
 "call to the :func:`future_discard_from_awaited_by` function with the same "
 "arguments."
 msgstr ""
+"Una llamada a ``future_add_to_awaited_by()`` debe ir seguida, eventualmente, "
+"de una llamada a la función :func:`future_discard_from_awaited_by` con los "
+"mismos argumentos."
 
 #: ../Doc/library/asyncio-graph.rst:141
 msgid "Record that *future* is no longer awaited on by *waiter*."
-msgstr ""
+msgstr "Registra que *waiter* ya no está esperando a *future*."
