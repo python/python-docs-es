@@ -34,20 +34,32 @@ msgid ""
 "slot).  Specifically, this function does **not** call the object's :meth:`!"
 "__init__` method."
 msgstr ""
+"Inicializa un objeto recién asignado *op* con su tipo y su referencia "
+"inicial. Retorna el objeto inicializado. Los demás campos del objeto no se "
+"inicializan. A pesar de su nombre, esta función no está relacionada con el "
+"método :meth:`~object.__init__` del objeto "
+"(slot :c:member:`~PyTypeObject.tp_init`). En concreto, esta función **no** "
+"llama al método :meth:`!__init__` del objeto."
 
 #: ../Doc/c-api/allocation.rst:24
 msgid ""
-"In general, consider this function to be a low-level routine. Use :c:member:"
-"`~PyTypeObject.tp_alloc` where possible. For implementing :c:member:`!"
-"tp_alloc` for your type, prefer :c:func:`PyType_GenericAlloc` or :c:func:"
-"`PyObject_New`."
+"In general, consider this function to be a low-level routine. "
+"Use :c:member:`~PyTypeObject.tp_alloc` where possible. For "
+"implementing :c:member:`!tp_alloc` for your type, "
+"prefer :c:func:`PyType_GenericAlloc` or :c:func:`PyObject_New`."
 msgstr ""
+"En general, considera esta función como una rutina de bajo nivel. "
+"Usa :c:member:`~PyTypeObject.tp_alloc` siempre que sea posible. Para "
+"implementar :c:member:`!tp_alloc` en tu tipo, "
+"prefiere :c:func:`PyType_GenericAlloc` o :c:func:`PyObject_New`."
 
 #: ../Doc/c-api/allocation.rst:31
 msgid ""
 "This function only initializes the object's memory corresponding to the "
 "initial :c:type:`PyObject` structure.  It does not zero the rest."
 msgstr ""
+"Esta función solo inicializa la memoria del objeto correspondiente a la "
+"estructura inicial :c:type:`PyObject`. No pone a cero el resto."
 
 #: ../Doc/c-api/allocation.rst:37
 msgid ""
@@ -62,104 +74,129 @@ msgid ""
 "This function only initializes some of the object's memory.  It does not "
 "zero the rest."
 msgstr ""
+"Esta función solo inicializa una parte de la memoria del objeto. No pone a "
+"cero el resto."
 
 #: ../Doc/c-api/allocation.rst:48
-#, fuzzy
 msgid ""
 "Allocates a new Python object using the C structure type *TYPE* and the "
-"Python type object *typeobj* (``PyTypeObject*``) by calling :c:func:"
-"`PyObject_Malloc` to allocate memory and initializing it like :c:func:"
-"`PyObject_Init`.  The caller will own the only reference to the object (i.e. "
-"its reference count will be one)."
+"Python type object *typeobj* (``PyTypeObject*``) by "
+"calling :c:func:`PyObject_Malloc` to allocate memory and initializing it "
+"like :c:func:`PyObject_Init`.  The caller will own the only reference to the "
+"object (i.e. its reference count will be one)."
 msgstr ""
 "Asigna un nuevo objeto de Python usando el tipo de estructura de C *TYPE* y "
-"el objeto de tipo Python *typeobj* (``PyTypeObject*``). Los campos no "
-"definidos por el encabezado del objeto Python no se inicializan. El llamador "
-"será el propietario de la única referencia al objeto (es decir, su contador "
-"de referencias será uno). El tamaño de la asignación de memoria se determina "
-"a partir del campo :c:member:`~PyTypeObject.tp_basicsize` del objeto de tipo."
+"el objeto de tipo de Python *typeobj* (``PyTypeObject*``), llamando "
+"a :c:func:`PyObject_Malloc` para asignar la memoria y la inicializa igual "
+"que :c:func:`PyObject_Init`. Quien llama será propietario de la única "
+"referencia al objeto (es decir, su conteo de referencias será uno)."
 
 #: ../Doc/c-api/allocation.rst:54 ../Doc/c-api/allocation.rst:107
 msgid ""
 "Avoid calling this directly to allocate memory for an object; call the "
 "type's :c:member:`~PyTypeObject.tp_alloc` slot instead."
 msgstr ""
+"Evita llamar a esta macro directamente para asignar memoria para un objeto; "
+"llama en su lugar al slot :c:member:`~PyTypeObject.tp_alloc` del tipo."
 
 #: ../Doc/c-api/allocation.rst:57 ../Doc/c-api/allocation.rst:110
 msgid ""
-"When populating a type's :c:member:`~PyTypeObject.tp_alloc` slot, :c:func:"
-"`PyType_GenericAlloc` is preferred over a custom function that simply calls "
-"this macro."
+"When populating a type's :c:member:`~PyTypeObject.tp_alloc` "
+"slot, :c:func:`PyType_GenericAlloc` is preferred over a custom function that "
+"simply calls this macro."
 msgstr ""
+"Al poblar el slot :c:member:`~PyTypeObject.tp_alloc` de un tipo, se "
+"prefiere :c:func:`PyType_GenericAlloc` en lugar de una función personalizada "
+"que simplemente llame a esta macro."
 
 #: ../Doc/c-api/allocation.rst:61
 msgid ""
-"This macro does not call :c:member:`~PyTypeObject.tp_alloc`, :c:member:"
-"`~PyTypeObject.tp_new` (:meth:`~object.__new__`), or :c:member:"
-"`~PyTypeObject.tp_init` (:meth:`~object.__init__`)."
+"This macro does not "
+"call :c:member:`~PyTypeObject.tp_alloc`, :c:member:`~PyTypeObject.tp_new` "
+"(:meth:`~object.__new__`), or :c:member:`~PyTypeObject.tp_init` "
+"(:meth:`~object.__init__`)."
 msgstr ""
+"Esta macro no llama "
+"a :c:member:`~PyTypeObject.tp_alloc`, :c:member:`~PyTypeObject.tp_new` "
+"(:meth:`~object.__new__`) ni :c:member:`~PyTypeObject.tp_init` "
+"(:meth:`~object.__init__`)."
 
 #: ../Doc/c-api/allocation.rst:65
 msgid ""
-"This cannot be used for objects with :c:macro:`Py_TPFLAGS_HAVE_GC` set in :c:"
-"member:`~PyTypeObject.tp_flags`; use :c:macro:`PyObject_GC_New` instead."
+"This cannot be used for objects with :c:macro:`Py_TPFLAGS_HAVE_GC` set "
+"in :c:member:`~PyTypeObject.tp_flags`; use :c:macro:`PyObject_GC_New` "
+"instead."
 msgstr ""
+"No se puede usar con objetos que tengan :c:macro:`Py_TPFLAGS_HAVE_GC` "
+"establecido en :c:member:`~PyTypeObject.tp_flags`; usa en su "
+"lugar :c:macro:`PyObject_GC_New`."
 
 #: ../Doc/c-api/allocation.rst:68
 msgid ""
 "Memory allocated by this macro must be freed with :c:func:`PyObject_Free` "
 "(usually called via the object's :c:member:`~PyTypeObject.tp_free` slot)."
 msgstr ""
+"La memoria asignada por esta macro debe liberarse "
+"con :c:func:`PyObject_Free` (normalmente llamada a través del "
+"slot :c:member:`~PyTypeObject.tp_free` del objeto)."
 
 #: ../Doc/c-api/allocation.rst:73 ../Doc/c-api/allocation.rst:123
 msgid ""
 "The returned memory is not guaranteed to have been completely zeroed before "
 "it was initialized."
 msgstr ""
+"No se garantiza que la memoria retornada haya sido puesta completamente a "
+"cero antes de inicializarse."
 
 #: ../Doc/c-api/allocation.rst:78 ../Doc/c-api/allocation.rst:128
 msgid ""
 "This macro does not construct a fully initialized object of the given type; "
-"it merely allocates memory and prepares it for further initialization by :c:"
-"member:`~PyTypeObject.tp_init`.  To construct a fully initialized object, "
-"call *typeobj* instead.  For example::"
+"it merely allocates memory and prepares it for further initialization "
+"by :c:member:`~PyTypeObject.tp_init`.  To construct a fully initialized "
+"object, call *typeobj* instead.  For example::"
 msgstr ""
+"Esta macro no construye un objeto completamente inicializado del tipo dado; "
+"solo asigna memoria y la prepara para su posterior inicialización "
+"por :c:member:`~PyTypeObject.tp_init`. Para construir un objeto "
+"completamente inicializado, llama en su lugar a *typeobj*. Por ejemplo::"
 
 #: ../Doc/c-api/allocation.rst:83
 msgid "PyObject *foo = PyObject_CallNoArgs((PyObject *)&PyFoo_Type);"
-msgstr ""
+msgstr "PyObject *foo = PyObject_CallNoArgs((PyObject *)&PyFoo_Type);"
 
 #: ../Doc/c-api/allocation.rst:87 ../Doc/c-api/allocation.rst:137
-#, fuzzy
 msgid ":c:func:`PyObject_Free`"
-msgstr ":c:func:`PyModule_Create`"
+msgstr ":c:func:`PyObject_Free`"
 
 #: ../Doc/c-api/allocation.rst:88
 msgid ":c:macro:`PyObject_GC_New`"
-msgstr ""
+msgstr ":c:macro:`PyObject_GC_New`"
 
 #: ../Doc/c-api/allocation.rst:89 ../Doc/c-api/allocation.rst:139
 msgid ":c:func:`PyType_GenericAlloc`"
-msgstr ""
+msgstr ":c:func:`PyType_GenericAlloc`"
 
 #: ../Doc/c-api/allocation.rst:90 ../Doc/c-api/allocation.rst:140
 msgid ":c:member:`~PyTypeObject.tp_alloc`"
-msgstr ""
+msgstr ":c:member:`~PyTypeObject.tp_alloc`"
 
 #: ../Doc/c-api/allocation.rst:95
 msgid "Like :c:macro:`PyObject_New` except:"
-msgstr ""
+msgstr "Como :c:macro:`PyObject_New`, excepto que:"
 
 #: ../Doc/c-api/allocation.rst:97
 msgid ""
 "It allocates enough memory for the *TYPE* structure plus *size* "
-"(``Py_ssize_t``) fields of the size given by the :c:member:`~PyTypeObject."
-"tp_itemsize` field of *typeobj*."
+"(``Py_ssize_t``) fields of the size given by "
+"the :c:member:`~PyTypeObject.tp_itemsize` field of *typeobj*."
 msgstr ""
+"Asigna memoria suficiente para la estructura *TYPE* más *size* "
+"(``Py_ssize_t``) campos del tamaño dado por el "
+"campo :c:member:`~PyTypeObject.tp_itemsize` de *typeobj*."
 
 #: ../Doc/c-api/allocation.rst:100
 msgid "The memory is initialized like :c:func:`PyObject_InitVar`."
-msgstr ""
+msgstr "La memoria se inicializa como en :c:func:`PyObject_InitVar`."
 
 #: ../Doc/c-api/allocation.rst:102
 msgid ""
@@ -168,32 +205,43 @@ msgid ""
 "into the same allocation decreases the number of allocations, improving the "
 "memory management efficiency."
 msgstr ""
+"Esto es útil para implementar objetos como las tuplas, que pueden determinar "
+"su tamaño en el momento de la construcción. Incluir el arreglo de campos en "
+"la misma asignación reduce el número de asignaciones, mejorando la "
+"eficiencia de la gestión de memoria."
 
 #: ../Doc/c-api/allocation.rst:114
 msgid ""
-"This cannot be used for objects with :c:macro:`Py_TPFLAGS_HAVE_GC` set in :c:"
-"member:`~PyTypeObject.tp_flags`; use :c:macro:`PyObject_GC_NewVar` instead."
+"This cannot be used for objects with :c:macro:`Py_TPFLAGS_HAVE_GC` set "
+"in :c:member:`~PyTypeObject.tp_flags`; use :c:macro:`PyObject_GC_NewVar` "
+"instead."
 msgstr ""
+"No se puede usar con objetos que tengan :c:macro:`Py_TPFLAGS_HAVE_GC` "
+"establecido en :c:member:`~PyTypeObject.tp_flags`; usa en su "
+"lugar :c:macro:`PyObject_GC_NewVar`."
 
 #: ../Doc/c-api/allocation.rst:118
 msgid ""
 "Memory allocated by this function must be freed with :c:func:`PyObject_Free` "
 "(usually called via the object's :c:member:`~PyTypeObject.tp_free` slot)."
 msgstr ""
+"La memoria asignada por esta función debe liberarse "
+"con :c:func:`PyObject_Free` (normalmente llamada a través del "
+"slot :c:member:`~PyTypeObject.tp_free` del objeto)."
 
 #: ../Doc/c-api/allocation.rst:133
 msgid ""
 "PyObject *list_instance = PyObject_CallNoArgs((PyObject *)&PyList_Type);"
 msgstr ""
+"PyObject *list_instance = PyObject_CallNoArgs((PyObject *)&PyList_Type);"
 
 #: ../Doc/c-api/allocation.rst:138
 msgid ":c:macro:`PyObject_GC_NewVar`"
-msgstr ""
+msgstr ":c:macro:`PyObject_GC_NewVar`"
 
 #: ../Doc/c-api/allocation.rst:145
-#, fuzzy
 msgid "Same as :c:func:`PyObject_Free`."
-msgstr ":c:func:`PyModule_Create`"
+msgstr "Igual que :c:func:`PyObject_Free`."
 
 #: ../Doc/c-api/allocation.rst:149
 msgid ""
@@ -207,7 +255,7 @@ msgstr ""
 
 #: ../Doc/c-api/allocation.rst:156
 msgid ":ref:`moduleobjects`"
-msgstr ""
+msgstr ":ref:`moduleobjects`"
 
 #: ../Doc/c-api/allocation.rst:157
 msgid "To allocate and create extension modules."
@@ -241,22 +289,22 @@ msgstr "Para asignar y crear módulos de extensión."
 #~ "*TYPE* y el objeto de tipo Python *typeobj* (``PyTypeObject*``). Los "
 #~ "campos no definidos por el encabezado del objeto Python no se "
 #~ "inicializan. La memoria asignada permite la estructura *TYPE* más *size* "
-#~ "(``Py_ssize_t``) campos del tamaño dado por el campo :c:member:"
-#~ "`~PyTypeObject.tp_itemsize` de *typeobj*. Esto es útil para implementar "
-#~ "objetos como las tuplas, que pueden determinar su tamaño en el momento de "
-#~ "la construcción. Integrar el arreglo de campos en la misma asignación "
-#~ "disminuye el número de asignaciones, mejorando la eficiencia de la "
-#~ "gestión de memoria."
+#~ "(``Py_ssize_t``) campos del tamaño dado por el "
+#~ "campo :c:member:`~PyTypeObject.tp_itemsize` de *typeobj*. Esto es útil "
+#~ "para implementar objetos como las tuplas, que pueden determinar su tamaño "
+#~ "en el momento de la construcción. Integrar el arreglo de campos en la "
+#~ "misma asignación disminuye el número de asignaciones, mejorando la "
+#~ "eficiencia de la gestión de memoria."
 
 #~ msgid ""
-#~ "Releases memory allocated to an object using :c:macro:`PyObject_New` or :"
-#~ "c:macro:`PyObject_NewVar`.  This is normally called from the :c:member:"
-#~ "`~PyTypeObject.tp_dealloc` handler specified in the object's type.  The "
-#~ "fields of the object should not be accessed after this call as the memory "
-#~ "is no longer a valid Python object."
+#~ "Releases memory allocated to an object using :c:macro:`PyObject_New` "
+#~ "or :c:macro:`PyObject_NewVar`.  This is normally called from "
+#~ "the :c:member:`~PyTypeObject.tp_dealloc` handler specified in the "
+#~ "object's type.  The fields of the object should not be accessed after "
+#~ "this call as the memory is no longer a valid Python object."
 #~ msgstr ""
-#~ "Libera la memoria asignada a un objeto usando :c:macro:`PyObject_New` o :"
-#~ "c:macro:`PyObject_NewVar`. Esto normalmente se llama desde el manejador :"
-#~ "c:member:`~PyTypeObject.tp_dealloc` especificado en el tipo de objeto. "
-#~ "Los campos del objeto no deben ser accedidos después de esta llamada, ya "
-#~ "que la memoria ya no es un objeto de Python válido."
+#~ "Libera la memoria asignada a un objeto usando :c:macro:`PyObject_New` "
+#~ "o :c:macro:`PyObject_NewVar`. Esto normalmente se llama desde el "
+#~ "manejador :c:member:`~PyTypeObject.tp_dealloc` especificado en el tipo de "
+#~ "objeto. Los campos del objeto no deben ser accedidos después de esta "
+#~ "llamada, ya que la memoria ya no es un objeto de Python válido."

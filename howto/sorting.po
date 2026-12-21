@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../Doc/howto/sorting.rst:4
 msgid "Sorting Techniques"
-msgstr ""
+msgstr "Técnicas de ordenamiento"
 
 #: ../Doc/howto/sorting.rst
 msgid "Author"
@@ -68,6 +68,8 @@ msgid ""
 ">>> sorted([5, 2, 3, 1, 4])\n"
 "[1, 2, 3, 4, 5]"
 msgstr ""
+">>> sorted([5, 2, 3, 1, 4])\n"
+"[1, 2, 3, 4, 5]"
 
 #: ../Doc/howto/sorting.rst:27
 msgid ""
@@ -88,6 +90,10 @@ msgid ""
 ">>> a\n"
 "[1, 2, 3, 4, 5]"
 msgstr ""
+">>> a = [5, 2, 3, 1, 4]\n"
+">>> a.sort()\n"
+">>> a\n"
+"[1, 2, 3, 4, 5]"
 
 #: ../Doc/howto/sorting.rst:39
 msgid ""
@@ -103,37 +109,40 @@ msgid ""
 ">>> sorted({1: 'D', 2: 'B', 3: 'B', 4: 'E', 5: 'A'})\n"
 "[1, 2, 3, 4, 5]"
 msgstr ""
+">>> sorted({1: 'D', 2: 'B', 3: 'B', 4: 'E', 5: 'A'})\n"
+"[1, 2, 3, 4, 5]"
 
 #: ../Doc/howto/sorting.rst:48
 msgid "Key Functions"
 msgstr "Funciones clave"
 
 #: ../Doc/howto/sorting.rst:50
-#, fuzzy
 msgid ""
 "The :meth:`list.sort` method and the functions :func:`sorted`, :func:`min`, :"
 "func:`max`, :func:`heapq.nsmallest`, and :func:`heapq.nlargest` have a *key* "
 "parameter to specify a function (or other callable) to be called on each "
 "list element prior to making comparisons."
 msgstr ""
-"Ambos :meth:`list.sort` y :func:`sorted` tienen un parámetro *key* para "
-"especificar una función (u otra invocable) que se llamará en cada elemento "
-"de la lista antes de hacer comparaciones."
+"El método :meth:`list.sort` y las funciones :func:`sorted`, :func:`min`, "
+":func:`max`, :func:`heapq.nsmallest` y :func:`heapq.nlargest` tienen un "
+"parámetro *key* para especificar una función (u otro invocable) que se "
+"llamará sobre cada elemento de la lista antes de hacer las comparaciones."
 
 #: ../Doc/howto/sorting.rst:56
-#, fuzzy
 msgid ""
 "For example, here's a case-insensitive string comparison using :meth:`str."
 "casefold`:"
 msgstr ""
-"Por ejemplo, aquí hay una comparación de cadenas que no distingue entre "
-"mayúsculas y minúsculas:"
+"Por ejemplo, aquí hay una comparación de cadenas de caracteres que no "
+"distingue entre mayúsculas y minúsculas usando :meth:`str.casefold`:"
 
 #: ../Doc/howto/sorting.rst:59
 msgid ""
 ">>> sorted(\"This is a test string from Andrew\".split(), key=str.casefold)\n"
 "['a', 'Andrew', 'from', 'is', 'string', 'test', 'This']"
 msgstr ""
+">>> sorted(\"This is a test string from Andrew\".split(), key=str.casefold)\n"
+"['a', 'Andrew', 'from', 'is', 'string', 'test', 'This']"
 
 #: ../Doc/howto/sorting.rst:64
 msgid ""
@@ -165,6 +174,13 @@ msgid ""
 ">>> sorted(student_tuples, key=lambda student: student[2])   # sort by age\n"
 "[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 msgstr ""
+">>> student_tuples = [\n"
+"...     ('john', 'A', 15),\n"
+"...     ('jane', 'B', 12),\n"
+"...     ('dave', 'B', 10),\n"
+"... ]\n"
+">>> sorted(student_tuples, key=lambda student: student[2])   # sort by age\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 
 # habíamos utilizado "nombrados" en named tuples.
 #: ../Doc/howto/sorting.rst:82
@@ -192,6 +208,22 @@ msgid ""
 "age\n"
 "[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 msgstr ""
+">>> class Student:\n"
+"...     def __init__(self, name, grade, age):\n"
+"...         self.name = name\n"
+"...         self.grade = grade\n"
+"...         self.age = age\n"
+"...     def __repr__(self):\n"
+"...         return repr((self.name, self.grade, self.age))\n"
+"\n"
+">>> student_objects = [\n"
+"...     Student('john', 'A', 15),\n"
+"...     Student('jane', 'B', 12),\n"
+"...     Student('dave', 'B', 10),\n"
+"... ]\n"
+">>> sorted(student_objects, key=lambda student: student.age)   # sort by "
+"age\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 
 #: ../Doc/howto/sorting.rst:102
 msgid ""
@@ -199,25 +231,26 @@ msgid ""
 "or they can be instances of :class:`~dataclasses.dataclass` or a :term:"
 "`named tuple`."
 msgstr ""
+"Los objetos con atributos con nombre se pueden crear mediante una clase "
+"normal como se muestra arriba, o pueden ser instancias de "
+":class:`~dataclasses.dataclass` o de una :term:`named tuple`."
 
 #: ../Doc/howto/sorting.rst:107
-#, fuzzy
 msgid "Operator Module Functions and Partial Function Evaluation"
-msgstr "Funciones del módulo *operator*"
+msgstr "Funciones del módulo operator y evaluación parcial de funciones"
 
 #: ../Doc/howto/sorting.rst:109
-#, fuzzy
 msgid ""
 "The :term:`key function` patterns shown above are very common, so Python "
 "provides convenience functions to make accessor functions easier and faster. "
 "The :mod:`operator` module has :func:`~operator.itemgetter`, :func:"
 "`~operator.attrgetter`, and a :func:`~operator.methodcaller` function."
 msgstr ""
-"Las funciones clave utilizadas anteriormente son muy comunes, por lo que "
-"Python proporciona funciones para facilitar y agilizar el uso de las "
-"funciones de acceso. El módulo :mod:`operator` contiene las funciones :func:"
-"`~operator.itemgetter`, :func:`~operator.attrgetter`, y :func:`~operator."
-"methodcaller`."
+"Los patrones de :term:`key function` mostrados arriba son muy comunes, por "
+"lo que Python proporciona funciones de conveniencia para hacer más fáciles y "
+"rápidas las funciones de acceso. El módulo :mod:`operator` tiene las "
+"funciones :func:`~operator.itemgetter`, :func:`~operator.attrgetter` y "
+":func:`~operator.methodcaller`."
 
 #: ../Doc/howto/sorting.rst:114
 msgid "Using those functions, the above examples become simpler and faster:"
@@ -235,6 +268,13 @@ msgid ""
 ">>> sorted(student_objects, key=attrgetter('age'))\n"
 "[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 msgstr ""
+">>> from operator import itemgetter, attrgetter\n"
+"\n"
+">>> sorted(student_tuples, key=itemgetter(2))\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]\n"
+"\n"
+">>> sorted(student_objects, key=attrgetter('age'))\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 
 #: ../Doc/howto/sorting.rst:126
 msgid ""
@@ -252,6 +292,11 @@ msgid ""
 ">>> sorted(student_objects, key=attrgetter('grade', 'age'))\n"
 "[('john', 'A', 15), ('dave', 'B', 10), ('jane', 'B', 12)]"
 msgstr ""
+">>> sorted(student_tuples, key=itemgetter(1,2))\n"
+"[('john', 'A', 15), ('dave', 'B', 10), ('jane', 'B', 12)]\n"
+"\n"
+">>> sorted(student_objects, key=attrgetter('grade', 'age'))\n"
+"[('john', 'A', 15), ('dave', 'B', 10), ('jane', 'B', 12)]"
 
 #: ../Doc/howto/sorting.rst:137
 msgid ""
@@ -260,6 +305,10 @@ msgid ""
 "<https://en.wikipedia.org/wiki/Arity>`_ of a multi-argument function making "
 "it suitable for use as a key-function."
 msgstr ""
+"El módulo :mod:`functools` proporciona otra herramienta útil para crear "
+"funciones clave. La función :func:`~functools.partial` puede reducir la "
+"`aridad <https://es.wikipedia.org/wiki/Aridad>`_ de una función con "
+"múltiples argumentos, haciéndola adecuada para usarse como función clave."
 
 #: ../Doc/howto/sorting.rst:142
 msgid ""
@@ -274,6 +323,16 @@ msgid ""
 ">>> sorted(names, key=partial(normalize, 'NFC'))\n"
 "['Abe', 'Eloise', 'Nubia', 'Núñez', 'Zeke', 'Zoë', 'Åbjørn', 'Élana']"
 msgstr ""
+">>> from functools import partial\n"
+">>> from unicodedata import normalize\n"
+"\n"
+">>> names = 'Zoë Åbjørn Núñez Élana Zeke Abe Nubia Eloise'.split()\n"
+"\n"
+">>> sorted(names, key=partial(normalize, 'NFD'))\n"
+"['Abe', 'Åbjørn', 'Eloise', 'Élana', 'Nubia', 'Núñez', 'Zeke', 'Zoë']\n"
+"\n"
+">>> sorted(names, key=partial(normalize, 'NFC'))\n"
+"['Abe', 'Eloise', 'Nubia', 'Núñez', 'Zeke', 'Zoë', 'Åbjørn', 'Élana']"
 
 #: ../Doc/howto/sorting.rst:156
 msgid "Ascending and Descending"
@@ -297,6 +356,11 @@ msgid ""
 ">>> sorted(student_objects, key=attrgetter('age'), reverse=True)\n"
 "[('john', 'A', 15), ('jane', 'B', 12), ('dave', 'B', 10)]"
 msgstr ""
+">>> sorted(student_tuples, key=itemgetter(2), reverse=True)\n"
+"[('john', 'A', 15), ('jane', 'B', 12), ('dave', 'B', 10)]\n"
+"\n"
+">>> sorted(student_objects, key=attrgetter('age'), reverse=True)\n"
+"[('john', 'A', 15), ('jane', 'B', 12), ('dave', 'B', 10)]"
 
 #: ../Doc/howto/sorting.rst:171
 msgid "Sort Stability and Complex Sorts"
@@ -318,6 +382,9 @@ msgid ""
 ">>> sorted(data, key=itemgetter(0))\n"
 "[('blue', 1), ('blue', 2), ('red', 1), ('red', 2)]"
 msgstr ""
+">>> data = [('red', 1), ('blue', 1), ('red', 2), ('blue', 2)]\n"
+">>> sorted(data, key=itemgetter(0))\n"
+"[('blue', 1), ('blue', 2), ('red', 1), ('red', 2)]"
 
 #: ../Doc/howto/sorting.rst:183
 msgid ""
@@ -346,6 +413,11 @@ msgid ""
 "primary key, descending\n"
 "[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 msgstr ""
+">>> s = sorted(student_objects, key=attrgetter('age'))     # sort on "
+"secondary key\n"
+">>> sorted(s, key=attrgetter('grade'), reverse=True)       # now sort on "
+"primary key, descending\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 
 #: ../Doc/howto/sorting.rst:196
 msgid ""
@@ -365,6 +437,13 @@ msgid ""
 ">>> multisort(list(student_objects), (('grade', True), ('age', False)))\n"
 "[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 msgstr ""
+">>> def multisort(xs, specs):\n"
+"...     for key, reverse in reversed(specs):\n"
+"...         xs.sort(key=attrgetter(key), reverse=reverse)\n"
+"...     return xs\n"
+"\n"
+">>> multisort(list(student_objects), (('grade', True), ('age', False)))\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 
 #: ../Doc/howto/sorting.rst:209
 msgid ""
@@ -422,6 +501,11 @@ msgid ""
 ">>> [student for grade, i, student in decorated]               # undecorate\n"
 "[('john', 'A', 15), ('jane', 'B', 12), ('dave', 'B', 10)]"
 msgstr ""
+">>> decorated = [(student.grade, i, student) for i, student in "
+"enumerate(student_objects)]\n"
+">>> decorated.sort()\n"
+">>> [student for grade, i, student in decorated]               # undecorate\n"
+"[('john', 'A', 15), ('jane', 'B', 12), ('dave', 'B', 10)]"
 
 #: ../Doc/howto/sorting.rst:234
 msgid ""
@@ -530,21 +614,25 @@ msgstr ""
 
 #: ../Doc/howto/sorting.rst:276
 msgid "sorted(words, key=cmp_to_key(strcoll))  # locale-aware sort order"
-msgstr ""
+msgstr "sorted(words, key=cmp_to_key(strcoll))  # locale-aware sort order"
 
 #: ../Doc/howto/sorting.rst:279
 msgid "Strategies For Unorderable Types and Values"
-msgstr ""
+msgstr "Estrategias para tipos y valores no ordenables"
 
 #: ../Doc/howto/sorting.rst:281
 msgid ""
 "A number of type and value issues can arise when sorting. Here are some "
 "strategies that can help:"
 msgstr ""
+"Al ordenar pueden surgir varios problemas de tipos y valores. Aquí hay "
+"algunas estrategias que pueden ayudar:"
 
 #: ../Doc/howto/sorting.rst:284
 msgid "Convert non-comparable input types to strings prior to sorting:"
 msgstr ""
+"Convertir los tipos de entrada no comparables a cadenas de caracteres antes "
+"de ordenar:"
 
 #: ../Doc/howto/sorting.rst:286
 msgid ""
@@ -552,15 +640,20 @@ msgid ""
 ">>> sorted(map(str, data))\n"
 "['10', '11', 'twelve']"
 msgstr ""
+">>> data = ['twelve', '11', 10]\n"
+">>> sorted(map(str, data))\n"
+"['10', '11', 'twelve']"
 
 #: ../Doc/howto/sorting.rst:292
 msgid ""
 "This is needed because most cross-type comparisons raise a :exc:`TypeError`."
 msgstr ""
+"Esto es necesario porque la mayoría de las comparaciones entre tipos "
+"distintos lanzan un :exc:`TypeError`."
 
 #: ../Doc/howto/sorting.rst:295
 msgid "Remove special values prior to sorting:"
-msgstr ""
+msgstr "Eliminar los valores especiales antes de ordenar:"
 
 #: ../Doc/howto/sorting.rst:297
 msgid ""
@@ -570,6 +663,11 @@ msgid ""
 ">>> sorted(filterfalse(isnan, data))\n"
 "[1.1, 2.2, 3.3]"
 msgstr ""
+">>> from math import isnan\n"
+">>> from itertools import filterfalse\n"
+">>> data = [3.3, float('nan'), 1.1, 2.2]\n"
+">>> sorted(filterfalse(isnan, data))\n"
+"[1.1, 2.2, 3.3]"
 
 #: ../Doc/howto/sorting.rst:305
 msgid ""
@@ -577,10 +675,15 @@ msgid ""
 "IEEE_754>`_ specifies that, \"Every NaN shall compare unordered with "
 "everything, including itself.\""
 msgstr ""
+"Esto es necesario porque el `estándar IEEE-754 "
+"<https://es.wikipedia.org/wiki/IEEE_754>`_ especifica que \"todo NaN se "
+"comparará como no ordenado con cualquier cosa, incluido él mismo\"."
 
 #: ../Doc/howto/sorting.rst:309
 msgid "Likewise, ``None`` can be stripped from datasets as well:"
 msgstr ""
+"De la misma forma, también se puede quitar ``None`` de los conjuntos de "
+"datos:"
 
 #: ../Doc/howto/sorting.rst:311
 msgid ""
@@ -588,14 +691,18 @@ msgid ""
 ">>> sorted(x for x in data if x is not None)\n"
 "[1.1, 2.2, 3.3]"
 msgstr ""
+">>> data = [3.3, None, 1.1, 2.2]\n"
+">>> sorted(x for x in data if x is not None)\n"
+"[1.1, 2.2, 3.3]"
 
 #: ../Doc/howto/sorting.rst:317
 msgid "This is needed because ``None`` is not comparable to other types."
-msgstr ""
+msgstr "Esto es necesario porque ``None`` no es comparable con otros tipos."
 
 #: ../Doc/howto/sorting.rst:319
 msgid "Convert mapping types into sorted item lists before sorting:"
 msgstr ""
+"Convertir los tipos de mapeo en listas de ítems ordenadas antes de ordenar:"
 
 #: ../Doc/howto/sorting.rst:321
 #, python-brace-format
@@ -604,15 +711,20 @@ msgid ""
 ">>> sorted(data, key=lambda d: sorted(d.items()))\n"
 "[{'a': 1}, {'b': 2}]"
 msgstr ""
+">>> data = [{'a': 1}, {'b': 2}]\n"
+">>> sorted(data, key=lambda d: sorted(d.items()))\n"
+"[{'a': 1}, {'b': 2}]"
 
 #: ../Doc/howto/sorting.rst:327
 msgid ""
 "This is needed because dict-to-dict comparisons raise a :exc:`TypeError`."
 msgstr ""
+"Esto es necesario porque las comparaciones entre diccionarios lanzan un "
+":exc:`TypeError`."
 
 #: ../Doc/howto/sorting.rst:330
 msgid "Convert set types into sorted lists before sorting:"
-msgstr ""
+msgstr "Convertir los tipos de conjunto en listas ordenadas antes de ordenar:"
 
 #: ../Doc/howto/sorting.rst:332
 #, python-brace-format
@@ -621,6 +733,9 @@ msgid ""
 ">>> sorted(map(sorted, data))\n"
 "[['a', 'b', 'c'], ['b', 'c', 'd']]"
 msgstr ""
+">>> data = [{'a', 'b', 'c'}, {'b', 'c', 'd'}]\n"
+">>> sorted(map(sorted, data))\n"
+"[['a', 'b', 'c'], ['b', 'c', 'd']]"
 
 #: ../Doc/howto/sorting.rst:338
 #, python-brace-format
@@ -629,6 +744,9 @@ msgid ""
 "deterministic order.  For example, ``list({'a', 'b'})`` may produce either "
 "``['a', 'b']`` or ``['b', 'a']``."
 msgstr ""
+"Esto es necesario porque los elementos contenidos en los tipos de conjunto "
+"no tienen un orden determinista. Por ejemplo, ``list({'a', 'b'})`` puede "
+"producir ``['a', 'b']`` o ``['b', 'a']``."
 
 #: ../Doc/howto/sorting.rst:343
 msgid "Odds and Ends"
@@ -668,17 +786,23 @@ msgid ""
 ">>> standard_way\n"
 "[('red', 1), ('red', 2), ('blue', 1), ('blue', 2)]"
 msgstr ""
+">>> data = [('red', 1), ('blue', 1), ('red', 2), ('blue', 2)]\n"
+">>> standard_way = sorted(data, key=itemgetter(0), reverse=True)\n"
+">>> double_reversed = list(reversed(sorted(reversed(data), "
+"key=itemgetter(0))))\n"
+">>> assert standard_way == double_reversed\n"
+">>> standard_way\n"
+"[('red', 1), ('red', 2), ('blue', 1), ('blue', 2)]"
 
 #: ../Doc/howto/sorting.rst:364
-#, fuzzy
 msgid ""
 "The sort routines use ``<`` when making comparisons between two objects. So, "
 "it is easy to add a standard sort order to a class by defining an :meth:"
 "`~object.__lt__` method:"
 msgstr ""
-"Las rutinas de ordenación utilizan ``<`` cuando realizan comparaciones entre "
-"dos objetos. Por lo tanto, es fácil añadir una ordenación estándar a una "
-"clase definiendo un método :meth:`__lt__`:"
+"Las rutinas de ordenamiento usan ``<`` al hacer comparaciones entre dos "
+"objetos. Por lo tanto, es fácil agregar un orden estándar a una clase "
+"definiendo un método :meth:`~object.__lt__`:"
 
 #: ../Doc/howto/sorting.rst:368
 msgid ""
@@ -686,6 +810,9 @@ msgid ""
 ">>> sorted(student_objects)\n"
 "[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 msgstr ""
+">>> Student.__lt__ = lambda self, other: self.age < other.age\n"
+">>> sorted(student_objects)\n"
+"[('dave', 'B', 10), ('jane', 'B', 12), ('john', 'A', 15)]"
 
 #: ../Doc/howto/sorting.rst:374
 msgid ""
@@ -695,6 +822,12 @@ msgid ""
 "six comparison methods be implemented. The :func:`~functools.total_ordering` "
 "decorator is provided to make that task easier."
 msgstr ""
+"Sin embargo, ten en cuenta que ``<`` puede recurrir a :meth:`~object.__gt__` "
+"si :meth:`~object.__lt__` no está implementado (consulta "
+":func:`object.__lt__` para ver los detalles del mecanismo). Para evitar "
+"sorpresas, :pep:`8` recomienda implementar los seis métodos de comparación. "
+"El decorador :func:`~functools.total_ordering` se proporciona para facilitar "
+"esa tarea."
 
 #: ../Doc/howto/sorting.rst:381
 msgid ""
@@ -717,16 +850,23 @@ msgid ""
 ">>> sorted(students, key=newgrades.__getitem__)\n"
 "['jane', 'dave', 'john']"
 msgstr ""
+">>> students = ['dave', 'john', 'jane']\n"
+">>> newgrades = {'john': 'F', 'jane':'A', 'dave': 'C'}\n"
+">>> sorted(students, key=newgrades.__getitem__)\n"
+"['jane', 'dave', 'john']"
 
 #: ../Doc/howto/sorting.rst:394
 msgid "Partial Sorts"
-msgstr ""
+msgstr "Ordenamientos parciales"
 
 #: ../Doc/howto/sorting.rst:396
 msgid ""
 "Some applications require only some of the data to be ordered.  The standard "
 "library provides several tools that do less work than a full sort:"
 msgstr ""
+"Algunas aplicaciones solo requieren que se ordene una parte de los datos. La "
+"biblioteca estándar proporciona varias herramientas que hacen menos trabajo "
+"que un ordenamiento completo:"
 
 #: ../Doc/howto/sorting.rst:399
 msgid ""
@@ -734,6 +874,9 @@ msgid ""
 "respectively.  These functions make a single pass over the input data and "
 "require almost no auxiliary memory."
 msgstr ""
+":func:`min` y :func:`max` retornan los valores más pequeño y más grande, "
+"respectivamente. Estas funciones hacen una sola pasada sobre los datos de "
+"entrada y casi no requieren memoria auxiliar."
 
 #: ../Doc/howto/sorting.rst:403
 msgid ""
@@ -743,6 +886,11 @@ msgid ""
 "that are small relative to the number of inputs, these functions make far "
 "fewer comparisons than a full sort."
 msgstr ""
+":func:`heapq.nsmallest` y :func:`heapq.nlargest` retornan los *n* valores "
+"más pequeños y más grandes, respectivamente. Estas funciones hacen una sola "
+"pasada sobre los datos manteniendo solo *n* elementos en memoria a la vez. "
+"Para valores de *n* pequeños en relación con el número de entradas, estas "
+"funciones hacen muchas menos comparaciones que un ordenamiento completo."
 
 #: ../Doc/howto/sorting.rst:409
 msgid ""
@@ -751,3 +899,7 @@ msgid ""
 "position ``0``.  These functions are suitable for implementing priority "
 "queues which are commonly used for task scheduling."
 msgstr ""
+":func:`heapq.heappush` y :func:`heapq.heappop` crean y mantienen una "
+"disposición parcialmente ordenada de los datos que mantiene el elemento más "
+"pequeño en la posición ``0``. Estas funciones son adecuadas para implementar "
+"colas de prioridad, que se usan comúnmente para la planificación de tareas."
