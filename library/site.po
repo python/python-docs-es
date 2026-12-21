@@ -22,9 +22,8 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: ../Doc/library/site.rst:2
-#, fuzzy
 msgid ":mod:`!site` --- Site-specific configuration hook"
-msgstr ":mod:`site` --- Enlace (*hook*) de configuración específico del sitio"
+msgstr ":mod:`!site` --- Gancho de configuración específica del sitio"
 
 #: ../Doc/library/site.rst:7
 msgid "**Source code:** :source:`Lib/site.py`"
@@ -41,7 +40,6 @@ msgstr ""
 "opción :option:`-S` ."
 
 #: ../Doc/library/site.rst:18
-#, fuzzy
 msgid ""
 "Importing this module normally appends site-specific paths to the module "
 "search path and adds :ref:`callables <site-consts>`, including :func:`help` "
@@ -51,13 +49,14 @@ msgid ""
 "explicitly trigger the usual site-specific additions, call the :func:`main` "
 "function."
 msgstr ""
-"La importación de este módulo agregará rutas específicas del sitio a la ruta "
-"de búsqueda del módulo y agregará algunas incorporaciones, a menos que :"
-"option:`-S` se haya utilizado.  En este caso , este módulo se puede importar "
-"de forma segura sin modificaciones automáticas en la ruta de búsqueda del "
-"módulo o adiciones a los módulos incorporados. Para activar explícitamente "
-"las adiciones habituales específicas del sitio, llame a :func:`sitio."
-"principal` función."
+"Importar este módulo normalmente agrega rutas específicas del sitio a la "
+"ruta de búsqueda de módulos y agrega :ref:`objetos invocables "
+"<site-consts>`, incluido :func:`help`, al espacio de nombres incorporado. "
+"Sin embargo, la opción de inicio de Python :option:`-S` bloquea esto, y este "
+"módulo se puede importar de forma segura sin modificaciones automáticas a la "
+"ruta de búsqueda de módulos ni adiciones a los elementos incorporados. Para "
+"activar explícitamente las adiciones específicas del sitio habituales, llama "
+"a la función :func:`main`."
 
 #: ../Doc/library/site.rst:25
 msgid ""
@@ -68,7 +67,7 @@ msgstr ""
 "cuando se utiliza :option:`-S`."
 
 #: ../Doc/library/site.rst:32
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "It starts by constructing up to four directories from a head and a tail "
 "part. For the head part, it uses ``sys.prefix`` and ``sys.exec_prefix``; "
@@ -81,14 +80,17 @@ msgid ""
 "it to ``sys.path`` and also inspects the newly added path for configuration "
 "files."
 msgstr ""
-"Comienza construyendo hasta cuatro directorios a partir de una parte de "
-"encabezado y otra de cola. Para la parte del encabezado, usa ``sys.prefix`` "
-"y ``sys.exec_prefix``; se saltean los encabezados vacíos. Para la parte de "
-"la cola, usa la cadena vacía y luego :file:`lib/site-packages` (en Windows) "
-"o usa :file:`lib/python{X.Y}/site-packages` (en Unix y macOS). Para cada una "
-"de las distintas combinaciones de encabezado y cola, ve si se refiere a un "
-"directorio existente y, de ser así, lo agrega a ``sys.path`` y también "
-"inspecciona la ruta recién agregada para los archivos de configuración."
+"Comienza construyendo hasta cuatro directorios a partir de una parte inicial "
+"y una parte final. Para la parte inicial, usa ``sys.prefix`` y "
+"``sys.exec_prefix``; las partes iniciales vacías se omiten. Para la parte "
+"final, usa la cadena de caracteres vacía y luego :file:`lib/site-packages` "
+"(en Windows) o :file:`lib/python{X.Y[t]}/site-packages` (en Unix y macOS). "
+"(El sufijo opcional \"t\" indica la compilación con :term:`free threading` y "
+"se agrega si ``\"t\"`` está presente en la constante :data:`sys.abiflags`). "
+"Para cada una de las combinaciones distintas de parte inicial y final, "
+"comprueba si hace referencia a un directorio existente y, de ser así, lo "
+"agrega a ``sys.path`` y también inspecciona la ruta recién agregada en busca "
+"de archivos de configuración."
 
 #: ../Doc/library/site.rst:44
 msgid "Support for the \"site-python\" directory has been removed."
@@ -100,6 +102,9 @@ msgid ""
 "identified by the \"t\" suffix in the version-specific directory name, such "
 "as :file:`lib/python3.13t/`."
 msgstr ""
+"En Unix, las instalaciones de Python con :term:`Free threading <free "
+"threading>` se identifican por el sufijo \"t\" en el nombre del directorio "
+"específico de la versión, como :file:`lib/python3.13t/`."
 
 #: ../Doc/library/site.rst:54
 msgid ""
@@ -110,6 +115,13 @@ msgid ""
 "data:`sys.exec_prefix` no longer depend on the :mod:`site` initialization, "
 "and are therefore unaffected by :option:`-S`."
 msgstr ""
+":mod:`site` ya no es responsable de actualizar :data:`sys.prefix` y "
+":data:`sys.exec_prefix` en :ref:`sys-path-init-virtual-environments`. Esto "
+"ahora se hace durante la :ref:`inicialización de la ruta <sys-path-init>`. "
+"Como resultado, bajo :ref:`sys-path-init-virtual-environments`, "
+":data:`sys.prefix` y :data:`sys.exec_prefix` ya no dependen de la "
+"inicialización de :mod:`site` y, por lo tanto, no se ven afectados por "
+":option:`-S`."
 
 #: ../Doc/library/site.rst:63
 msgid ""
@@ -119,6 +131,13 @@ msgid ""
 "exists and is set to ``true`` (case-insensitive), the system-level prefixes "
 "will be searched for site-packages, otherwise they won't."
 msgstr ""
+"Cuando se ejecuta en un :ref:`entorno virtual "
+"<sys-path-init-virtual-environments>`, se comprueba el archivo "
+"``pyvenv.cfg`` en :data:`sys.prefix` en busca de configuraciones específicas "
+"del sitio. Si la clave ``include-system-site-packages`` existe y está "
+"establecida en ``true`` (sin distinguir mayúsculas de minúsculas), se "
+"buscará site-packages en los prefijos del nivel del sistema; de lo "
+"contrario, no se hará."
 
 #: ../Doc/library/site.rst:73
 #, python-brace-format
@@ -168,6 +187,8 @@ msgid ""
 "The :file:`.pth` files are now decoded by UTF-8 at first and then by the :"
 "term:`locale encoding` if it fails."
 msgstr ""
+"Los archivos :file:`.pth` ahora se decodifican primero con UTF-8 y luego con "
+"la :term:`locale encoding` si eso falla."
 
 #: ../Doc/library/site.rst:102
 #, python-brace-format
@@ -195,18 +216,25 @@ msgid ""
 "bar\n"
 "bletch"
 msgstr ""
+"# foo package configuration\n"
+"\n"
+"foo\n"
+"bar\n"
+"bletch"
 
 #: ../Doc/library/site.rst:116
 msgid "and :file:`bar.pth` contains::"
 msgstr "y :file:`bar.pth` contiene::"
 
 #: ../Doc/library/site.rst:118
-#, fuzzy
 msgid ""
 "# bar package configuration\n"
 "\n"
 "bar"
-msgstr "Configuración de *Readline*"
+msgstr ""
+"# bar package configuration\n"
+"\n"
+"bar"
 
 #: ../Doc/library/site.rst:122
 msgid ""
@@ -221,6 +249,8 @@ msgid ""
 "/usr/local/lib/pythonX.Y/site-packages/bar\n"
 "/usr/local/lib/pythonX.Y/site-packages/foo"
 msgstr ""
+"/usr/local/lib/pythonX.Y/site-packages/bar\n"
+"/usr/local/lib/pythonX.Y/site-packages/foo"
 
 #: ../Doc/library/site.rst:128
 msgid ""
@@ -236,10 +266,9 @@ msgstr ""
 
 #: ../Doc/library/site.rst:134
 msgid ":mod:`sitecustomize`"
-msgstr ""
+msgstr ":mod:`sitecustomize`"
 
 #: ../Doc/library/site.rst:138
-#, fuzzy
 msgid ""
 "After these path manipulations, an attempt is made to import a module named :"
 "mod:`sitecustomize`, which can perform arbitrary site-specific "
@@ -252,23 +281,23 @@ msgid ""
 "`sitecustomize` is ignored.  Any other exception causes a silent and perhaps "
 "mysterious failure of the process."
 msgstr ""
-"Después de estas manipulaciones de ruta, se intenta importar un módulo "
+"Después de estas manipulaciones de rutas, se intenta importar un módulo "
 "llamado :mod:`sitecustomize`, que puede realizar personalizaciones "
 "arbitrarias específicas del sitio. Normalmente lo crea un administrador del "
-"sistema en el directorio site-packages. Si esta importación falla con un :"
-"exc:`ImportError` o su excepción de subclase, y el atributo :attr:`name` de "
-"la excepción es igual a ``'sitecustomize'``, se ignora silenciosamente. Si "
-"Python se inicia sin flujos de salida disponibles, como con :file:`pythonw."
-"exe` en Windows (que se usa de forma predeterminada para iniciar IDLE), se "
-"ignora el intento de salida de :mod:`sitecustomize`. Cualquier otra "
-"excepción provoca una falla silenciosa y quizás misteriosa del proceso."
+"sistema en el directorio site-packages. Si esta importación falla con un "
+":exc:`ImportError` o con una excepción de una de sus subclases, y el "
+"atributo :attr:`~ImportError.name` de la excepción es igual a "
+"``'sitecustomize'``, se ignora silenciosamente. Si Python se inicia sin "
+"flujos de salida disponibles, como con :file:`pythonw.exe` en Windows (que "
+"se usa de forma predeterminada para iniciar IDLE), se ignora la salida que "
+"intente producir :mod:`sitecustomize`. Cualquier otra excepción provoca un "
+"fallo silencioso y quizás misterioso del proceso."
 
 #: ../Doc/library/site.rst:150
 msgid ":mod:`usercustomize`"
-msgstr ""
+msgstr ":mod:`usercustomize`"
 
 #: ../Doc/library/site.rst:154
-#, fuzzy
 msgid ""
 "After this, an attempt is made to import a module named :mod:"
 "`usercustomize`, which can perform arbitrary user-specific customizations, "
@@ -280,13 +309,13 @@ msgid ""
 "ignored."
 msgstr ""
 "Después de esto, se intenta importar un módulo llamado :mod:`usercustomize`, "
-"que puede realizar personalizaciones arbitrarias específicas del usuario, "
-"si :data:`ENABLE_USER_SITE` es verdadero. Este archivo está destinado a ser "
-"creado en el directorio site-packages del usuario (ver más abajo), que es "
-"parte de ``sys.path`` a menos que esté desactivado por :option:`-s`. Si esta "
-"importación falla con una excepción :exc:`ImportError` o su subclase, y el "
-"atributo :attr:`name` de la excepción es igual a ``'usercustomize'``, se "
-"ignora silenciosamente."
+"que puede realizar personalizaciones arbitrarias específicas del usuario, si "
+":data:`~site.ENABLE_USER_SITE` es verdadero. Este archivo está pensado para "
+"crearse en el directorio site-packages del usuario (ver más abajo), que "
+"forma parte de ``sys.path`` a menos que se desactive con :option:`-s`. Si "
+"esta importación falla con un :exc:`ImportError` o con una excepción de una "
+"de sus subclases, y el atributo :attr:`~ImportError.name` de la excepción es "
+"igual a ``'usercustomize'``, se ignora silenciosamente."
 
 #: ../Doc/library/site.rst:162
 msgid ""
@@ -351,7 +380,7 @@ msgstr ""
 "usuario o grupo y la identificación efectiva) o por un administrador."
 
 #: ../Doc/library/site.rst:206
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Path to the user site-packages for the running Python.  Can be ``None`` if :"
 "func:`getusersitepackages` hasn't been called yet.  Default value is :file:"
@@ -362,17 +391,18 @@ msgid ""
 "build.  This directory is a site directory, which means that :file:`.pth` "
 "files in it will be processed."
 msgstr ""
-"Ruta a los paquetes de sitio del usuario para el Python en ejecución. Puede "
-"ser ``None`` si aún no se ha llamado a :func:`getusersitepackages`. El valor "
-"predeterminado es :file:`~/.local/lib/python{X.Y}/site-packages` para "
-"compilaciones de macOS sin marco y UNIX, :file:`~/Library/Python/{X.Y}/lib/"
-"python/site-packages` para compilaciones de framework de macOS, y :file:"
-"`{%APPDATA%}\\\\Python\\\\Python{XY}\\\\site-packages` en Windows. Este "
-"directorio es un directorio de sitio, lo que significa que  se procesarán "
-"los archivos :file:`.pth` que contiene."
+"Ruta a los site-packages del usuario para el Python en ejecución. Puede ser "
+"``None`` si :func:`getusersitepackages` aún no ha sido llamada. El valor "
+"predeterminado es :file:`~/.local/lib/python{X.Y}[t]/site-packages` para "
+"UNIX y compilaciones de macOS que no son framework, "
+":file:`~/Library/Python/{X.Y}/lib/python/site-packages` para compilaciones "
+"de macOS framework, y :file:`{%APPDATA%}\\Python\\Python{XY}\\site-packages` "
+"en Windows. La \"t\" opcional indica la compilación con hilos libres. Este "
+"directorio es un directorio de sitio, lo que significa que los archivos "
+":file:`.pth` que contiene serán procesados."
 
 #: ../Doc/library/site.rst:218
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Path to the base directory for the user site-packages.  Can be ``None`` if :"
 "func:`getuserbase` hasn't been called yet.  Default value is :file:`~/."
@@ -382,15 +412,14 @@ msgid ""
 "scripts, data files, Python modules, etc. for the :ref:`user installation "
 "scheme <sysconfig-user-scheme>`. See also :envvar:`PYTHONUSERBASE`."
 msgstr ""
-"Ruta al directorio base para los paquetes de sitio del usuario. Puede ser "
-"``None`` si aún no se ha llamado a :func:`getuserbase`. El valor "
-"predeterminado es :file:`~/.local` para las compilaciones que no son de "
-"marco de UNIX y macOS, :file:`~/Library/Python/{X.Y}` para las compilaciones "
-"de framework de macOS y :file:`{%APPDATA%}\\\\Python` para Windows. "
-"Distutils utiliza este valor para calcular los directorios de instalación de "
-"scripts, archivos de datos, módulos de Python, etc. para el :ref:`esquema de "
-"instalación del usuario <inst-alt-install-user>`. Vea también :envvar:"
-"`PYTHONUSERBASE`."
+"Ruta al directorio base de los site-packages del usuario. Puede ser ``None`` "
+"si :func:`getuserbase` aún no ha sido llamada. El valor predeterminado es "
+":file:`~/.local` para UNIX y compilaciones de macOS que no son framework, "
+":file:`~/Library/Python/{X.Y}` para compilaciones de macOS framework, y "
+":file:`{%APPDATA%}\\Python` para Windows. Este valor se usa para calcular "
+"los directorios de instalación de scripts, archivos de datos, módulos de "
+"Python, etc. para el :ref:`esquema de instalación de usuario "
+"<sysconfig-user-scheme>`. Consulta también :envvar:`PYTHONUSERBASE`."
 
 #: ../Doc/library/site.rst:230
 msgid ""
@@ -461,6 +490,8 @@ msgid ""
 "$ python -m site --user-site\n"
 "/home/user/.local/lib/python3.11/site-packages"
 msgstr ""
+"$ python -m site --user-site\n"
+"/home/user/.local/lib/python3.11/site-packages"
 
 #: ../Doc/library/site.rst:286
 msgid ""
@@ -513,52 +544,51 @@ msgstr ":ref:`sys-path-init` -- Inicialización de :data:`sys.path`."
 
 #: ../Doc/library/site.rst:16
 msgid "module"
-msgstr ""
+msgstr "module"
 
 #: ../Doc/library/site.rst:16
 msgid "search"
-msgstr ""
+msgstr "search"
 
 #: ../Doc/library/site.rst:16 ../Doc/library/site.rst:98
 msgid "path"
-msgstr ""
+msgstr "path"
 
 #: ../Doc/library/site.rst:29
 msgid "site-packages"
-msgstr ""
+msgstr "site-packages"
 
 #: ../Doc/library/site.rst:29
 msgid "directory"
-msgstr ""
+msgstr "directory"
 
 #: ../Doc/library/site.rst:69
 msgid "# (hash)"
-msgstr ""
+msgstr "# (numeral o almohadilla)"
 
 #: ../Doc/library/site.rst:69
 msgid "comment"
-msgstr ""
+msgstr "comment"
 
 #: ../Doc/library/site.rst:69
 msgid "statement"
-msgstr ""
+msgstr "statement"
 
 #: ../Doc/library/site.rst:69
 msgid "import"
-msgstr ""
+msgstr "import"
 
 #: ../Doc/library/site.rst:98
 msgid "package"
-msgstr ""
+msgstr "package"
 
 #: ../Doc/library/site.rst:98
-#, fuzzy
 msgid "configuration"
-msgstr "Configuración de *Readline*"
+msgstr "configuration"
 
 #: ../Doc/library/site.rst:98
 msgid "file"
-msgstr ""
+msgstr "file"
 
 #~ msgid ""
 #~ "If a file named \"pyvenv.cfg\" exists one directory above sys.executable, "
