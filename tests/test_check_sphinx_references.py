@@ -47,6 +47,7 @@ class ReferenceTests(unittest.TestCase):
             path = Path(directory) / "example.po"
             for origin in ("../Doc/library/asyncio-eventloop.rst", "../Doc/library/subprocess.rst",
                            "../Doc/library/asyncio-policy.rst", "../Doc/library/syslog.rst",
+                           "../Doc/library/shutil.rst",
                            "../Doc/includes/wasm-notavail.rst", "../Doc/includes/wasm-mobile-notavail.rst"):
                 for text, failures in ((":ref:`Disponibilidad <availability>`", 0),
                                        ("Disponibilidad", 1),

@@ -25,6 +25,7 @@ REFERENCE_ROLES = frozenset(
 GENERATED_AVAILABILITY_SOURCES = frozenset({
     "../Doc/library/asyncio-eventloop.rst",
     "../Doc/library/asyncio-policy.rst",
+    "../Doc/library/shutil.rst",
     "../Doc/library/subprocess.rst",
     "../Doc/library/syslog.rst",
     "../Doc/includes/wasm-notavail.rst",

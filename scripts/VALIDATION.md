@@ -53,10 +53,10 @@ Timestamp validation cannot prove the time was actually captured at the edit.
 Neither static script proves Sphinx reference resolution or rendered output.
 The source PO may contain plain `Availability`, while Sphinx injects a
 reference. Both gates explicitly model this only for the known asyncio-eventloop,
-asyncio-policy, subprocess, syslog and wasm include source locations, without
-context or plural forms. The syslog and asyncio-policy origins were verified
-against their actual availability directives in pinned CPython source.
-They require the exact translation `:ref:\`Disponibilidad <availability>\``:
+asyncio-policy, shutil, subprocess, syslog and wasm include source locations,
+without context or plural forms. The syslog, asyncio-policy and shutil origins
+were verified against actual availability directives in pinned CPython source.
+They require the exact translation `` :ref:`Disponibilidad <availability>` ``:
 bare text, wrong labels/targets, duplicates and extra roles still fail. Unknown
 or mixed source locations remain subject to ordinary strict comparison. This
 is a regression-tested source model, not a waiver or proof of role resolution.
