@@ -22,9 +22,8 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #: ../Doc/library/smtplib.rst:2
-#, fuzzy
 msgid ":mod:`!smtplib` --- SMTP protocol client"
-msgstr ":mod:`smtplib` --- Cliente de protocolo SMTP"
+msgstr ":mod:`!smtplib` --- Cliente de protocolo SMTP"
 
 #: ../Doc/library/smtplib.rst:9
 msgid "**Source code:** :source:`Lib/smtplib.py`"
@@ -45,17 +44,15 @@ msgstr ""
 
 #: ../Doc/includes/wasm-notavail.rst:3
 msgid "Availability"
-msgstr ""
+msgstr ":ref:`Disponibilidad <availability>`"
 
 #: ../Doc/includes/wasm-notavail.rst:5
-#, fuzzy
 msgid ""
 "This module does not work or is not available on WebAssembly. See :ref:`wasm-"
 "availability` for more information."
 msgstr ""
-"Este modulo no funciona o no está disponible para plataformas WebAssembly "
-"``wasm32-emscripten`` y ``wasm32-wasi``. Consulte :ref:`wasm-availability` "
-"para más información."
+"Este módulo no funciona o no está disponible en WebAssembly. Véase :ref:"
+"`wasm-availability` para más información."
 
 #: ../Doc/library/smtplib.rst:26
 msgid ""
@@ -123,6 +120,12 @@ msgid ""
 "(250, b'Ok')\n"
 ">>>"
 msgstr ""
+">>> from smtplib import SMTP\n"
+">>> with SMTP(\"domain.org\") as smtp:\n"
+"...     smtp.noop()\n"
+"...\n"
+"(250, b'Ok')\n"
+">>>"
 
 #: ../Doc/library/smtplib.rst:59 ../Doc/library/smtplib.rst:61
 msgid ""
@@ -632,7 +635,7 @@ msgstr ""
 
 #: ../Doc/library/smtplib.rst:356
 msgid "data = authobject(challenge=None)"
-msgstr ""
+msgstr "data = authobject(challenge=None)"
 
 #: ../Doc/library/smtplib.rst:358
 msgid ""
@@ -952,7 +955,6 @@ msgstr ""
 "más reciente de encabezados :mailheader:`Resent-`."
 
 #: ../Doc/library/smtplib.rst:520
-#, fuzzy
 msgid ""
 "``send_message`` serializes *msg* using :class:`~email.generator."
 "BytesGenerator` with ``\\r\\n`` as the *linesep*, and calls :meth:`sendmail` "
@@ -973,8 +975,8 @@ msgstr ""
 "mailheader:`Bcc` o :mailheader:`Resent-Bcc` que puedan aparecer en *msg*.  "
 "Si alguna de las direcciones en *from_addr* y *to_addrs* contiene caracteres "
 "que no son ASCII y el servidor no anuncia la compatibilidad con "
-"``SMTPUTF8``, se lanza un error :exc:`SMTPNotSupported`.  De lo contrario, "
-"el ``Message`` se serializa con un clon de su :mod:`~email.policy` con el "
+"``SMTPUTF8``, se lanza un :exc:`SMTPNotSupportedError`.  De lo contrario, el "
+"``Message`` se serializa con un clon de su :mod:`~email.policy` con el "
 "atributo :attr:`~email.policy.EmailPolicy.utf8` establecido en ``True`` y "
 "``SMTPUTF8`` y ``BODY=8BITMIME`` se agregan a *mail_options*."
 
@@ -1008,7 +1010,6 @@ msgid "SMTP Example"
 msgstr "Ejemplo SMTP"
 
 #: ../Doc/library/smtplib.rst:555
-#, fuzzy
 msgid ""
 "This example prompts the user for addresses needed in the message envelope "
 "('To' and 'From' addresses), and the message to be delivered.  Note that the "
@@ -1018,11 +1019,11 @@ msgid ""
 "headers explicitly::"
 msgstr ""
 "Este ejemplo solicita al usuario las direcciones necesarias en el sobre del "
-"mensaje (direcciones 'To' y 'From' ) y el mensaje que se entregará. Tenga en "
+"mensaje (direcciones 'To' y 'From') y el mensaje que se entregará. Tenga en "
 "cuenta que los encabezados que se incluirán con el mensaje deben incluirse "
 "en el mensaje tal y como se introdujeron; este ejemplo no procesa los "
-"encabezados :rfc:`822` . En particular, las direcciones 'To' y 'From deben "
-"incluirse explícitamente en los encabezados de los mensajes. ::"
+"encabezados :rfc:`822`. En particular, las direcciones 'To' y 'From' deben "
+"incluirse explícitamente en los encabezados del mensaje::"
 
 #: ../Doc/library/smtplib.rst:561
 #, python-brace-format
@@ -1054,6 +1055,32 @@ msgid ""
 "server.sendmail(from_addr, to_addrs, msg)\n"
 "server.quit()"
 msgstr ""
+"import smtplib\n"
+"\n"
+"def prompt(title):\n"
+"    return input(title).strip()\n"
+"\n"
+"from_addr = prompt(\"From: \")\n"
+"to_addrs  = prompt(\"To: \").split()\n"
+"print(\"Enter message, end with ^D (Unix) or ^Z (Windows):\")\n"
+"\n"
+"# Add the From: and To: headers at the start!\n"
+"lines = [f\"From: {from_addr}\", f\"To: {', '.join(to_addrs)}\", \"\"]\n"
+"while True:\n"
+"    try:\n"
+"        line = input()\n"
+"    except EOFError:\n"
+"        break\n"
+"    else:\n"
+"        lines.append(line)\n"
+"\n"
+"msg = \"\\r\\n\".join(lines)\n"
+"print(\"Message length is\", len(msg))\n"
+"\n"
+"server = smtplib.SMTP(\"localhost\")\n"
+"server.set_debuglevel(1)\n"
+"server.sendmail(from_addr, to_addrs, msg)\n"
+"server.quit()"
 
 #: ../Doc/library/smtplib.rst:590
 msgid ""
